@@ -1,0 +1,30 @@
+services:
+  - type: web
+    name: krikbuzz-live
+    runtime: node
+    plan: free
+    region: singapore
+    buildCommand: npm ci --include=dev && npm run build
+    startCommand: npm start
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: NODE_VERSION
+        value: "22"
+      - key: DATABASE_URL
+        sync: false
+      - key: GEMINI_API_KEY
+        sync: false
+      - key: ADMIN_EMAIL
+        sync: false
+      - key: ADMIN_PASSWORD
+        generateValue: true
+      - key: JWT_SECRET
+        generateValue: true
+      - key: LLM_DAILY_CALLS
+        value: "40000"
+      - key: LLM_COMMENTARY_SHARE
+        value: "0.8"
+      - key: LLM_COMMENTARY_GAP_MS
+        value: "0"
