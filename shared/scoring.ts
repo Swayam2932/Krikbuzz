@@ -1,4 +1,4 @@
-import type { Ball, Bucket, Score } from "./types";
+import type { Ball, Bucket, Score, Upcoming } from "./types";
 
 /**
  * The scorecard is always computed from the stored balls, never stored on its own.
@@ -220,4 +220,14 @@ export function buildState(balls: Iterable<Ball>): MatchState {
   const state = emptyState();
   for (const b of balls) applyBall(state, b);
   return state;
+}
+
+/** The next over nobody has bowled a ball of, which is the one fans can predict. */
+export function nextOver(state: MatchState, overs: number, loop: boolean): Upcoming | null {
+  if (state.complete) return loop ? { round: state.round + 1, innings: 1, over: 1 } : null;
+  const inn = currentInnings(state);
+  if (!inn) return { round: state.round, innings: 1, over: 1 };
+  const started = inn.overRuns.length;
+  if (!inn.closed && started < overs) return { round: state.round, innings: inn.number, over: started + 1 };
+  return inn.number === 1 ? { round: state.round, innings: 2, over: 1 } : null;
 }

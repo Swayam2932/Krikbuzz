@@ -10,9 +10,11 @@ export function numbersAreFrom(text: string, facts: string, allowedWords: string
   const known = new Set(numbersIn(facts));
   if (!numbersIn(text).every((n) => known.has(n))) return false;
   const allowed = new Set(allowedWords.map((w) => w.toLowerCase()));
+  // A word the facts use themselves is fine in the same form, such as "fours" in "fours 3".
+  for (const w of facts.match(NUMBER_WORDS) ?? []) allowed.add(w.toLowerCase());
   return (text.match(NUMBER_WORDS) ?? []).every((w) => {
     const word = w.toLowerCase();
-    return allowed.has(word) || allowed.has(word.replace(/e?s$/, ""));
+    return allowed.has(word) || allowedWords.includes(word.replace(/e?s$/, ""));
   });
 }
 

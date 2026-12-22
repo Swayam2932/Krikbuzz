@@ -68,6 +68,8 @@ Use the placeholders {bowler}, {batter} and, only where the situation lists it, 
 Reply with JSON only: {"items":[{"id":<id>,"lines":["...","...","..."]}]}`;
 
 const LINES_WANTED = 6;
+/** Stops asking about a kind of ball whose lines keep failing the checks. */
+const MAX_ASKS = 5;
 const MAX_BATCH = 6;
 
 /**
@@ -85,6 +87,7 @@ export class Commentator {
   private bank = new Map<string, string[]>();
   private wanted = new Map<string, { hasFielder: boolean }>();
   private lastUsed = new Map<string, string>();
+  private asks = new Map<string, number>();
   private filling = false;
   private stopped = false;
 
@@ -153,7 +156,7 @@ export class Commentator {
   private fromBank(ball: Ball) {
     const key = bankKey(ball);
     const lines = this.bank.get(key) ?? [];
-    if (lines.length < LINES_WANTED) {
+    if (lines.length < LINES_WANTED && (this.asks.get(key) ?? 0) < MAX_ASKS) {
       this.wanted.set(key, { hasFielder: Boolean(ball.wicket?.fielder) });
       void this.fillBank();
     }
@@ -173,7 +176,10 @@ export class Commentator {
     if (this.filling || this.wanted.size < 4 || !this.llm.canSpend("bank")) return;
     this.filling = true;
     const batch = [...this.wanted].slice(0, 8);
-    for (const [key] of batch) this.wanted.delete(key);
+    for (const [key] of batch) {
+      this.wanted.delete(key);
+      this.asks.set(key, (this.asks.get(key) ?? 0) + 1);
+    }
     try {
       const reply = (await this.llm.json({
         purpose: "bank",
