@@ -13,6 +13,7 @@
     "start": "node --env-file-if-exists=.env dist/server.js",
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
+    "check:ai": "tsx --env-file-if-exists=.env scripts/check-ai.ts",
     "loadtest": "tsx scripts/loadtest.ts"
   },
   "dependencies": {
