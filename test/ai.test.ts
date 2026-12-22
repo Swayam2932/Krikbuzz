@@ -55,6 +55,11 @@ describe("Ask the match", () => {
       expect((await ask(noLlm, q, data)).answered, q).toBe(false);
   });
 
+  it("answers both halves of a double question without a model, or neither", async () => {
+    expect((await ask(noLlm, "Who has scored the most, and who is bowling best?", data)).basis).toEqual(["top_scorer", "top_wicket_taker"]);
+    expect((await ask(noLlm, "What is the score and who will win?", data)).answered).toBe(false);
+  });
+
   it("does not trust an unknown lookup from the model", async () => {
     const res = await ask(fakeLlm(() => ({ queries: [{ intent: "drop_tables" }] })), "what's the score mate", data);
     expect(res.understoodBy).toBe("rules");

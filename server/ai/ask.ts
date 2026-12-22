@@ -279,8 +279,8 @@ export function planByRules(question: string, match: MatchRow): Query[] {
   if (!team && words.slice(1).some((w) => /^\p{Lu}\p{Ll}+/u.test(w) && !common.test(w))) return [];
 
   if (has(/\b(previous|last) (match|game)\b/)) return one("previous_result");
-  if (has(/\b(top|highest|leading|most|best)\b.*\b(scorer|runs|batter|batsman|score)\b/)) return one("top_scorer");
-  if (has(/\b(most|top|leading|highest|best)\b.*\b(wickets?|bowler)\b/)) return one("top_wicket_taker");
+  if (has(/\b(top|highest|leading|most|best)\b.*\b(scorer|runs|batter|batsman|score)\b|\bscored the most\b/)) return one("top_scorer");
+  if (has(/\b(most|top|leading|highest|best)\b.*\b(wickets?|bowler)\b|\bbowling best\b/)) return one("top_wicket_taker");
   if (has(/\beconom/)) return one("best_economy");
   if (has(/\bstrike rate\b/)) return one("best_strike_rate");
   if (has(/\bmost\b.*\bsix/)) return one("most_sixes");
@@ -344,7 +344,10 @@ export async function ask(llm: Llm, question: string, data: AskData): Promise<As
       if (plans.size > 500) plans.delete(plans.keys().next().value!);
       plans.set(cacheKey, queries);
     } else {
-      queries = planByRules(question, data.match);
+      // Each half of "who ..., and who ..." is a question of its own.
+      const parts = question.split(/[?,]?\s+and\s+(?=who|what|how|which|when)/i).slice(0, 3);
+      const plansByPart = parts.map((part) => planByRules(part, data.match));
+      queries = plansByPart.every((p) => p.length) ? plansByPart.flat() : [];
       understoodBy = "rules";
     }
   }
