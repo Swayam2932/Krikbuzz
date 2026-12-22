@@ -42,15 +42,15 @@ function providersFromEnv(env = process.env): Provider[] {
       "gemini",
       "https://generativelanguage.googleapis.com/v1beta/openai/chat/completions",
       env.GEMINI_API_KEY,
-      env.GEMINI_MODEL || "gemini-2.5-flash-lite",
-      { reasoning_effort: env.GEMINI_REASONING || "none" },
+      env.GEMINI_MODEL || "gemini-3.1-flash-lite",
+      { reasoning_effort: "minimal" },
     ),
-    // The same key with a newer model, in case Google does not offer the first one to this account.
+    // The same key with another model, because Google often overloads one while the other still answers.
     ...make(
       "gemini-backup",
       "https://generativelanguage.googleapis.com/v1beta/openai/chat/completions",
       env.GEMINI_API_KEY,
-      env.GEMINI_BACKUP_MODEL || "gemini-3.1-flash-lite",
+      env.GEMINI_BACKUP_MODEL || "gemini-3.5-flash-lite",
       { reasoning_effort: "minimal" },
     ),
     ...make(
@@ -117,7 +117,13 @@ export function createLlm(providers = providersFromEnv(), fetcher: typeof fetch 
     rollDay();
     if (!providers.some((p) => usable(p, purpose))) return false;
     if (calls >= config.llm.dailyCalls) return false;
-    return !background(purpose) || commentaryCalls < config.llm.dailyCalls * config.llm.commentaryShare;
+    return !background(purpose) || commentaryCalls < Math.min(config.llm.dailyCalls * config.llm.commentaryShare, config.llm.maxCommentaryCalls);
+  };
+
+  /** Skips a provider for a while: as long as it asked for, or longer after each failure in a row. */
+  const rest = (p: Provider, asked = 0) => {
+    p.failures += 1;
+    p.retryAt = Date.now() + (asked > 0 ? asked : Math.min(300_000, 5_000 * 2 ** p.failures));
   };
 
   async function call(p: Provider, req: LlmRequest, signal: AbortSignal): Promise<unknown> {
@@ -146,9 +152,7 @@ export function createLlm(providers = providersFromEnv(), fetcher: typeof fetch 
       // The model wrote broken JSON this once. The provider itself is fine.
       if (detail.includes("json_validate_failed")) throw new Error("reply was not JSON");
       // Rest a provider that is out of quota, for as long as it asks. Back off on other errors.
-      const wait = Number(res.headers.get("retry-after")) * 1000;
-      p.failures += 1;
-      p.retryAt = Date.now() + (wait > 0 ? wait : Math.min(600_000, 5_000 * 2 ** p.failures));
+      rest(p, Number(res.headers.get("retry-after")) * 1000);
       throw new Error(`HTTP ${res.status} ${detail}`);
     }
     const body = (await res.json()) as { choices?: { message?: { content?: string } }[] };
@@ -161,19 +165,22 @@ export function createLlm(providers = providersFromEnv(), fetcher: typeof fetch 
   return {
     enabled: providers.length > 0,
     canSpend,
-    backgroundGapMs: () => (providers.find((p) => usable(p, "bank"))?.free ? 15_000 : 0),
+    backgroundGapMs: () => (providers.find((p) => usable(p, "bank"))?.free ? 15_000 : 5_000),
     async json(req) {
       if (!canSpend(req.purpose)) return null;
       const deadline = Date.now() + req.timeoutMs;
-      for (const p of providers) {
-        const left = deadline - Date.now();
+      for (const [i, p] of providers.entries()) {
+        const others = providers.slice(i + 1).some((next) => usable(next, req.purpose));
+        // A slow provider may use only half of the time left when another one is waiting behind it.
+        const left = (deadline - Date.now()) * (others ? 0.5 : 1);
         if (!usable(p, req.purpose) || left < 200) continue;
         calls += 1;
         if (background(req.purpose)) commentaryCalls += 1;
         try {
-          return await call(p, req, AbortSignal.timeout(left));
+          return await call(p, req, AbortSignal.timeout(Math.round(left)));
         } catch (err) {
           const message = (err as Error).message;
+          if ((err as Error).name === "TimeoutError") rest(p);
           if (lastError.get(p.name) !== message) console.warn(`[llm] ${p.name} ${req.purpose}: ${message}`);
           lastError.set(p.name, message);
         }

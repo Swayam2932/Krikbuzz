@@ -108,6 +108,8 @@ export class Commentator {
   private filling = false;
   private bankTimer: NodeJS.Timeout | null = null;
   private lastFill = 0;
+  /** Recent balls with no AI line. They get one as soon as the bank has a line for their kind. */
+  private plain: Ball[] = [];
   private stopped = false;
 
   constructor(
@@ -186,7 +188,10 @@ export class Commentator {
     }
     const fresh = lines.filter((l) => l !== this.lastUsed.get(key));
     const line = (fresh.length ? fresh : lines)[Math.floor(Math.random() * (fresh.length || lines.length))];
-    if (!line) return this.save(ball, factLine(ball), "facts");
+    if (!line) {
+      this.plain = [...this.plain.slice(-59), ball];
+      return this.save(ball, factLine(ball), "facts");
+    }
     this.lastUsed.set(key, line);
     const text = line
       .replaceAll("{bowler}", ball.bowler)
@@ -201,7 +206,7 @@ export class Commentator {
     if (Date.now() - this.lastFill < this.llm.backgroundGapMs()) return;
     this.filling = true;
     this.lastFill = Date.now();
-    const batch = [...this.wanted].slice(0, 8);
+    const batch = [...this.wanted].slice(0, 6);
     for (const [key] of batch) {
       this.wanted.delete(key);
       this.asks.set(key, (this.asks.get(key) ?? 0) + 1);
@@ -230,6 +235,9 @@ export class Commentator {
         if (!entry || !Array.isArray(item.lines)) continue;
         for (const raw of item.lines) if (typeof raw === "string") await this.addToBank(entry[0], entry[1].hasFielder, raw);
       }
+      const ready = this.plain.filter((b) => this.bank.has(bankKey(b)));
+      this.plain = this.plain.filter((b) => !ready.includes(b));
+      for (const ball of ready) this.fromBank(ball);
     } catch (err) {
       console.error("[commentary] bank:", (err as Error).message);
     } finally {
