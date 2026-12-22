@@ -39,6 +39,14 @@ function providersFromEnv(env = process.env): Provider[] {
       env.GEMINI_MODEL || "gemini-2.5-flash-lite",
       { reasoning_effort: env.GEMINI_REASONING || "none" },
     ),
+    // The same key with a newer model, in case Google does not offer the first one to this account.
+    ...make(
+      "gemini-backup",
+      "https://generativelanguage.googleapis.com/v1beta/openai/chat/completions",
+      env.GEMINI_API_KEY,
+      env.GEMINI_BACKUP_MODEL || "gemini-3.1-flash-lite",
+      { reasoning_effort: "minimal" },
+    ),
     ...make(
       "groq",
       "https://api.groq.com/openai/v1/chat/completions",
@@ -68,6 +76,9 @@ export function parseJson(text: string): unknown {
     return null;
   }
 }
+
+const shortError = (message: string | undefined) =>
+  message ? [message.match(/^HTTP \d+/)?.[0] ?? "no usable reply", message.match(/"status":\s*"([A-Z_]+)"/)?.[1]].filter(Boolean).join(" ") : null;
 
 export function createLlm(providers = providersFromEnv(), fetcher: typeof fetch = fetch): Llm {
   let day = "";
@@ -110,7 +121,7 @@ export function createLlm(providers = providersFromEnv(), fetcher: typeof fetch 
       const wait = Number(res.headers.get("retry-after")) * 1000;
       p.failures += 1;
       p.retryAt = Date.now() + (wait > 0 ? wait : Math.min(600_000, 5_000 * 2 ** p.failures));
-      throw new Error(`HTTP ${res.status} ${(await res.text()).slice(0, 200)}`);
+      throw new Error(`HTTP ${res.status} ${(await res.text()).slice(0, 400)}`);
     }
     const body = (await res.json()) as { choices?: { message?: { content?: string } }[] };
     const parsed = parseJson(body.choices?.[0]?.message?.content ?? "");
@@ -148,7 +159,8 @@ export function createLlm(providers = providersFromEnv(), fetcher: typeof fetch 
           name: p.name,
           model: p.model,
           ready: p.retryAt <= Date.now(),
-          lastError: lastError.get(p.name)?.replace(/ .*/s, "") ?? null,
+          // Only the code and Google's short name for the error. The full text stays in the server log.
+          lastError: shortError(lastError.get(p.name)),
         })),
       };
     },
