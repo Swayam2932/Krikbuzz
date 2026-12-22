@@ -47,6 +47,8 @@ A ball goes out first. Its line follows as a separate `commentary` message.
 - **Nobody watching, or the quota is spent:** the app uses a line the model wrote earlier for the same kind of ball, with the names filled in. This is what keeps an endless match affordable.
 - **No AI at all:** the ball shows its plain description.
 
+The model providers are tried in order: Gemini, a second Gemini model, Groq, OpenRouter. On a free plan such as Groq's, the app reads the remaining quota from each reply. It fills the bank of reusable lines first, writes live lines only while more than 75% of a roomy quota is left, and always keeps at least half for questions and chat moderation.
+
 `commentarySource` on each ball says which one it was: `live`, `bank` or `facts`.
 
 ## Predictions

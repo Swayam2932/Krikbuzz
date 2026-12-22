@@ -1,4 +1,5 @@
-import { factLine } from "../../shared/simulator";
+import { applyBall, emptyState } from "../../shared/scoring";
+import { factLine, nextBall } from "../../shared/simulator";
 import { TEAMS } from "../../shared/teams";
 import type { Ball, CommentarySource } from "../../shared/types";
 import { config } from "../config";
@@ -72,6 +73,22 @@ const LINES_WANTED = 6;
 const MAX_ASKS = 5;
 const MAX_BATCH = 6;
 
+/** The kinds of ball that come up most, found by playing some matches in memory. */
+function commonKinds(matches = 12): Map<string, { hasFielder: boolean }> {
+  const kinds = new Map<string, { count: number; hasFielder: boolean }>();
+  for (let i = 0; i < matches; i++) {
+    const state = emptyState();
+    while (!state.complete) {
+      const ball = nextBall(state, { id: "sample", home: "MUM", away: "CHE", overs: 20 });
+      applyBall(state, ball);
+      const kind = kinds.get(bankKey(ball)) ?? { count: 0, hasFielder: Boolean(ball.wicket?.fielder) };
+      kind.count += 1;
+      kinds.set(bankKey(ball), kind);
+    }
+  }
+  return new Map([...kinds].sort((a, b) => b[1].count - a[1].count).map(([key, { hasFielder }]) => [key, { hasFielder }]));
+}
+
 /**
  * Adds a line of commentary to each ball after it has gone out. Balls never wait for this.
  *
@@ -89,6 +106,8 @@ export class Commentator {
   private lastUsed = new Map<string, string>();
   private asks = new Map<string, number>();
   private filling = false;
+  private bankTimer: NodeJS.Timeout | null = null;
+  private lastFill = 0;
   private stopped = false;
 
   constructor(
@@ -101,11 +120,17 @@ export class Commentator {
   async load() {
     for (const { key, line } of await this.db.query<{ key: string; line: string }>("SELECT key, line FROM commentary_bank"))
       this.bank.set(key, [...(this.bank.get(key) ?? []), line]);
+    if (!this.llm.enabled) return;
+    // Fill the bank before it is needed, so even the first fans see AI lines.
+    for (const [key, kind] of commonKinds()) if (!this.bank.has(key)) this.wanted.set(key, kind);
+    this.bankTimer = setInterval(() => void this.fillBank(), 1000);
+    this.bankTimer.unref();
   }
 
   stop() {
     this.stopped = true;
     if (this.timer) clearTimeout(this.timer);
+    if (this.bankTimer) clearInterval(this.bankTimer);
   }
 
   add(ball: Ball) {
@@ -120,7 +145,7 @@ export class Commentator {
 
   private schedule() {
     if (this.busy || this.timer || !this.pending.length || this.stopped) return;
-    const wait = Math.max(0, this.lastCall + config.llm.commentaryGapMs - Date.now());
+    const wait = Math.max(0, this.lastCall + Math.max(config.llm.commentaryGapMs, this.llm.backgroundGapMs()) - Date.now());
     this.timer = setTimeout(() => {
       this.timer = null;
       void this.writeLive();
@@ -158,7 +183,6 @@ export class Commentator {
     const lines = this.bank.get(key) ?? [];
     if (lines.length < LINES_WANTED && (this.asks.get(key) ?? 0) < MAX_ASKS) {
       this.wanted.set(key, { hasFielder: Boolean(ball.wicket?.fielder) });
-      void this.fillBank();
     }
     const fresh = lines.filter((l) => l !== this.lastUsed.get(key));
     const line = (fresh.length ? fresh : lines)[Math.floor(Math.random() * (fresh.length || lines.length))];
@@ -173,8 +197,10 @@ export class Commentator {
 
   /** Asks for several kinds of ball in one call, so the whole bank costs a few dozen calls, once. */
   private async fillBank() {
-    if (this.filling || this.wanted.size < 4 || !this.llm.canSpend("bank")) return;
+    if (this.filling || this.stopped || this.wanted.size < 4 || !this.llm.canSpend("bank")) return;
+    if (Date.now() - this.lastFill < this.llm.backgroundGapMs()) return;
     this.filling = true;
+    this.lastFill = Date.now();
     const batch = [...this.wanted].slice(0, 8);
     for (const [key] of batch) {
       this.wanted.delete(key);
@@ -193,6 +219,12 @@ export class Commentator {
         maxTokens: 1500,
         timeoutMs: 20_000,
       })) as { items?: { id?: unknown; lines?: unknown }[] } | null;
+      // No model answered. That says nothing about these kinds of ball, so they stay on the list.
+      if (!reply)
+        for (const [key, kind] of batch) {
+          this.wanted.set(key, kind);
+          this.asks.set(key, this.asks.get(key)! - 1);
+        }
       for (const item of Array.isArray(reply?.items) ? reply.items : []) {
         const entry = batch[Number(item?.id)];
         if (!entry || !Array.isArray(item.lines)) continue;
