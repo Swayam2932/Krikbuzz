@@ -56,6 +56,13 @@ describe("Ask the match", () => {
       expect((await ask(noLlm, q, data)).answered, q).toBe(false);
   });
 
+  it("compares the players asked about, not the leaders", async () => {
+    const llm = fakeLlm(() => ({ queries: ["Arjun Kamat", "Karthik Velan", "Karthik Velan"].map((player) => ({ intent: "best_strike_rate", player })) }));
+    const res = await ask(llm, "Whose strike rate is better, Arjun or Karthik?", data);
+    expect(res.basis).toEqual(["batter", "batter"]);
+    expect(res.answer).toMatch(/Arjun Kamat.*strike rate.*Karthik Velan.*strike rate/);
+  });
+
   it("answers both halves of a double question without a model, or neither", async () => {
     expect((await ask(noLlm, "Who has scored the most, and who is bowling best?", data)).basis).toEqual(["top_scorer", "top_wicket_taker"]);
     expect((await ask(noLlm, "What is the score and who will win?", data)).answered).toBe(false);
