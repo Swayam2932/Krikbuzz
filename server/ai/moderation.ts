@@ -51,7 +51,7 @@ export async function moderate(llm: Llm, text: string): Promise<Verdict> {
     system: SYSTEM,
     user: JSON.stringify({ message: text }),
     maxTokens: 200,
-    timeoutMs: 3000,
+    timeoutMs: 4000,
   })) as { verdict?: unknown; category?: unknown } | null;
   // With no model available the word list alone decides, so chat keeps working.
   if (reply?.verdict !== "allow" && reply?.verdict !== "block") return { allowed: true, by: "wordlist", category: null };

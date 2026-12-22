@@ -176,6 +176,17 @@ describe("model client", () => {
     expect(await llm.json(req)).toEqual({ a: 1 });
     expect(calls).toEqual(["https://one.test", "https://two.test", "https://two.test"]);
   });
+  it("leaves time for the next provider when the first one hangs", async () => {
+    const calls: string[] = [];
+    const llm = createLlm([provider("slow"), provider("quick")], (url, init) => {
+      calls.push(String(url));
+      if (String(url).includes("quick")) return Promise.resolve(ok());
+      return new Promise((_, fail) => init!.signal!.addEventListener("abort", () => fail(init!.signal!.reason)));
+    });
+    expect(await llm.json(req)).toEqual({ a: 1 });
+    expect(await llm.json(req)).toEqual({ a: 1 });
+    expect(calls).toEqual(["https://slow.test", "https://quick.test", "https://quick.test"]);
+  });
   it("keeps most of a free plan for fans", async () => {
     const llmWith = async (left: number, limit: number) => {
       const headers = { "x-ratelimit-limit-requests": String(limit), "x-ratelimit-remaining-requests": String(left) };

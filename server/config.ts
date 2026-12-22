@@ -24,6 +24,8 @@ export const config = {
     dailyCalls: num("LLM_DAILY_CALLS", 900),
     /** Share of the daily calls that commentary may use. The rest is kept for chat moderation and Ask. */
     commentaryShare: num("LLM_COMMENTARY_SHARE", 0.5),
+    /** Hard stop for commentary spending, about 8 hours of someone watching. After it, lines are reused. */
+    maxCommentaryCalls: num("LLM_MAX_COMMENTARY_CALLS", 6000),
     /** Gap between live commentary calls. Each call covers every ball bowled since the last one. */
     commentaryGapMs: num("LLM_COMMENTARY_GAP_MS", 8000),
   },
