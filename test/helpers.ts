@@ -5,7 +5,7 @@ import type { Llm, LlmRequest } from "../server/ai/llm";
 import { createApp } from "../server/app";
 import { openDb } from "../server/db";
 
-export const noLlm: Llm = { enabled: false, canSpend: () => false, json: async () => null, status: () => ({ providers: [], callsToday: 0 }) };
+export const noLlm: Llm = { enabled: false, canSpend: () => false, backgroundGapMs: () => 0, json: async () => null, status: () => ({ providers: [], callsToday: 0 }) };
 
 export const fakeLlm = (reply: (req: LlmRequest) => unknown): Llm => ({ ...noLlm, enabled: true, canSpend: () => true, json: async (req) => reply(req) });
 

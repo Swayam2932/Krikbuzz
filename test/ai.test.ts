@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { ask, lookup, planByRules, REFUSAL } from "../server/ai/ask";
-import { isTrueOf } from "../server/ai/commentary";
+import { Commentator, isTrueOf } from "../server/ai/commentary";
 import { numbersAreFrom } from "../server/ai/guard";
 import { createLlm, parseJson } from "../server/ai/llm";
 import { moderate, wordlistBlocks } from "../server/ai/moderation";
@@ -8,7 +8,8 @@ import { inningsFacts, summarise } from "../server/ai/summary";
 import { applyBall, emptyState } from "../shared/scoring";
 import { nextBall } from "../shared/simulator";
 import type { Ball } from "../shared/types";
-import { fakeLlm, noLlm } from "./helpers";
+import { openDb } from "../server/db";
+import { fakeLlm, noLlm, sleep, until } from "./helpers";
 
 const match = { id: "demo", home: "MUM", away: "CHE", overs: 20, loop: true, running: true };
 
@@ -113,6 +114,24 @@ describe("commentary checks", () => {
   });
 });
 
+describe("line bank", () => {
+  it("is filled before anyone needs it, and drops lines that fail the checks", async () => {
+    const db = await openDb("memory:");
+    const llm = fakeLlm((r) => ({
+      items: JSON.parse(r.user).map((x: { id: number }) => ({ id: x.id, lines: ["{bowler} keeps {batter} honest", "{batter} brings up a hundred", "A 150 kph ball from {bowler}"] })),
+    }));
+    const lines: string[] = [];
+    const commentator = new Commentator(db, llm, () => false, (_id, line) => lines.push(`${line.source}: ${line.text}`));
+    await commentator.load();
+    const stored = () => db.query<{ line: string }>("SELECT DISTINCT line FROM commentary_bank");
+    await until(async () => (await stored()).length > 0);
+    await sleep(200);
+    expect(await stored()).toEqual([{ line: "{bowler} keeps {batter} honest" }]);
+    commentator.stop();
+    await db.close();
+  });
+});
+
 describe("innings summary", () => {
   const { state } = playTo((b) => b.inningsEnd);
   const facts = inningsFacts(state.innings[0]!, state);
@@ -143,7 +162,7 @@ describe("chat moderation", () => {
 });
 
 describe("model client", () => {
-  const provider = (name: string) => ({ name, url: `https://${name}.test`, key: "k", model: "m", extra: {}, retryAt: 0, failures: 0 });
+  const provider = (name: string) => ({ name, url: `https://${name}.test`, key: "k", model: "m", extra: {}, free: false, retryAt: 0, failures: 0, quota: null });
   const ok = () => new Response(JSON.stringify({ choices: [{ message: { content: '```json\n{"a":1}\n```' } }] }));
   const req = { purpose: "ask", system: "", user: "", maxTokens: 1, timeoutMs: 1000 } as const;
 
@@ -156,6 +175,23 @@ describe("model client", () => {
     expect(await llm.json(req)).toEqual({ a: 1 });
     expect(await llm.json(req)).toEqual({ a: 1 });
     expect(calls).toEqual(["https://one.test", "https://two.test", "https://two.test"]);
+  });
+  it("keeps most of a free plan for fans", async () => {
+    const llmWith = async (left: number, limit: number) => {
+      const headers = { "x-ratelimit-limit-requests": String(limit), "x-ratelimit-remaining-requests": String(left) };
+      const llm = createLlm([{ ...provider("groq"), free: true }], async () => new Response(await ok().text(), { headers }));
+      await llm.json(req);
+      return (["commentary", "bank", "ask", "moderation"] as const).filter((p) => llm.canSpend(p));
+    };
+    expect(await llmWith(950, 1000)).toEqual(["commentary", "bank", "ask", "moderation"]);
+    expect(await llmWith(700, 1000)).toEqual(["bank", "ask", "moderation"]);
+    expect(await llmWith(95, 100)).toEqual(["bank", "ask", "moderation"]);
+    expect(await llmWith(40, 100)).toEqual(["ask", "moderation"]);
+  });
+  it("does not rest a provider for one badly written reply", async () => {
+    const llm = createLlm([provider("one")], async () => new Response('{"error":{"code":"json_validate_failed"}}', { status: 400 }));
+    expect(await llm.json(req)).toBeNull();
+    expect(llm.canSpend("ask")).toBe(true);
   });
   it("returns null instead of throwing when everything fails", async () => {
     expect(await createLlm([provider("one")], async () => { throw new Error("down"); }).json(req)).toBeNull();
