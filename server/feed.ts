@@ -1,4 +1,4 @@
-import { applyBall, buildState, currentInnings, emptyState, scoreOf, type MatchState } from "../shared/scoring";
+import { applyBall, buildState, currentInnings, emptyState, nextOver, scoreOf, type MatchState } from "../shared/scoring";
 import type { Fixture } from "../shared/simulator";
 import { TEAMS } from "../shared/teams";
 import type { Ball, CommentarySource, MatchInfo, Upcoming } from "../shared/types";
@@ -121,21 +121,8 @@ export class MatchFeed {
     if (ball?.seq === seq) Object.assign(ball, { commentary: text, commentarySource: source });
   }
 
-  /** The over being bowled now, or the last one bowled when the players are between overs. */
-  private startedOver(): number {
-    return currentInnings(this.state)?.overRuns.length ?? 0;
-  }
-
-  /** The next over nobody has bowled a ball of. */
   nextPrediction(): Upcoming | null {
-    const { state, match } = this;
-    if (state.complete) return match.loop ? { round: state.round + 1, innings: 1, over: 1 } : null;
-    const inn = currentInnings(state);
-    if (!inn) return { round: state.round, innings: 1, over: 1 };
-    if (!inn.closed && this.startedOver() < match.overs) {
-      return { round: state.round, innings: inn.number, over: this.startedOver() + 1 };
-    }
-    return inn.number === 1 ? { round: state.round, innings: 2, over: 1 } : null;
+    return nextOver(this.state, this.match.overs, this.match.loop);
   }
 
   /**

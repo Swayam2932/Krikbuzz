@@ -69,7 +69,7 @@ export async function createApp(db: Db, options: { llm?: Llm; intervalMs?: numbe
   api.get("/health", (_req, res) => void res.json({ status: "ok" }));
   api.get("/status", (_req, res) => {
     const demo = game.feeds.get("demo")!;
-    res.json({ bowling: game.leader, redis: game.bus.shared, lastSeq: demo.lastSeq, viewers: game.hub.viewers("demo"), ai: llm.status() });
+    res.json({ now: Date.now(), bowling: game.leader, redis: game.bus.shared, lastSeq: demo.lastSeq, viewers: game.hub.viewers("demo"), ai: llm.status() });
   });
 
   api.post("/auth/signup", async (req, res) => {

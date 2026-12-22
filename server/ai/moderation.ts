@@ -16,7 +16,7 @@ Reply with JSON only: {"verdict":"allow" or "block","category":"none|insult|hate
 const BLOCKED = [
   "fuck", "fucker", "fucking", "motherfucker", "bitch", "bastard", "asshole", "cunt", "dickhead", "whore", "slut",
   "nigger", "nigga", "faggot", "retard", "kys",
-  "chutiya", "chutiye", "madarchod", "maderchod", "behenchod", "bhenchod", "bhosdike", "bhosdi", "gandu", "randi",
+  "chutiya", "chutiye", "chootiya", "madarchod", "maderchod", "behenchod", "bhenchod", "bhosdike", "bhosdi", "gandu", "randi",
   "harami", "haramkhor", "kamina", "kutte", "lavde", "lauda", "bsdk", "mkc",
   "चूतिया", "मादरचोद", "भेनचोद", "बहनचोद", "भोसड़ी", "गांडू", "रंडी", "हरामी",
 ];
