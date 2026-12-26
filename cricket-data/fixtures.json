@@ -1,0 +1,752 @@
+{
+ "checkedOn": "2026-12-26",
+ "series": [
+  {
+   "name": "New Zealand in Australia",
+   "gender": "women",
+   "kind": "international",
+   "start": "2026-10-18",
+   "end": "2027-03-10",
+   "source": "https://en.wikipedia.org/wiki/International_cricket_in_2026%E2%80%9327",
+   "fixtures": [
+    {
+     "date": "2027-03-06",
+     "label": "1st ODI",
+     "venue": "Manuka Oval, Canberra"
+    },
+    {
+     "date": "2027-03-08",
+     "label": "2nd ODI",
+     "venue": "Junction Oval, Melbourne"
+    },
+    {
+     "date": "2027-03-10",
+     "label": "3rd ODI",
+     "venue": "Junction Oval, Melbourne"
+    }
+   ]
+  },
+  {
+   "name": "England in Australia",
+   "gender": "men",
+   "kind": "international",
+   "start": "2026-11-13",
+   "end": "2027-03-15",
+   "source": "https://en.wikipedia.org/wiki/International_cricket_in_2026%E2%80%9327",
+   "fixtures": [
+    {
+     "date": "2027-03-11",
+     "label": "Only Test",
+     "venue": "Melbourne Cricket Ground, Melbourne",
+     "end": "2027-03-15"
+    }
+   ]
+  },
+  {
+   "name": "New Zealand in Australia",
+   "gender": "men",
+   "kind": "international",
+   "start": "2026-12-09",
+   "end": "2027-01-08",
+   "source": "https://en.wikipedia.org/wiki/International_cricket_in_2026%E2%80%9327",
+   "fixtures": [
+    {
+     "date": "2026-12-26",
+     "label": "3rd Test",
+     "venue": "Melbourne Cricket Ground, Melbourne",
+     "end": "2026-12-30"
+    },
+    {
+     "date": "2027-01-04",
+     "label": "4th Test",
+     "venue": "Sydney Cricket Ground, Sydney",
+     "end": "2027-01-08"
+    }
+   ]
+  },
+  {
+   "name": "India in South Africa",
+   "gender": "women",
+   "kind": "international",
+   "start": "2026-12-09",
+   "end": "2026-12-30",
+   "source": "https://en.wikipedia.org/wiki/International_cricket_in_2026%E2%80%9327",
+   "fixtures": [
+    {
+     "date": "2026-12-26",
+     "label": "1st T20I",
+     "venue": "Willowmoore Park, Benoni"
+    },
+    {
+     "date": "2026-12-29",
+     "label": "2nd T20I",
+     "venue": "JB Marks Oval, Potchefstroom"
+    },
+    {
+     "date": "2026-12-30",
+     "label": "3rd T20I",
+     "venue": "JB Marks Oval, Potchefstroom"
+    }
+   ]
+  },
+  {
+   "name": "Big Bash League 2026-27",
+   "gender": "men",
+   "kind": "league",
+   "start": "2026-12-12",
+   "end": "2027-01-26",
+   "note": "Only the finals dates are listed here",
+   "source": "https://en.wikipedia.org/wiki/2026%E2%80%9327_Big_Bash_League_season",
+   "fixtures": [
+    {
+     "date": "2027-01-19",
+     "label": "Qualifier",
+     "venue": null
+    },
+    {
+     "date": "2027-01-20",
+     "label": "Knockout",
+     "venue": null
+    },
+    {
+     "date": "2027-01-23",
+     "label": "Challenger",
+     "venue": null
+    },
+    {
+     "date": "2027-01-26",
+     "label": "Final",
+     "venue": null
+    }
+   ]
+  },
+  {
+   "name": "Sri Lanka in India",
+   "gender": "men",
+   "kind": "international",
+   "start": "2026-12-13",
+   "end": "2026-12-27",
+   "source": "https://en.wikipedia.org/wiki/International_cricket_in_2026%E2%80%9327",
+   "fixtures": [
+    {
+     "date": "2026-12-27",
+     "label": "3rd T20I",
+     "venue": "Maharashtra Cricket Association Stadium, Pune"
+    }
+   ]
+  },
+  {
+   "name": "England in South Africa",
+   "gender": "men",
+   "kind": "international",
+   "start": "2026-12-17",
+   "end": "2027-01-15",
+   "source": "https://en.wikipedia.org/wiki/International_cricket_in_2026%E2%80%9327",
+   "fixtures": [
+    {
+     "date": "2026-12-26",
+     "label": "2nd Test",
+     "venue": "Centurion Park, Centurion",
+     "end": "2026-12-30"
+    },
+    {
+     "date": "2027-01-03",
+     "label": "3rd Test",
+     "venue": "Newlands Cricket Ground, Cape Town",
+     "end": "2027-01-07"
+    },
+    {
+     "date": "2027-01-10",
+     "label": "1st ODI",
+     "venue": "Boland Park, Paarl"
+    },
+    {
+     "date": "2027-01-13",
+     "label": "2nd ODI",
+     "venue": "Mangaung Oval, Bloemfontein"
+    },
+    {
+     "date": "2027-01-15",
+     "label": "3rd ODI",
+     "venue": "Mangaung Oval, Bloemfontein"
+    }
+   ]
+  },
+  {
+   "name": "Zimbabwe in India",
+   "gender": "men",
+   "kind": "international",
+   "start": "2027-01-03",
+   "end": "2027-01-09",
+   "source": "https://en.wikipedia.org/wiki/International_cricket_in_2026%E2%80%9327",
+   "fixtures": [
+    {
+     "date": "2027-01-03",
+     "label": "1st ODI",
+     "venue": "Eden Gardens, Kolkata"
+    },
+    {
+     "date": "2027-01-06",
+     "label": "2nd ODI",
+     "venue": "Rajiv Gandhi International Cricket Stadium, Hyderabad"
+    },
+    {
+     "date": "2027-01-09",
+     "label": "3rd ODI",
+     "venue": "Wankhede Stadium, Mumbai"
+    }
+   ]
+  },
+  {
+   "name": "Women's Premier League 2027",
+   "gender": "women",
+   "kind": "league",
+   "start": "2027-01-14",
+   "end": "2027-02-07",
+   "source": "https://en.wikipedia.org/wiki/2027_Women%27s_Premier_League_(cricket)",
+   "fixtures": [
+    {
+     "date": "2027-01-14",
+     "label": "Royal Challengers Bengaluru v Mumbai Indians",
+     "venue": "BCA Stadium, Vadodara"
+    },
+    {
+     "date": "2027-01-15",
+     "label": "Gujarat Giants v UP Warriorz",
+     "venue": "BCA Stadium, Vadodara"
+    },
+    {
+     "date": "2027-01-16",
+     "label": "Delhi Capitals v Royal Challengers Bengaluru",
+     "venue": "BCA Stadium, Vadodara"
+    },
+    {
+     "date": "2027-01-17",
+     "label": "UP Warriorz v Mumbai Indians",
+     "venue": "BCA Stadium, Vadodara"
+    },
+    {
+     "date": "2027-01-18",
+     "label": "Gujarat Giants v Delhi Capitals",
+     "venue": "BCA Stadium, Vadodara"
+    },
+    {
+     "date": "2027-01-19",
+     "label": "Royal Challengers Bengaluru v UP Warriorz",
+     "venue": "BCA Stadium, Vadodara"
+    },
+    {
+     "date": "2027-01-20",
+     "label": "Gujarat Giants v Mumbai Indians",
+     "venue": "BCA Stadium, Vadodara"
+    },
+    {
+     "date": "2027-01-21",
+     "label": "UP Warriorz v Delhi Capitals",
+     "venue": "BCA Stadium, Vadodara"
+    },
+    {
+     "date": "2027-01-22",
+     "label": "Gujarat Giants v Royal Challengers Bengaluru",
+     "venue": "BCA Stadium, Vadodara"
+    },
+    {
+     "date": "2027-01-23",
+     "label": "Delhi Capitals v Mumbai Indians",
+     "venue": "BCA Stadium, Vadodara"
+    },
+    {
+     "date": "2027-01-24",
+     "label": "UP Warriorz v Gujarat Giants",
+     "venue": "BCA Stadium, Vadodara"
+    },
+    {
+     "date": "2027-01-26",
+     "label": "Mumbai Indians v Royal Challengers Bengaluru",
+     "venue": "Wankhede Stadium, Mumbai"
+    },
+    {
+     "date": "2027-01-27",
+     "label": "Delhi Capitals v Gujarat Giants",
+     "venue": "Wankhede Stadium, Mumbai"
+    },
+    {
+     "date": "2027-01-28",
+     "label": "Mumbai Indians v UP Warriorz",
+     "venue": "Wankhede Stadium, Mumbai"
+    },
+    {
+     "date": "2027-01-29",
+     "label": "Royal Challengers Bengaluru v Delhi Capitals",
+     "venue": "Wankhede Stadium, Mumbai"
+    },
+    {
+     "date": "2027-01-30",
+     "label": "Mumbai Indians v Gujarat Giants",
+     "venue": "Wankhede Stadium, Mumbai"
+    },
+    {
+     "date": "2027-01-31",
+     "label": "UP Warriorz v Royal Challengers Bengaluru",
+     "venue": "Wankhede Stadium, Mumbai"
+    },
+    {
+     "date": "2027-02-01",
+     "label": "Mumbai Indians v Delhi Capitals",
+     "venue": "Wankhede Stadium, Mumbai"
+    },
+    {
+     "date": "2027-02-02",
+     "label": "Royal Challengers Bengaluru v Gujarat Giants",
+     "venue": "Wankhede Stadium, Mumbai"
+    },
+    {
+     "date": "2027-02-03",
+     "label": "Delhi Capitals v UP Warriorz",
+     "venue": "Wankhede Stadium, Mumbai"
+    },
+    {
+     "date": "2027-02-05",
+     "label": "Eliminator",
+     "venue": "Wankhede Stadium, Mumbai"
+    },
+    {
+     "date": "2027-02-07",
+     "label": "Final",
+     "venue": "Wankhede Stadium, Mumbai"
+    }
+   ]
+  },
+  {
+   "name": "Sri Lanka in New Zealand",
+   "gender": "men",
+   "kind": "international",
+   "start": "2027-01-16",
+   "end": "2027-02-16",
+   "source": "https://en.wikipedia.org/wiki/International_cricket_in_2026%E2%80%9327",
+   "fixtures": [
+    {
+     "date": "2027-01-16",
+     "label": "1st ODI",
+     "venue": "McLean Park, Napier"
+    },
+    {
+     "date": "2027-01-19",
+     "label": "2nd ODI",
+     "venue": "Basin Reserve, Wellington"
+    },
+    {
+     "date": "2027-01-22",
+     "label": "3rd ODI",
+     "venue": "University of Otago Oval, Dunedin"
+    },
+    {
+     "date": "2027-01-26",
+     "label": "1st T20I",
+     "venue": "Hagley Oval, Christchurch"
+    },
+    {
+     "date": "2027-01-29",
+     "label": "2nd T20I",
+     "venue": "Saxton Oval, Nelson"
+    },
+    {
+     "date": "2027-01-31",
+     "label": "3rd T20I",
+     "venue": "Saxton Oval, Nelson"
+    },
+    {
+     "date": "2027-02-04",
+     "label": "1st Test",
+     "venue": "Bay Oval, Tauranga",
+     "end": "2027-02-08"
+    },
+    {
+     "date": "2027-02-12",
+     "label": "2nd Test",
+     "venue": "Seddon Park, Hamilton",
+     "end": "2027-02-16"
+    }
+   ]
+  },
+  {
+   "name": "SA20 2027",
+   "gender": "men",
+   "kind": "league",
+   "start": "2027-01-17",
+   "end": "2027-02-21",
+   "note": "Only the opening match is listed here",
+   "source": "https://en.wikipedia.org/wiki/2027_SA20",
+   "fixtures": [
+    {
+     "date": "2027-01-17",
+     "label": "Sunrisers Eastern Cape v Pretoria Capitals",
+     "venue": "St George's Park, Gqeberha"
+    }
+   ]
+  },
+  {
+   "name": "Ireland in Pakistan",
+   "gender": "men",
+   "kind": "international",
+   "start": "2027-01-20",
+   "end": "2027-01-24",
+   "source": "https://en.wikipedia.org/wiki/International_cricket_in_2026%E2%80%9327",
+   "fixtures": [
+    {
+     "date": "2027-01-20",
+     "label": "1st ODI",
+     "venue": "Gaddafi Stadium, Lahore"
+    },
+    {
+     "date": "2027-01-22",
+     "label": "2nd ODI",
+     "venue": "Gaddafi Stadium, Lahore"
+    },
+    {
+     "date": "2027-01-24",
+     "label": "3rd ODI",
+     "venue": "Gaddafi Stadium, Lahore"
+    }
+   ]
+  },
+  {
+   "name": "Australia in India",
+   "gender": "men",
+   "kind": "international",
+   "start": "2027-01-21",
+   "end": "2027-03-03",
+   "source": "https://en.wikipedia.org/wiki/International_cricket_in_2026%E2%80%9327",
+   "fixtures": [
+    {
+     "date": "2027-01-21",
+     "label": "1st Test",
+     "venue": "Vidarbha Cricket Association Stadium, Nagpur",
+     "end": "2027-01-25"
+    },
+    {
+     "date": "2027-01-29",
+     "label": "2nd Test",
+     "venue": "M. A. Chidambaram Stadium, Chennai",
+     "end": "2027-02-02"
+    },
+    {
+     "date": "2027-02-11",
+     "label": "3rd Test",
+     "venue": "Assam Cricket Association Stadium, Guwahati",
+     "end": "2027-02-15"
+    },
+    {
+     "date": "2027-02-19",
+     "label": "4th Test",
+     "venue": "JSCA International Stadium Complex, Ranchi",
+     "end": "2027-02-23"
+    },
+    {
+     "date": "2027-02-27",
+     "label": "5th Test",
+     "venue": "Narendra Modi Stadium, Ahmedabad",
+     "end": "2027-03-03"
+    }
+   ]
+  },
+  {
+   "name": "Under-19 Women's T20 World Cup 2027",
+   "gender": "women",
+   "kind": "international",
+   "start": "2027-01-21",
+   "end": null,
+   "note": "In Bangladesh and Nepal",
+   "source": "https://en.wikipedia.org/wiki/International_cricket_in_2026%E2%80%9327",
+   "fixtures": []
+  },
+  {
+   "name": "England in Sri Lanka",
+   "gender": "women",
+   "kind": "international",
+   "start": "2027-02-01",
+   "end": "2027-03-08",
+   "source": "https://en.wikipedia.org/wiki/International_cricket_in_2026%E2%80%9327",
+   "fixtures": [
+    {
+     "date": "2027-02-01",
+     "label": "1st T20I",
+     "venue": "Pallekele International Cricket Stadium, Kandy"
+    },
+    {
+     "date": "2027-02-03",
+     "label": "2nd T20I",
+     "venue": "Pallekele International Cricket Stadium, Kandy"
+    },
+    {
+     "date": "2027-02-05",
+     "label": "3rd T20I",
+     "venue": "Pallekele International Cricket Stadium, Kandy"
+    },
+    {
+     "date": "2027-03-04",
+     "label": "1st ODI",
+     "venue": "Rangiri Dambulla International Stadium, Dambulla"
+    },
+    {
+     "date": "2027-03-06",
+     "label": "2nd ODI",
+     "venue": "Rangiri Dambulla International Stadium, Dambulla"
+    },
+    {
+     "date": "2027-03-08",
+     "label": "3rd ODI",
+     "venue": "Rangiri Dambulla International Stadium, Dambulla"
+    }
+   ]
+  },
+  {
+   "name": "Afghanistan in West Indies",
+   "gender": "men",
+   "kind": "international",
+   "start": "2027-02-01",
+   "end": null,
+   "monthOnly": true,
+   "note": "1 Test, 3 ODIs, 3 T20Is",
+   "source": "https://en.wikipedia.org/wiki/International_cricket_in_2026%E2%80%9327",
+   "fixtures": []
+  },
+  {
+   "name": "England in Bangladesh",
+   "gender": "men",
+   "kind": "international",
+   "start": "2027-02-14",
+   "end": "2027-02-26",
+   "source": "https://en.wikipedia.org/wiki/International_cricket_in_2026%E2%80%9327",
+   "fixtures": [
+    {
+     "date": "2027-02-14",
+     "label": "1st Test",
+     "venue": "Sher-e-Bangla National Cricket Stadium, Dhaka",
+     "end": "2027-02-18"
+    },
+    {
+     "date": "2027-02-22",
+     "label": "2nd Test",
+     "venue": "Sylhet International Cricket Stadium, Sylhet",
+     "end": "2027-02-26"
+    }
+   ]
+  },
+  {
+   "name": "ICC Women's Champions Trophy 2027",
+   "gender": "women",
+   "kind": "international",
+   "start": "2027-02-14",
+   "end": "2027-02-28",
+   "source": "https://en.wikipedia.org/wiki/2027_ICC_Women%27s_Champions_Trophy",
+   "fixtures": [
+    {
+     "date": "2027-02-14",
+     "label": "Australia v New Zealand",
+     "venue": "Baroda Cricket Association Stadium, Vadodara"
+    },
+    {
+     "date": "2027-02-14",
+     "label": "India v England",
+     "venue": "Brabourne Stadium, Mumbai"
+    },
+    {
+     "date": "2027-02-15",
+     "label": "South Africa v Sri Lanka",
+     "venue": "Baroda Cricket Association Stadium, Vadodara"
+    },
+    {
+     "date": "2027-02-16",
+     "label": "India v New Zealand",
+     "venue": "Brabourne Stadium, Mumbai"
+    },
+    {
+     "date": "2027-02-17",
+     "label": "Australia v Sri Lanka",
+     "venue": "Baroda Cricket Association Stadium, Vadodara"
+    },
+    {
+     "date": "2027-02-18",
+     "label": "England v South Africa",
+     "venue": "Baroda Cricket Association Stadium, Vadodara"
+    },
+    {
+     "date": "2027-02-19",
+     "label": "New Zealand v Sri Lanka",
+     "venue": "Brabourne Stadium, Mumbai"
+    },
+    {
+     "date": "2027-02-20",
+     "label": "India v South Africa",
+     "venue": "Baroda Cricket Association Stadium, Vadodara"
+    },
+    {
+     "date": "2027-02-21",
+     "label": "Australia v England",
+     "venue": "Brabourne Stadium, Mumbai"
+    },
+    {
+     "date": "2027-02-22",
+     "label": "New Zealand v South Africa",
+     "venue": "Baroda Cricket Association Stadium, Vadodara"
+    },
+    {
+     "date": "2027-02-23",
+     "label": "England v Sri Lanka",
+     "venue": "Baroda Cricket Association Stadium, Vadodara"
+    },
+    {
+     "date": "2027-02-23",
+     "label": "India v Australia",
+     "venue": "Brabourne Stadium, Mumbai"
+    },
+    {
+     "date": "2027-02-25",
+     "label": "England v New Zealand",
+     "venue": "Baroda Cricket Association Stadium, Vadodara"
+    },
+    {
+     "date": "2027-02-25",
+     "label": "India v Sri Lanka",
+     "venue": "Brabourne Stadium, Mumbai"
+    },
+    {
+     "date": "2027-02-26",
+     "label": "Australia v South Africa",
+     "venue": "Brabourne Stadium, Mumbai"
+    },
+    {
+     "date": "2027-02-28",
+     "label": "Final",
+     "venue": "Brabourne Stadium, Mumbai"
+    }
+   ]
+  },
+  {
+   "name": "Afghanistan v Ireland",
+   "gender": "men",
+   "kind": "international",
+   "start": "2027-03-01",
+   "end": null,
+   "monthOnly": true,
+   "note": "1 Test, 3 ODIs, 3 T20Is",
+   "source": "https://en.wikipedia.org/wiki/International_cricket_in_2026%E2%80%9327",
+   "fixtures": []
+  },
+  {
+   "name": "New Zealand in Pakistan",
+   "gender": "men",
+   "kind": "international",
+   "start": "2027-03-01",
+   "end": null,
+   "monthOnly": true,
+   "note": "2 Tests",
+   "source": "https://en.wikipedia.org/wiki/International_cricket_in_2026%E2%80%9327",
+   "fixtures": []
+  },
+  {
+   "name": "South Africa in Sri Lanka",
+   "gender": "men",
+   "kind": "international",
+   "start": "2027-03-03",
+   "end": "2027-03-15",
+   "source": "https://en.wikipedia.org/wiki/International_cricket_in_2026%E2%80%9327",
+   "fixtures": [
+    {
+     "date": "2027-03-03",
+     "label": "1st Test",
+     "venue": "Galle International Stadium, Galle",
+     "end": "2027-03-07"
+    },
+    {
+     "date": "2027-03-11",
+     "label": "2nd Test",
+     "venue": "Pallekele International Cricket Stadium, Pallekele",
+     "end": "2027-03-15"
+    }
+   ]
+  },
+  {
+   "name": "Australia in South Africa",
+   "gender": "women",
+   "kind": "international",
+   "start": "2027-03-24",
+   "end": "2027-04-18",
+   "source": "https://en.wikipedia.org/wiki/International_cricket_in_2026%E2%80%9327",
+   "fixtures": [
+    {
+     "date": "2027-03-24",
+     "label": "1st T20I",
+     "venue": "De Beers Diamond Oval, Kimberley"
+    },
+    {
+     "date": "2027-03-27",
+     "label": "2nd T20I",
+     "venue": "Willowmoore Park, Benoni"
+    },
+    {
+     "date": "2027-03-30",
+     "label": "3rd T20I",
+     "venue": "JB Marks Oval, Potchefstroom"
+    },
+    {
+     "date": "2027-04-03",
+     "label": "1st ODI",
+     "venue": "Kingsmead Cricket Ground, Durban"
+    },
+    {
+     "date": "2027-04-07",
+     "label": "2nd ODI",
+     "venue": "Boland Park, Paarl"
+    },
+    {
+     "date": "2027-04-10",
+     "label": "3rd ODI",
+     "venue": "St George's Park Cricket Ground, Gqeberha"
+    },
+    {
+     "date": "2027-04-15",
+     "label": "Only Test",
+     "venue": "Buffalo Park, East London",
+     "end": "2027-04-18"
+    }
+   ]
+  },
+  {
+   "name": "Bangladesh in Nepal",
+   "gender": "men",
+   "kind": "international",
+   "start": "2027-03-26",
+   "end": "2027-03-30",
+   "source": "https://en.wikipedia.org/wiki/International_cricket_in_2026%E2%80%9327",
+   "fixtures": [
+    {
+     "date": "2027-03-26",
+     "label": "1st T20I",
+     "venue": "Tribhuvan University International Cricket Ground, Kirtipur"
+    },
+    {
+     "date": "2027-03-28",
+     "label": "2nd T20I",
+     "venue": "Tribhuvan University International Cricket Ground, Kirtipur"
+    },
+    {
+     "date": "2027-03-30",
+     "label": "3rd T20I",
+     "venue": "Tribhuvan University International Cricket Ground, Kirtipur"
+    }
+   ]
+  },
+  {
+   "name": "Indian Premier League 2027",
+   "gender": "men",
+   "kind": "league",
+   "start": "2027-03-27",
+   "end": "2027-05-30",
+   "note": "74 matches, fixtures not listed yet",
+   "source": "https://en.wikipedia.org/wiki/2027_Indian_Premier_League",
+   "fixtures": []
+  }
+ ]
+}
