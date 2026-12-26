@@ -8,6 +8,7 @@ import { BUCKETS, type ChatMessage } from "../shared/types";
 import { ask } from "./ai/ask";
 import { createLlm, type Llm } from "./ai/llm";
 import { moderate } from "./ai/moderation";
+import { archiveRoutes } from "./archive";
 import { Auth } from "./auth";
 import type { Db } from "./db";
 import { HttpError, parse } from "./errors";
@@ -176,6 +177,8 @@ export async function createApp(db: Db, options: { llm?: Llm; intervalMs?: numbe
     await push.unsubscribe(parse(z.object({ endpoint: z.string().max(1000) }), req.body).endpoint);
     res.json({ ok: true });
   });
+
+  api.use(archiveRoutes());
 
   api.use((_req, _res) => {
     throw new HttpError(404, "not_found", "There is nothing at this address.");

@@ -1,0 +1,1682 @@
+{
+ "source": {
+  "name": "ICC rankings, as listed on Wikipedia",
+  "url": "https://en.wikipedia.org/wiki/ICC_Men%27s_Player_Rankings"
+ },
+ "tables": [
+  {
+   "gender": "women",
+   "format": "T20I",
+   "type": "teams",
+   "asOf": "2026-12-15",
+   "rows": [
+    {
+     "name": "Australia",
+     "team": null,
+     "matches": 30,
+     "rating": 292,
+     "rank": 1
+    },
+    {
+     "name": "England",
+     "team": null,
+     "matches": 38,
+     "rating": 276,
+     "rank": 2
+    },
+    {
+     "name": "India",
+     "team": null,
+     "matches": 52,
+     "rating": 265,
+     "rank": 3
+    },
+    {
+     "name": "New Zealand",
+     "team": null,
+     "matches": 37,
+     "rating": 249,
+     "rank": 4
+    },
+    {
+     "name": "South Africa",
+     "team": null,
+     "matches": 43,
+     "rating": 246,
+     "rank": 5
+    },
+    {
+     "name": "Sri Lanka",
+     "team": null,
+     "matches": 53,
+     "rating": 240,
+     "rank": 6
+    },
+    {
+     "name": "West Indies",
+     "team": null,
+     "matches": 39,
+     "rating": 237,
+     "rank": 7
+    },
+    {
+     "name": "Pakistan",
+     "team": null,
+     "matches": 51,
+     "rating": 210,
+     "rank": 8
+    },
+    {
+     "name": "Ireland",
+     "team": null,
+     "matches": 50,
+     "rating": 203,
+     "rank": 9
+    },
+    {
+     "name": "Bangladesh",
+     "team": null,
+     "matches": 50,
+     "rating": 192,
+     "rank": 10
+    },
+    {
+     "name": "Scotland",
+     "team": null,
+     "matches": 45,
+     "rating": 169,
+     "rank": 11
+    },
+    {
+     "name": "Thailand",
+     "team": null,
+     "matches": 69,
+     "rating": 151,
+     "rank": 12
+    },
+    {
+     "name": "Netherlands",
+     "team": null,
+     "matches": 56,
+     "rating": 144,
+     "rank": 13
+    },
+    {
+     "name": "Papua New Guinea",
+     "team": null,
+     "matches": 36,
+     "rating": 139,
+     "rank": 14
+    },
+    {
+     "name": "United Arab Emirates",
+     "team": null,
+     "matches": 53,
+     "rating": 137,
+     "rank": 15
+    },
+    {
+     "name": "Zimbabwe",
+     "team": null,
+     "matches": 53,
+     "rating": 122,
+     "rank": 16
+    },
+    {
+     "name": "Uganda",
+     "team": null,
+     "matches": 61,
+     "rating": 113,
+     "rank": 17
+    },
+    {
+     "name": "Namibia",
+     "team": null,
+     "matches": 53,
+     "rating": 107,
+     "rank": 18
+    },
+    {
+     "name": "Tanzania",
+     "team": null,
+     "matches": 38,
+     "rating": 95,
+     "rank": 19
+    },
+    {
+     "name": "United States of America",
+     "team": null,
+     "matches": 35,
+     "rating": 95,
+     "rank": 20
+    }
+   ]
+  },
+  {
+   "gender": "women",
+   "format": "ODI",
+   "type": "teams",
+   "asOf": "2026-12-23",
+   "rows": [
+    {
+     "name": "Australia",
+     "team": null,
+     "matches": 33,
+     "rating": 165,
+     "rank": 1
+    },
+    {
+     "name": "India",
+     "team": null,
+     "matches": 36,
+     "rating": 127,
+     "rank": 2
+    },
+    {
+     "name": "England",
+     "team": null,
+     "matches": 29,
+     "rating": 126,
+     "rank": 3
+    },
+    {
+     "name": "New Zealand",
+     "team": null,
+     "matches": 27,
+     "rating": 99,
+     "rank": 4
+    },
+    {
+     "name": "South Africa",
+     "team": null,
+     "matches": 39,
+     "rating": 98,
+     "rank": 5
+    },
+    {
+     "name": "Sri Lanka",
+     "team": null,
+     "matches": 26,
+     "rating": 88,
+     "rank": 6
+    },
+    {
+     "name": "Pakistan",
+     "team": null,
+     "matches": 29,
+     "rating": 75,
+     "rank": 7
+    },
+    {
+     "name": "West Indies",
+     "team": null,
+     "matches": 32,
+     "rating": 71,
+     "rank": 8
+    },
+    {
+     "name": "Bangladesh",
+     "team": null,
+     "matches": 27,
+     "rating": 69,
+     "rank": 9
+    },
+    {
+     "name": "Ireland",
+     "team": null,
+     "matches": 25,
+     "rating": 45,
+     "rank": 10
+    },
+    {
+     "name": "Scotland",
+     "team": null,
+     "matches": 9,
+     "rating": 44,
+     "rank": 11
+    },
+    {
+     "name": "Netherlands",
+     "team": null,
+     "matches": 5,
+     "rating": 42,
+     "rank": 12
+    },
+    {
+     "name": "Thailand",
+     "team": null,
+     "matches": 7,
+     "rating": 35,
+     "rank": 13
+    },
+    {
+     "name": "Zimbabwe",
+     "team": null,
+     "matches": 25,
+     "rating": 14,
+     "rank": 14
+    },
+    {
+     "name": "United Arab Emirates",
+     "team": null,
+     "matches": 8,
+     "rating": 10,
+     "rank": 15
+    },
+    {
+     "name": "Papua New Guinea",
+     "team": null,
+     "matches": 12,
+     "rating": 3,
+     "rank": 16
+    }
+   ]
+  },
+  {
+   "gender": "men",
+   "format": "T20I",
+   "type": "teams",
+   "asOf": "2026-12-25",
+   "rows": [
+    {
+     "name": "England",
+     "team": null,
+     "matches": 46,
+     "rating": 269,
+     "rank": 1
+    },
+    {
+     "name": "India",
+     "team": null,
+     "matches": 77,
+     "rating": 267,
+     "rank": 2
+    },
+    {
+     "name": "Australia",
+     "team": null,
+     "matches": 43,
+     "rating": 260,
+     "rank": 3
+    },
+    {
+     "name": "New Zealand",
+     "team": null,
+     "matches": 55,
+     "rating": 248,
+     "rank": 4
+    },
+    {
+     "name": "South Africa",
+     "team": null,
+     "matches": 54,
+     "rating": 244,
+     "rank": 5
+    },
+    {
+     "name": "Pakistan",
+     "team": null,
+     "matches": 62,
+     "rating": 240,
+     "rank": 6
+    },
+    {
+     "name": "West Indies",
+     "team": null,
+     "matches": 60,
+     "rating": 236,
+     "rank": 7
+    },
+    {
+     "name": "Bangladesh",
+     "team": null,
+     "matches": 56,
+     "rating": 222,
+     "rank": 8
+    },
+    {
+     "name": "Sri Lanka",
+     "team": null,
+     "matches": 53,
+     "rating": 221,
+     "rank": 9
+    },
+    {
+     "name": "Afghanistan",
+     "team": null,
+     "matches": 44,
+     "rating": 220,
+     "rank": 10
+    },
+    {
+     "name": "Ireland",
+     "team": null,
+     "matches": 29,
+     "rating": 205,
+     "rank": 11
+    },
+    {
+     "name": "Zimbabwe",
+     "team": null,
+     "matches": 62,
+     "rating": 200,
+     "rank": 12
+    },
+    {
+     "name": "United States of America",
+     "team": null,
+     "matches": 20,
+     "rating": 183,
+     "rank": 13
+    },
+    {
+     "name": "Nepal",
+     "team": null,
+     "matches": 44,
+     "rating": 181,
+     "rank": 14
+    },
+    {
+     "name": "Netherlands",
+     "team": null,
+     "matches": 24,
+     "rating": 180,
+     "rank": 15
+    },
+    {
+     "name": "Namibia",
+     "team": null,
+     "matches": 41,
+     "rating": 179,
+     "rank": 16
+    },
+    {
+     "name": "Scotland",
+     "team": null,
+     "matches": 23,
+     "rating": 179,
+     "rank": 17
+    },
+    {
+     "name": "United Arab Emirates",
+     "team": null,
+     "matches": 57,
+     "rating": 175,
+     "rank": 18
+    },
+    {
+     "name": "Oman",
+     "team": null,
+     "matches": 44,
+     "rating": 152,
+     "rank": 19
+    },
+    {
+     "name": "Canada",
+     "team": null,
+     "matches": 26,
+     "rating": 149,
+     "rank": 20
+    }
+   ]
+  },
+  {
+   "gender": "men",
+   "format": "ODI",
+   "type": "teams",
+   "asOf": "2026-12-20",
+   "rows": [
+    {
+     "name": "India",
+     "team": null,
+     "matches": 43,
+     "rating": 116,
+     "rank": 1
+    },
+    {
+     "name": "New Zealand",
+     "team": null,
+     "matches": 39,
+     "rating": 107,
+     "rank": 2
+    },
+    {
+     "name": "South Africa",
+     "team": null,
+     "matches": 37,
+     "rating": 106,
+     "rank": 3
+    },
+    {
+     "name": "Pakistan",
+     "team": null,
+     "matches": 37,
+     "rating": 104,
+     "rank": 4
+    },
+    {
+     "name": "Australia",
+     "team": null,
+     "matches": 38,
+     "rating": 100,
+     "rank": 5
+    },
+    {
+     "name": "England",
+     "team": null,
+     "matches": 41,
+     "rating": 95,
+     "rank": 6
+    },
+    {
+     "name": "Sri Lanka",
+     "team": null,
+     "matches": 47,
+     "rating": 94,
+     "rank": 7
+    },
+    {
+     "name": "Afghanistan",
+     "team": null,
+     "matches": 31,
+     "rating": 94,
+     "rank": 8
+    },
+    {
+     "name": "West Indies",
+     "team": null,
+     "matches": 37,
+     "rating": 79,
+     "rank": 9
+    },
+    {
+     "name": "Bangladesh",
+     "team": null,
+     "matches": 44,
+     "rating": 79,
+     "rank": 10
+    },
+    {
+     "name": "Zimbabwe",
+     "team": null,
+     "matches": 21,
+     "rating": 63,
+     "rank": 11
+    },
+    {
+     "name": "Scotland",
+     "team": null,
+     "matches": 28,
+     "rating": 45,
+     "rank": 12
+    },
+    {
+     "name": "Ireland",
+     "team": null,
+     "matches": 21,
+     "rating": 44,
+     "rank": 13
+    },
+    {
+     "name": "Netherlands",
+     "team": null,
+     "matches": 34,
+     "rating": 44,
+     "rank": 14
+    },
+    {
+     "name": "United States of America",
+     "team": null,
+     "matches": 30,
+     "rating": 41,
+     "rank": 15
+    },
+    {
+     "name": "Nepal",
+     "team": null,
+     "matches": 41,
+     "rating": 34,
+     "rank": 16
+    },
+    {
+     "name": "Namibia",
+     "team": null,
+     "matches": 34,
+     "rating": 31,
+     "rank": 17
+    },
+    {
+     "name": "United Arab Emirates",
+     "team": null,
+     "matches": 38,
+     "rating": 18,
+     "rank": 18
+    },
+    {
+     "name": "Oman",
+     "team": null,
+     "matches": 32,
+     "rating": 17,
+     "rank": 19
+    },
+    {
+     "name": "Canada",
+     "team": null,
+     "matches": 29,
+     "rating": 15,
+     "rank": 20
+    }
+   ]
+  },
+  {
+   "gender": "men",
+   "format": "Test",
+   "type": "teams",
+   "asOf": "2026-12-01",
+   "rows": [
+    {
+     "name": "South Africa",
+     "team": null,
+     "matches": 26,
+     "rating": 125,
+     "rank": 1
+    },
+    {
+     "name": "Australia",
+     "team": null,
+     "matches": 31,
+     "rating": 122,
+     "rank": 2
+    },
+    {
+     "name": "New Zealand",
+     "team": null,
+     "matches": 25,
+     "rating": 106,
+     "rank": 3
+    },
+    {
+     "name": "India",
+     "team": null,
+     "matches": 32,
+     "rating": 105,
+     "rank": 4
+    },
+    {
+     "name": "England",
+     "team": null,
+     "matches": 36,
+     "rating": 102,
+     "rank": 5
+    },
+    {
+     "name": "West Indies",
+     "team": null,
+     "matches": 30,
+     "rating": 78,
+     "rank": 6
+    },
+    {
+     "name": "Pakistan",
+     "team": null,
+     "matches": 26,
+     "rating": 75,
+     "rank": 7
+    },
+    {
+     "name": "Bangladesh",
+     "team": null,
+     "matches": 31,
+     "rating": 72,
+     "rank": 8
+    },
+    {
+     "name": "Sri Lanka",
+     "team": null,
+     "matches": 22,
+     "rating": 70,
+     "rank": 9
+    },
+    {
+     "name": "Zimbabwe",
+     "team": null,
+     "matches": 16,
+     "rating": 21,
+     "rank": 10
+    }
+   ]
+  },
+  {
+   "gender": "men",
+   "format": "Test",
+   "type": "batting",
+   "asOf": "2026-12-22",
+   "rows": [
+    {
+     "rank": 1,
+     "name": "Joe Root",
+     "team": "England",
+     "rating": 875
+    },
+    {
+     "rank": 2,
+     "name": "Harry Brook",
+     "team": "England",
+     "rating": 816
+    },
+    {
+     "rank": 3,
+     "name": "Travis Head",
+     "team": "Australia",
+     "rating": 803
+    },
+    {
+     "rank": 4,
+     "name": "Temba Bavuma",
+     "team": "South Africa",
+     "rating": 802
+    },
+    {
+     "rank": 5,
+     "name": "Steven Smith",
+     "team": "Australia",
+     "rating": 774
+    },
+    {
+     "rank": 6,
+     "name": "Rishabh Pant",
+     "team": "India",
+     "rating": 735
+    },
+    {
+     "rank": 7,
+     "name": "Glenn Phillips",
+     "team": "New Zealand",
+     "rating": 721
+    },
+    {
+     "rank": 8,
+     "name": "Shubman Gill",
+     "team": "India",
+     "rating": 716
+    },
+    {
+     "rank": 9,
+     "name": "Devon Conway",
+     "team": "New Zealand",
+     "rating": 714
+    },
+    {
+     "rank": 10,
+     "name": "Rahmat Shah",
+     "team": "Afghanistan",
+     "rating": 712
+    }
+   ]
+  },
+  {
+   "gender": "men",
+   "format": "Test",
+   "type": "bowling",
+   "asOf": "2026-12-22",
+   "rows": [
+    {
+     "rank": 1,
+     "name": "Ollie Robinson",
+     "team": "England",
+     "rating": 877
+    },
+    {
+     "rank": 2,
+     "name": "Mitchell Starc",
+     "team": "Australia",
+     "rating": 869
+    },
+    {
+     "rank": 3,
+     "name": "Jasprit Bumrah",
+     "team": "India",
+     "rating": 845
+    },
+    {
+     "rank": 4,
+     "name": "Scott Boland",
+     "team": "Australia",
+     "rating": 842
+    },
+    {
+     "rank": 5,
+     "name": "Marco Jansen",
+     "team": "South Africa",
+     "rating": 837
+    },
+    {
+     "rank": 6,
+     "name": "Kagiso Rabada",
+     "team": "South Africa",
+     "rating": 815
+    },
+    {
+     "rank": 7,
+     "name": "Simon Harmer",
+     "team": "South Africa",
+     "rating": 814
+    },
+    {
+     "rank": 8,
+     "name": "Matt Henry",
+     "team": "New Zealand",
+     "rating": 805
+    },
+    {
+     "rank": 9,
+     "name": "Josh Hazlewood",
+     "team": "Australia",
+     "rating": 769
+    },
+    {
+     "rank": 10,
+     "name": "Pat Cummins",
+     "team": "Australia",
+     "rating": 765
+    }
+   ]
+  },
+  {
+   "gender": "men",
+   "format": "Test",
+   "type": "allrounders",
+   "asOf": "2026-12-22",
+   "rows": [
+    {
+     "rank": 1,
+     "name": "Marco Jansen",
+     "team": "South Africa",
+     "rating": 421
+    },
+    {
+     "rank": 2,
+     "name": "Ravindra Jadeja",
+     "team": "India",
+     "rating": 406
+    },
+    {
+     "rank": 3,
+     "name": "Wiaan Mulder",
+     "team": "South Africa",
+     "rating": 351
+    },
+    {
+     "rank": 4,
+     "name": "Mehidy Hasan Miraz",
+     "team": "Bangladesh",
+     "rating": 271
+    },
+    {
+     "rank": 5,
+     "name": "Ollie Robinson",
+     "team": "England",
+     "rating": 248
+    },
+    {
+     "rank": 6,
+     "name": "Simon Harmer",
+     "team": "South Africa",
+     "rating": 245
+    },
+    {
+     "rank": 7,
+     "name": "Washington Sundar",
+     "team": "India",
+     "rating": 238
+    },
+    {
+     "rank": 8,
+     "name": "Pat Cummins",
+     "team": "Australia",
+     "rating": 236
+    },
+    {
+     "rank": 9,
+     "name": "Mitchell Starc",
+     "team": "Australia",
+     "rating": 234
+    },
+    {
+     "rank": 10,
+     "name": "Gus Atkinson",
+     "team": "England",
+     "rating": 231
+    }
+   ]
+  },
+  {
+   "gender": "men",
+   "format": "ODI",
+   "type": "batting",
+   "asOf": "2026-12-22",
+   "rows": [
+    {
+     "rank": 1,
+     "name": "Shubman Gill",
+     "team": "India",
+     "rating": 818
+    },
+    {
+     "rank": 2,
+     "name": "Virat Kohli",
+     "team": "India",
+     "rating": 781
+    },
+    {
+     "rank": 3,
+     "name": "Daryl Mitchell",
+     "team": "New Zealand",
+     "rating": 778
+    },
+    {
+     "rank": 4,
+     "name": "Rohit Sharma",
+     "team": "India",
+     "rating": 770
+    },
+    {
+     "rank": 5,
+     "name": "Ben Duckett",
+     "team": "England",
+     "rating": 754
+    },
+    {
+     "rank": 6,
+     "name": "Ibrahim Zadran",
+     "team": "Afghanistan",
+     "rating": 752
+    },
+    {
+     "rank": 7,
+     "name": "Shai Hope",
+     "team": "West Indies",
+     "rating": 710
+    },
+    {
+     "rank": 8,
+     "name": "Kusal Mendis",
+     "team": "Sri Lanka",
+     "rating": 679
+    },
+    {
+     "rank": 9,
+     "name": "Babar Azam",
+     "team": "Pakistan",
+     "rating": 661
+    },
+    {
+     "rank": 10,
+     "name": "Joe Root",
+     "team": "England",
+     "rating": 645
+    }
+   ]
+  },
+  {
+   "gender": "men",
+   "format": "ODI",
+   "type": "bowling",
+   "asOf": "2026-12-22",
+   "rows": [
+    {
+     "rank": 1,
+     "name": "Rashid Khan",
+     "team": "Afghanistan",
+     "rating": 760
+    },
+    {
+     "rank": 2,
+     "name": "Keshav Maharaj",
+     "team": "South Africa",
+     "rating": 651
+    },
+    {
+     "rank": 3,
+     "name": "Abrar Ahmed",
+     "team": "Pakistan",
+     "rating": 642
+    },
+    {
+     "rank": 4,
+     "name": "Shaheen Shah Afridi",
+     "team": "Pakistan",
+     "rating": 621
+    },
+    {
+     "rank": 5,
+     "name": "Mitchell Santner",
+     "team": "New Zealand",
+     "rating": 610
+    },
+    {
+     "rank": 5,
+     "name": "Azmatullah Omarzai",
+     "team": "Afghanistan",
+     "rating": 610
+    },
+    {
+     "rank": 7,
+     "name": "Bernard Scholtz",
+     "team": "Namibia",
+     "rating": 606
+    },
+    {
+     "rank": 8,
+     "name": "Matt Henry",
+     "team": "New Zealand",
+     "rating": 591
+    },
+    {
+     "rank": 8,
+     "name": "Jofra Archer",
+     "team": "England",
+     "rating": 591
+    },
+    {
+     "rank": 8,
+     "name": "Jayden Seales",
+     "team": "West Indies",
+     "rating": 591
+    }
+   ]
+  },
+  {
+   "gender": "men",
+   "format": "ODI",
+   "type": "allrounders",
+   "asOf": "2026-12-22",
+   "rows": [
+    {
+     "rank": 1,
+     "name": "Azmatullah Omarzai",
+     "team": "Afghanistan",
+     "rating": 359
+    },
+    {
+     "rank": 2,
+     "name": "Sikandar Raza",
+     "team": "Zimbabwe",
+     "rating": 288
+    },
+    {
+     "rank": 3,
+     "name": "Mohammad Nabi",
+     "team": "Afghanistan",
+     "rating": 251
+    },
+    {
+     "rank": 4,
+     "name": "Rashid Khan",
+     "team": "Afghanistan",
+     "rating": 245
+    },
+    {
+     "rank": 5,
+     "name": "Mehidy Hasan Miraz",
+     "team": "Bangladesh",
+     "rating": 244
+    },
+    {
+     "rank": 6,
+     "name": "Mitchell Santner",
+     "team": "New Zealand",
+     "rating": 241
+    },
+    {
+     "rank": 7,
+     "name": "Brandon McMullen",
+     "team": "Scotland",
+     "rating": 238
+    },
+    {
+     "rank": 8,
+     "name": "Michael Bracewell",
+     "team": "New Zealand",
+     "rating": 233
+    },
+    {
+     "rank": 9,
+     "name": "Axar Patel",
+     "team": "India",
+     "rating": 218
+    },
+    {
+     "rank": 10,
+     "name": "Curtis Campher",
+     "team": "Ireland",
+     "rating": 195
+    },
+    {
+     "rank": 10,
+     "name": "Gudakesh Motie",
+     "team": "West Indies",
+     "rating": 195
+    }
+   ]
+  },
+  {
+   "gender": "men",
+   "format": "T20I",
+   "type": "batting",
+   "asOf": "2026-12-22",
+   "rows": [
+    {
+     "rank": 1,
+     "name": "Abhishek Sharma",
+     "team": "India",
+     "rating": 893
+    },
+    {
+     "rank": 2,
+     "name": "Sahibzada Farhan",
+     "team": "Pakistan",
+     "rating": 883
+    },
+    {
+     "rank": 3,
+     "name": "Ishan Kishan",
+     "team": "India",
+     "rating": 869
+    },
+    {
+     "rank": 4,
+     "name": "Dewald Brevis",
+     "team": "South Africa",
+     "rating": 826
+    },
+    {
+     "rank": 5,
+     "name": "Mitchell Marsh",
+     "team": "Australia",
+     "rating": 804
+    },
+    {
+     "rank": 6,
+     "name": "Harry Brook",
+     "team": "England",
+     "rating": 783
+    },
+    {
+     "rank": 7,
+     "name": "Shai Hope",
+     "team": "West Indies",
+     "rating": 759
+    },
+    {
+     "rank": 8,
+     "name": "Jos Buttler",
+     "team": "England",
+     "rating": 750
+    },
+    {
+     "rank": 9,
+     "name": "Shreyas Iyer",
+     "team": "India",
+     "rating": 749
+    },
+    {
+     "rank": 10,
+     "name": "Phil Salt",
+     "team": "England",
+     "rating": 741
+    }
+   ]
+  },
+  {
+   "gender": "men",
+   "format": "T20I",
+   "type": "bowling",
+   "asOf": "2026-12-22",
+   "rows": [
+    {
+     "rank": 1,
+     "name": "Rashid Khan",
+     "team": "Afghanistan",
+     "rating": 731
+    },
+    {
+     "rank": 2,
+     "name": "Adil Rashid",
+     "team": "England",
+     "rating": 721
+    },
+    {
+     "rank": 3,
+     "name": "Abrar Ahmed",
+     "team": "Pakistan",
+     "rating": 695
+    },
+    {
+     "rank": 4,
+     "name": "Adam Zampa",
+     "team": "Australia",
+     "rating": 687
+    },
+    {
+     "rank": 5,
+     "name": "Nasum Ahmed",
+     "team": "Bangladesh",
+     "rating": 683
+    },
+    {
+     "rank": 6,
+     "name": "Mitchell Santner",
+     "team": "New Zealand",
+     "rating": 676
+    },
+    {
+     "rank": 7,
+     "name": "Jamie Overton",
+     "team": "England",
+     "rating": 671
+    },
+    {
+     "rank": 8,
+     "name": "Liam Dawson",
+     "team": "England",
+     "rating": 664
+    },
+    {
+     "rank": 9,
+     "name": "Axar Patel",
+     "team": "India",
+     "rating": 652
+    },
+    {
+     "rank": 10,
+     "name": "Nathan Ellis",
+     "team": "Australia",
+     "rating": 642
+    }
+   ]
+  },
+  {
+   "gender": "men",
+   "format": "T20I",
+   "type": "allrounders",
+   "asOf": "2026-12-22",
+   "rows": [
+    {
+     "rank": 1,
+     "name": "Sikandar Raza",
+     "team": "Zimbabwe",
+     "rating": 331
+    },
+    {
+     "rank": 2,
+     "name": "Saim Ayub",
+     "team": "Pakistan",
+     "rating": 290
+    },
+    {
+     "rank": 3,
+     "name": "Azmatullah Omarzai",
+     "team": "Afghanistan",
+     "rating": 279
+    },
+    {
+     "rank": 4,
+     "name": "Roston Chase",
+     "team": "West Indies",
+     "rating": 258
+    },
+    {
+     "rank": 5,
+     "name": "Dipendra Singh Airee",
+     "team": "Nepal",
+     "rating": 255
+    },
+    {
+     "rank": 6,
+     "name": "Sam Curran",
+     "team": "England",
+     "rating": 249
+    },
+    {
+     "rank": 7,
+     "name": "Will Jacks",
+     "team": "England",
+     "rating": 239
+    },
+    {
+     "rank": 8,
+     "name": "Gerhard Erasmus",
+     "team": "Namibia",
+     "rating": 213
+    },
+    {
+     "rank": 9,
+     "name": "Rashid Khan",
+     "team": "Afghanistan",
+     "rating": 201
+    },
+    {
+     "rank": 10,
+     "name": "Mitchell Santner",
+     "team": "New Zealand",
+     "rating": 200
+    }
+   ]
+  },
+  {
+   "gender": "women",
+   "format": "ODI",
+   "type": "batting",
+   "asOf": "2026-12-21",
+   "rows": [
+    {
+     "rank": 1,
+     "name": "Smriti Mandhana",
+     "team": "India",
+     "rating": 761
+    },
+    {
+     "rank": 2,
+     "name": "Laura Wolvaardt",
+     "team": "South Africa",
+     "rating": 747
+    },
+    {
+     "rank": 3,
+     "name": "Phoebe Litchfield",
+     "team": "Australia",
+     "rating": 742
+    },
+    {
+     "rank": 4,
+     "name": "Hayley Matthews",
+     "team": "West Indies",
+     "rating": 710
+    },
+    {
+     "rank": 5,
+     "name": "Maddy Green",
+     "team": "New Zealand",
+     "rating": 709
+    },
+    {
+     "rank": 6,
+     "name": "Harmanpreet Kaur",
+     "team": "India",
+     "rating": 704
+    },
+    {
+     "rank": 7,
+     "name": "Beth Mooney",
+     "team": "Australia",
+     "rating": 699
+    },
+    {
+     "rank": 8,
+     "name": "Ellyse Perry",
+     "team": "Australia",
+     "rating": 689
+    },
+    {
+     "rank": 9,
+     "name": "Nat Sciver-Brunt",
+     "team": "England",
+     "rating": 672
+    },
+    {
+     "rank": 10,
+     "name": "Ashleigh Gardner",
+     "team": "Australia",
+     "rating": 666
+    }
+   ]
+  },
+  {
+   "gender": "women",
+   "format": "ODI",
+   "type": "bowling",
+   "asOf": "2026-12-21",
+   "rows": [
+    {
+     "rank": 1,
+     "name": "Alana King",
+     "team": "Australia",
+     "rating": 716
+    },
+    {
+     "rank": 2,
+     "name": "Sophie Ecclestone",
+     "team": "England",
+     "rating": 696
+    },
+    {
+     "rank": 3,
+     "name": "Ashleigh Gardner",
+     "team": "Australia",
+     "rating": 686
+    },
+    {
+     "rank": 4,
+     "name": "Marizanne Kapp",
+     "team": "South Africa",
+     "rating": 656
+    },
+    {
+     "rank": 5,
+     "name": "Annabel Sutherland",
+     "team": "Australia",
+     "rating": 647
+    },
+    {
+     "rank": 6,
+     "name": "Hayley Matthews",
+     "team": "West Indies",
+     "rating": 646
+    },
+    {
+     "rank": 7,
+     "name": "Megan Schutt",
+     "team": "Australia",
+     "rating": 641
+    },
+    {
+     "rank": 8,
+     "name": "Nashra Sandhu",
+     "team": "Pakistan",
+     "rating": 623
+    },
+    {
+     "rank": 9,
+     "name": "Deepti Sharma",
+     "team": "India",
+     "rating": 610
+    },
+    {
+     "rank": 10,
+     "name": "Charlie Dean",
+     "team": "England",
+     "rating": 599
+    }
+   ]
+  },
+  {
+   "gender": "women",
+   "format": "ODI",
+   "type": "allrounders",
+   "asOf": "2026-12-21",
+   "rows": [
+    {
+     "rank": 1,
+     "name": "Hayley Matthews",
+     "team": "West Indies",
+     "rating": 458
+    },
+    {
+     "rank": 2,
+     "name": "Ashleigh Gardner",
+     "team": "Australia",
+     "rating": 456
+    },
+    {
+     "rank": 3,
+     "name": "Annabel Sutherland",
+     "team": "Australia",
+     "rating": 403
+    },
+    {
+     "rank": 4,
+     "name": "Amelia Kerr",
+     "team": "New Zealand",
+     "rating": 377
+    },
+    {
+     "rank": 5,
+     "name": "Marizanne Kapp",
+     "team": "South Africa",
+     "rating": 360
+    },
+    {
+     "rank": 6,
+     "name": "Deepti Sharma",
+     "team": "India",
+     "rating": 356
+    },
+    {
+     "rank": 7,
+     "name": "Chamari Athapaththu",
+     "team": "Sri Lanka",
+     "rating": 278
+    },
+    {
+     "rank": 8,
+     "name": "Alana King",
+     "team": "Australia",
+     "rating": 267
+    },
+    {
+     "rank": 9,
+     "name": "Nat Sciver-Brunt",
+     "team": "England",
+     "rating": 248
+    },
+    {
+     "rank": 9,
+     "name": "Charlie Dean",
+     "team": "England",
+     "rating": 248
+    }
+   ]
+  },
+  {
+   "gender": "women",
+   "format": "T20I",
+   "type": "batting",
+   "asOf": "2026-12-21",
+   "rows": [
+    {
+     "rank": 1,
+     "name": "Beth Mooney",
+     "team": "Australia",
+     "rating": 787
+    },
+    {
+     "rank": 2,
+     "name": "Laura Wolvaardt",
+     "team": "South Africa",
+     "rating": 766
+    },
+    {
+     "rank": 3,
+     "name": "Shafali Verma",
+     "team": "India",
+     "rating": 759
+    },
+    {
+     "rank": 4,
+     "name": "Smriti Mandhana",
+     "team": "India",
+     "rating": 753
+    },
+    {
+     "rank": 5,
+     "name": "Georgia Voll",
+     "team": "Australia",
+     "rating": 746
+    },
+    {
+     "rank": 6,
+     "name": "Hayley Matthews",
+     "team": "West Indies",
+     "rating": 732
+    },
+    {
+     "rank": 7,
+     "name": "Amelia Kerr",
+     "team": "New Zealand",
+     "rating": 685
+    },
+    {
+     "rank": 8,
+     "name": "Chamari Athapaththu",
+     "team": "Sri Lanka",
+     "rating": 678
+    },
+    {
+     "rank": 9,
+     "name": "Tahlia McGrath",
+     "team": "Australia",
+     "rating": 665
+    },
+    {
+     "rank": 10,
+     "name": "Harmanpreet Kaur",
+     "team": "India",
+     "rating": 660
+    }
+   ]
+  },
+  {
+   "gender": "women",
+   "format": "T20I",
+   "type": "bowling",
+   "asOf": "2026-12-21",
+   "rows": [
+    {
+     "rank": 1,
+     "name": "Shree Charani",
+     "team": "India",
+     "rating": 803
+    },
+    {
+     "rank": 2,
+     "name": "Deepti Sharma",
+     "team": "India",
+     "rating": 748
+    },
+    {
+     "rank": 3,
+     "name": "Sophie Ecclestone",
+     "team": "England",
+     "rating": 723
+    },
+    {
+     "rank": 4,
+     "name": "Charlie Dean",
+     "team": "England",
+     "rating": 722
+    },
+    {
+     "rank": 5,
+     "name": "Bree Illing",
+     "team": "New Zealand",
+     "rating": 714
+    },
+    {
+     "rank": 6,
+     "name": "Lauren Bell",
+     "team": "England",
+     "rating": 712
+    },
+    {
+     "rank": 7,
+     "name": "Linsey Smith",
+     "team": "England",
+     "rating": 704
+    },
+    {
+     "rank": 8,
+     "name": "Jess Kerr",
+     "team": "New Zealand",
+     "rating": 694
+    },
+    {
+     "rank": 9,
+     "name": "Kavisha Dilhari",
+     "team": "Sri Lanka",
+     "rating": 686
+    },
+    {
+     "rank": 10,
+     "name": "Georgia Wareham",
+     "team": "Australia",
+     "rating": 683
+    },
+    {
+     "rank": 10,
+     "name": "Nonkululeko Mlaba",
+     "team": "South Africa",
+     "rating": 683
+    }
+   ]
+  },
+  {
+   "gender": "women",
+   "format": "T20I",
+   "type": "allrounders",
+   "asOf": "2026-12-21",
+   "rows": [
+    {
+     "rank": 1,
+     "name": "Amelia Kerr",
+     "team": "New Zealand",
+     "rating": 461
+    },
+    {
+     "rank": 2,
+     "name": "Hayley Matthews",
+     "team": "West Indies",
+     "rating": 453
+    },
+    {
+     "rank": 3,
+     "name": "Kathryn Bryce",
+     "team": "Scotland",
+     "rating": 390
+    },
+    {
+     "rank": 4,
+     "name": "Deepti Sharma",
+     "team": "India",
+     "rating": 382
+    },
+    {
+     "rank": 5,
+     "name": "Ashleigh Gardner",
+     "team": "Australia",
+     "rating": 364
+    },
+    {
+     "rank": 6,
+     "name": "Chamari Athapaththu",
+     "team": "Sri Lanka",
+     "rating": 351
+    },
+    {
+     "rank": 7,
+     "name": "Orla Prendergast",
+     "team": "Ireland",
+     "rating": 320
+    },
+    {
+     "rank": 8,
+     "name": "Fatima Sana",
+     "team": "Pakistan",
+     "rating": 281
+    },
+    {
+     "rank": 9,
+     "name": "Sophie Ecclestone",
+     "team": "England",
+     "rating": 272
+    },
+    {
+     "rank": 10,
+     "name": "Marizanne Kapp",
+     "team": "South Africa",
+     "rating": 260
+    }
+   ]
+  }
+ ]
+}

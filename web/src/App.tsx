@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { Announcer } from "./Announcer";
+import { Browse, isSection, SECTIONS } from "./browse/Browse";
 import { Scoreboard } from "./Scoreboard";
 import { useSession } from "./session";
 import { useFeed } from "./useFeed";
@@ -29,6 +30,10 @@ function useRoute() {
 export function App() {
   const [first, tab] = useRoute();
   const { user, openLogin, logout } = useSession();
+  // On a phone the sections scroll sideways, so bring the open one into view.
+  useEffect(() => {
+    document.querySelector(".sections [aria-current]")?.scrollIntoView({ block: "nearest", inline: "center" });
+  }, [first]);
   return (
     <>
       <header className="topbar">
@@ -36,8 +41,7 @@ export function App() {
           <img src="/icon.svg" alt="" width="28" height="28" />
           Krikbuzz Live
         </a>
-        <nav aria-label="Account and matches">
-          <a href="#/matches">Matches</a>
+        <nav aria-label="Account">
           {user ? (
             <button className="link" onClick={logout} title={`Logged in as ${user.name}`}>
               Log out
@@ -49,7 +53,20 @@ export function App() {
           )}
         </nav>
       </header>
-      {first === "matches" ? <Matches /> : <Match key={first || "demo"} id={first || "demo"} tab={tab || "live"} />}
+      <nav className="sections" aria-label="Sections">
+        <a href="#/demo/live" aria-current={first !== "matches" && !isSection(first) ? "page" : undefined}>
+          Live
+        </a>
+        <a href="#/matches" aria-current={first === "matches" ? "page" : undefined}>
+          Matches
+        </a>
+        {Object.entries(SECTIONS).map(([key, label]) => (
+          <a key={key} href={`#/${key}/men`} aria-current={first === key ? "page" : undefined}>
+            {label}
+          </a>
+        ))}
+      </nav>
+      {isSection(first) ? <Browse section={first} id={tab} /> : first === "matches" ? <Matches /> : <Match key={first || "demo"} id={first || "demo"} tab={tab || "live"} />}
     </>
   );
 }

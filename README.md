@@ -1,6 +1,6 @@
 # Krikbuzz Live
 
-A live cricket match centre. A simulator bowls a ball every 2.7 seconds, forever, and every connected fan sees it at once. Fans can predict overs, chat, and ask questions that are answered from the match data.
+A live cricket match centre. A simulator bowls a ball every 2.7 seconds, forever, and every connected fan sees it at once. Fans can predict overs, chat, and ask questions that are answered from the match data. Around it are pages of real cricket, for men and women: series, schedule, results with scorecards, teams, players and ICC rankings.
 
 ## Run it on your computer
 
@@ -19,6 +19,7 @@ Open http://localhost:5173. To add AI or an admin account, copy `.env.example` t
 | `npm run build` then `npm start` | The production version, on http://localhost:3000 |
 | `npm test` | Scoring, API contract, realtime and AI tests |
 | `npm run check:ai` | Makes one real AI call of each kind with your keys |
+| `npm run archive` | Downloads the latest real matches and rebuilds the series, results, teams and players |
 | `npm run loadtest -- <url> 50 30` | Connects 50 fans for 30 seconds and checks delivery, speed and replay |
 
 ## Put it online
@@ -45,11 +46,25 @@ Errors look like `{ "error": "What went wrong", "code": "short_code" }`. Send th
 | `GET`, `POST /api/matches/:id/chat` | fan to post | `{ text }`. 429 over 5 messages in 10 seconds, 422 for abuse |
 | `POST /api/matches/:id/ask` | | `{ question }` gives `{ answer, answered, basis }` |
 | `POST /api/matches/:id/simulate` | admin | `{ action: "start" or "stop", balls }`. `balls` bowls up to 60 at once. The demo cannot be stopped |
+| `GET /api/series`, `/api/series/:id` | | `?gender=men or women&kind=&q=&page=`. One series has its matches, points table and top players |
+| `GET /api/results`, `/api/results/:id` | | `?gender=&format=&top=1&page=`. One result is a full scorecard |
+| `GET /api/teams`, `/api/teams/:id` | | `?gender=` |
+| `GET /api/players`, `/api/players/:id` | | `?gender=&q=&page=` |
+| `GET /api/rankings`, `/api/schedule` | | `?gender=` |
 | `WS /ws?matchId=&since=` | | Missed balls first, then live ones |
 
 - **Overs count from 1.** The first over is `over: 1`, on balls and in predictions. The next one to predict is in `nextPrediction` on the match.
 - **`since=0` means a first visit.** It returns the previous match and the current one, because the demo's full history has no end. Any other `since` returns every ball after it, for up to 3 days and 5,000 balls. If a gap is ever longer than that, `truncated` is `true`.
 
 WebSocket messages have a `type`: `hello`, `ball`, `commentary`, `chat`, `over_result`, `leaderboard`, `summary` or `presence`. Only `ball` has a `seq`.
+
+## Keep the real cricket pages up to date
+
+These pages use saved data, so they need no live feed and no key. To refresh them, commit the changes to `cricket-data/` and deploy.
+
+- **Series, results, teams and players:** run `npm run archive`. It takes about a minute and needs `unzip`, which Macs have.
+- **Rankings and fixtures:** edit `cricket-data/rankings.json` and `cricket-data/fixtures.json`. Each table and series carries its date or source. Finished fixtures disappear from the page by themselves.
+
+Match data is from [Cricsheet](https://cricsheet.org), under the [Open Data Commons Attribution License](https://opendatacommons.org/licenses/by/1-0/). Rankings and fixtures were copied from Wikipedia ([CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)).
 
 How it works, and why, is in [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md).
