@@ -28,7 +28,7 @@ function useRoute() {
 }
 
 export function App() {
-  const [first, tab] = useRoute();
+  const [first, tab, sub] = useRoute();
   const { user, openLogin, logout } = useSession();
   // On a phone the sections scroll sideways, so bring the open one into view.
   useEffect(() => {
@@ -66,7 +66,7 @@ export function App() {
           </a>
         ))}
       </nav>
-      {isSection(first) ? <Browse section={first} id={tab} /> : first === "matches" ? <Matches /> : <Match key={first || "demo"} id={first || "demo"} tab={tab || "live"} />}
+      {isSection(first) ? <Browse section={first} id={tab} tab={sub} /> : first === "matches" ? <Matches /> : <Match key={first || "demo"} id={first || "demo"} tab={tab || "live"} />}
     </>
   );
 }

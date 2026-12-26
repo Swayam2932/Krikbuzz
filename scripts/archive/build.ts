@@ -59,11 +59,12 @@ for (const file of readdirSync(matches)) {
   const event = source.info.event?.name ?? "";
   builder.add(path.basename(file, ".json"), source, source.info.dates[0]! >= SINCE || (ALWAYS.test(event) && !NOT_ALWAYS.test(event)));
 }
-const { index, details, players } = builder.finish(names);
+const { index, details, teamDetails, players } = builder.finish(names);
 
 rmSync(OUT, { recursive: true, force: true });
 mkdirSync(path.join(OUT, "series"), { recursive: true });
 mkdirSync(path.join(OUT, "players"));
+mkdirSync(path.join(OUT, "teams"));
 let bytes = 0;
 const save = (name: string, value: unknown) => {
   const data = gzipSync(JSON.stringify(value), { level: 9 });
@@ -88,5 +89,6 @@ save(
   })),
 );
 for (const [shard, list] of Map.groupBy(players, (p) => playerShard(p.id))) save(`players/${shard}`, list);
+for (const [id, detail] of teamDetails) save(`teams/${id}`, detail);
 for (const [id, detail] of details) save(`series/${id}`, detail);
 console.log(`Up to ${index.upTo}: ${index.careerMatches} matches read, ${index.matches.length} with scorecards, ${index.series.length} series, ${index.teams.length} teams, ${players.length} players. ${skipped} skipped. ${(bytes / 1e6).toFixed(1)} MB.`);
