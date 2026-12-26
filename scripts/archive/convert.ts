@@ -1,5 +1,6 @@
-import { slug, teamId, type ArchiveIndex, type ArchiveInnings, type ArchiveMatch, type ArchiveScorecard, type CareerLine, type Format, type FormTable, type Gender, type Leader, type PlayerMatch, type PlayerProfile, type PointsTable, type SeriesDetail, type SeriesInfo, type SeriesKind, type TableRow, type TeamInfo } from "../../shared/archive";
+import { slug, type ArchiveIndex, type ArchiveInnings, type ArchiveMatch, type ArchiveScorecard, type CareerLine, type Format, type FormTable, type Gender, type Leader, type PlayerMatch, type PlayerProfile, type PointsTable, type SeriesDetail, type SeriesInfo, type SeriesKind, type TableRow, type TeamDetail } from "../../shared/archive";
 import { formatOvers } from "../../shared/scoring";
+import { TeamBook } from "./teams";
 
 /** The parts of a Cricsheet match file that we read. https://cricsheet.org/format/json/ */
 export interface SourceMatch {
@@ -23,7 +24,7 @@ export interface SourceMatch {
   };
   innings?: SourceInnings[];
 }
-interface SourceInnings {
+export interface SourceInnings {
   team: string;
   declared?: boolean;
   super_over?: boolean;
@@ -71,7 +72,7 @@ export function formatOf(m: SourceMatch): Format {
 }
 
 const seriesName = (m: SourceMatch) => m.info.event?.name ?? [...m.info.teams].map(team).sort().join(" v ");
-const team = (name: string) => RENAMED[name] ?? name;
+export const team = (name: string) => RENAMED[name] ?? name;
 export const kindOf = (m: SourceMatch): SeriesKind => (m.info.team_type === "international" ? "international" : LEAGUES.test(seriesName(m)) ? "league" : "domestic");
 export const seriesId = (m: SourceMatch) => `${slug(seriesName(m))}-${slug(String(m.info.season))}-${genderOf(m)}`;
 
@@ -325,6 +326,7 @@ export class Builder {
   /** Everyone in a match with a scorecard page gets a profile, so no link from a scorecard is dead. */
   private shown = new Set<string>();
   private seen = 0;
+  private book = new TeamBook();
   private upTo = "";
 
   /** `keep` decides whether the match gets a scorecard page. Every match counts towards careers. */
@@ -333,6 +335,7 @@ export class Builder {
     this.seen += 1;
     if (card.date > this.upTo) this.upTo = card.date;
     this.careers(source, card);
+    this.book.add(source, card, kindOf(source), keep);
     if (!keep) return;
     for (const person of Object.values(source.info.registry?.people ?? {})) this.shown.add(person);
     // Only the target is needed again, for net run rate. Dropping the balls saves most of the memory.
@@ -409,7 +412,7 @@ export class Builder {
   }
 
   /** `fullNames` maps a player id to every way Cricsheet has seen the name written. */
-  finish(fullNames: Map<string, string[]>): { index: ArchiveIndex; details: Map<string, SeriesDetail>; players: PlayerProfile[] } {
+  finish(fullNames: Map<string, string[]>): { index: ArchiveIndex; details: Map<string, SeriesDetail>; teamDetails: Map<string, TeamDetail>; players: PlayerProfile[] } {
     const kept = this.kept.sort((a, b) => a.card.date.localeCompare(b.card.date) || Number(a.card.id) - Number(b.card.id));
     const bySeries = Map.groupBy(kept, (k) => k.card.seriesId);
     const details = new Map<string, SeriesDetail>();
@@ -432,7 +435,7 @@ export class Builder {
         teams: [...new Set(cards.flatMap((c) => c.teams))].sort(),
       });
     }
-    const teams = this.teams(kept, shiftYear(this.upTo, -1));
+    const { teams, details: teamDetails } = this.book.finish(shiftYear(this.upTo, -1));
     const titles = new Map(series.map((s) => [s.id, s.name]));
     for (const { card } of kept) card.series = titles.get(card.seriesId)!;
     series.sort((a, b) => b.end.localeCompare(a.end) || a.name.localeCompare(b.name));
@@ -457,43 +460,12 @@ export class Builder {
         career: [...career.values()].sort((a, b) => LINE_ORDER.indexOf(a.format) - LINE_ORDER.indexOf(b.format)),
         recent: latest(p.recent, 8),
       }));
-    return { index: { upTo: this.upTo, careerMatches: this.seen, series, matches, teams, form }, details, players };
-  }
-
-  private teams(kept: Builder["kept"], since: string): TeamInfo[] {
-    const teams = new Map<string, TeamInfo & { faces: Map<string, { id: string; name: string; matches: number }> }>();
-    for (const { card, source, kind } of [...kept].reverse()) {
-      for (const [sourceTeam, xi] of Object.entries(source.info.players)) {
-        const name = team(sourceTeam);
-        const id = teamId(name, card.gender);
-        const t: TeamInfo & { faces: Map<string, { id: string; name: string; matches: number }> } = teams.get(id) ?? {
-          id, name, gender: card.gender, kind, competition: kind === "international" ? null : card.series,
-          matches: 0, won: 0, lost: 0, lastPlayed: card.date, form: [], squad: [], faces: new Map(),
-        };
-        teams.set(id, t);
-        // A side that plays in both a league and another event belongs with its league.
-        if (kind === "league" && t.kind === "domestic") Object.assign(t, { kind, competition: card.series });
-        t.matches += 1;
-        if (card.winner === name) t.won += 1;
-        else if (card.winner) t.lost += 1;
-        if (t.form.length < 5) t.form.push(card.winner === name ? "W" : card.winner ? "L" : "D");
-        if (card.date <= since) continue;
-        for (const player of xi) {
-          const pid = source.info.registry?.people?.[player];
-          if (!pid) continue;
-          const face = t.faces.get(pid) ?? { id: pid, name: player, matches: 0 };
-          face.matches += 1;
-          t.faces.set(pid, face);
-        }
-      }
-    }
-    return [...teams.values()]
-      .map(({ faces, ...t }) => ({ ...t, squad: [...faces.values()].sort((a, b) => b.matches - a.matches || a.name.localeCompare(b.name)).slice(0, 30) }))
-      .sort((a, b) => a.name.localeCompare(b.name));
+    return { index: { upTo: this.upTo, careerMatches: this.seen, series, matches, teams, form }, details, teamDetails, players };
   }
 }
 
 const latest = (list: PlayerMatch[], n: number) => [...list].sort((a, b) => b.date.localeCompare(a.date)).slice(0, n);
+/** The same day in another year. */
 export function shiftYear(date: string, years: number) {
   const d = new Date(`${date}T00:00:00Z`);
   d.setUTCFullYear(d.getUTCFullYear() + years);
