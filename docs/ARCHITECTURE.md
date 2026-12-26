@@ -65,7 +65,9 @@ The next over, and the one after it, are open. That way a prediction sent just a
 
 The live match is simulated, with invented teams and players. Series, results, teams, players and rankings are real, and the two never mix: they have separate types, routes and storage, and Ask the match reads only the live match.
 
-`scripts/archive` reads every match on Cricsheet, ball by ball, and works out scorecards, points tables, net run rate and career figures. The result is about 7 MB of compressed files in `cricket-data/`, which ship with the code. Postgres is not involved, so these pages cannot slow the live match or fill the free database. Lists stay in memory (about 15 MB), and a scorecard or profile is read from disk when someone opens it.
+`scripts/archive` reads every match on Cricsheet, ball by ball, and works out scorecards, points tables, net run rate and career figures. The result is about 8 MB of compressed files in `cricket-data/`, which ship with the code. Postgres is not involved, so these pages cannot slow the live match or fill the free database. Lists stay in memory (about 15 MB), and a scorecard or profile is read from disk when someone opens it.
+
+`scripts/archive/teams.ts` works out each team page from the last 12 months: wins by format, batting first and chasing, home and away tours, and runs per over in each stage of the innings. Full members are compared with full members and clubs with their own league. Strengths and weak spots are fixed rules over those figures, with no AI, and each needs at least five matches (a run against one opponent needs four) so that a small sample is not called a pattern.
 
 What the data lacks is said on the pages. Cricsheet withholds Afghanistan's matches, has no abandoned matches in which no ball was bowled, and misses some older ones. So a career total can be below the official one, and a points table can differ from it.
 

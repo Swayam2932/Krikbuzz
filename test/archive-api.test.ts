@@ -49,9 +49,38 @@ describe("teams and players", () => {
   it("opens a team, and every player in its squad has a profile", async () => {
     const { body } = await app.get("/teams/india-women");
     expect(body.team).toMatchObject({ name: "India", gender: "women" });
-    const statuses = await Promise.all(body.team.squad.map(async (p: { id: string }) => (await app.get(`/players/${p.id}`)).status));
+    const statuses = await Promise.all(body.players.map(async (p: { id: string }) => (await app.get(`/players/${p.id}`)).status));
     expect(statuses.length).toBeGreaterThan(10);
     expect(statuses.every((s) => s === 200)).toBe(true);
+  });
+  it("gives each team its ranks, form and record, and lists Afghanistan without results", async () => {
+    const { body } = await app.get("/teams?gender=men");
+    const find = (name: string) => body.teams.find((t: { name: string }) => t.name === name);
+    expect(find("India").ranks.map((r: { format: string }) => r.format)).toEqual(["Test", "ODI", "T20I"]);
+    expect(find("India").form).toHaveLength(5);
+    expect(find("Afghanistan")).toMatchObject({ matches: 0, form: [] });
+    const { status, body: page } = await app.get("/teams/afghanistan-men");
+    expect(status).toBe(200);
+    expect(page).toMatchObject({ hasMatches: false, records: [] });
+    expect(page.rankedPlayers.length).toBeGreaterThan(0);
+  });
+  it("backs a team page with records that add up", async () => {
+    const { body } = await app.get("/teams/india-men");
+    expect(body.insights.length).toBeGreaterThan(3);
+    expect(body.records.reduce((n: number, r: { played: number }) => n + r.played, 0)).toBe(body.team.matches);
+    for (const r of body.records.filter((x: { format: string }) => x.format !== "Test")) {
+      expect(r.battingFirst.won + r.chasing.won).toBeLessThanOrEqual(r.won);
+      expect(r.phases).toHaveLength(3);
+    }
+  });
+  it("shows only the chosen team's results", async () => {
+    const { body } = await app.get("/results?team=india-women&format=ODI");
+    expect(body.items.length).toBeGreaterThan(5);
+    for (const m of body.items) {
+      expect(m.teams).toContain("India");
+      expect(m).toMatchObject({ gender: "women", format: "ODI" });
+    }
+    expect((await app.get("/results?team=nope")).status).toBe(404);
   });
   it("finds a player by full name or scorecard name", async () => {
     for (const q of ["virat kohli", "v kohli"]) {

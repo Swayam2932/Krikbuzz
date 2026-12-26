@@ -110,13 +110,98 @@ export interface TeamInfo {
   kind: SeriesKind;
   /** For a league or domestic team, the competition it played last. */
   competition: string | null;
+  /** Matches and wins in the last 12 months. */
   matches: number;
   won: number;
   lost: number;
   lastPlayed: string;
-  /** Latest first: W, L, or D for a draw, tie or no result. */
-  form: ("W" | "L" | "D")[];
-  squad: { id: string; name: string; matches: number }[];
+  /** Latest first. */
+  form: Outcome[];
+}
+
+/** Won, lost, or D for a draw, tie or no result. */
+export type Outcome = "W" | "L" | "D";
+export interface Tally {
+  played: number;
+  won: number;
+  lost: number;
+}
+export interface TeamPhase {
+  name: "Powerplay" | "Middle overs" | "Death overs";
+  overs: string;
+  /** Runs per over scored and conceded, and what the same teams average in this phase. */
+  scored: number;
+  conceded: number;
+  average: number;
+}
+/** One team in one format over the last 12 months. */
+export interface TeamRecord extends Tally {
+  format: Format;
+  /** The 12 months before. */
+  before: Tally;
+  battingFirst: Tally;
+  chasing: Tally;
+  /** Only for tours, where one side is clearly the host. */
+  home: Tally;
+  away: Tally;
+  /** Average total when batting first in a full match. Not for multi-day cricket. */
+  firstTotal: { team: number; average: number; innings: number } | null;
+  /** Runs scored per wicket lost, and conceded per wicket taken. */
+  perWicket: { scored: number; conceded: number; average: number } | null;
+  highest: TeamTotal | null;
+  lowest: TeamTotal | null;
+  phases: TeamPhase[];
+  /** Who the averages are taken from: "full members" or a competition. */
+  peers: string;
+}
+export interface TeamTotal {
+  runs: number;
+  wickets: number;
+  against: string;
+  matchId: string;
+}
+export interface TeamInsight {
+  good: boolean;
+  format: Format;
+  text: string;
+}
+export interface HeadToHead extends Tally {
+  opponent: string;
+  /** Latest first, at most five. */
+  form: Outcome[];
+  last: string;
+}
+export interface TeamPlayer {
+  id: string;
+  name: string;
+  role: "Batter" | "All-rounder" | "Wicket-keeper" | "Bowler";
+  matches: number;
+  formats: {
+    format: Format;
+    matches: number;
+    innings: number;
+    notOuts: number;
+    runs: number;
+    faced: number;
+    wickets: number;
+    balls: number;
+    conceded: number;
+  }[];
+}
+export interface TeamDetail {
+  since: string;
+  records: TeamRecord[];
+  insights: TeamInsight[];
+  /** From every match in the data, not just the last 12 months. */
+  headToHead: { format: Format; since: string; rows: HeadToHead[] }[];
+  recent: { matchId: string; date: string; format: Format; against: string; outcome: Outcome; result: string }[];
+  players: TeamPlayer[];
+}
+/** A team's place in the ICC list. */
+export interface TeamRank {
+  format: "Test" | "ODI" | "T20I";
+  rank: number;
+  rating: number;
 }
 
 export interface CareerLine {
@@ -245,3 +330,27 @@ export const slug = (text: string) =>
     .replace(/[^a-z0-9]+/g, "-")
     .replace(/^-|-$/g, "");
 export const teamId = (name: string, gender: Gender) => `${slug(name)}-${gender}`;
+
+/** A match still to come, or a whole series when its matches are not announced. */
+export interface TeamFixture {
+  start: string;
+  end: string | null;
+  monthOnly: boolean;
+  /** Such as "3rd ODI", or null for a whole series. */
+  label: string | null;
+  against: string | null;
+  series: string;
+  venue: string | null;
+  source: string;
+}
+export type TeamListItem = TeamInfo & { ranks: TeamRank[] };
+/** What GET /api/teams/:id returns. */
+export interface TeamPageData extends TeamDetail {
+  team: TeamListItem;
+  /** The same country's or club's other side, if there is one. */
+  other: { id: string; gender: Gender } | null;
+  upcoming: TeamFixture[];
+  rankedPlayers: { id: string | null; name: string; list: "batting" | "bowling" | "allrounders"; format: TeamRank["format"]; rank: number }[];
+  /** False for Afghanistan, whose matches are not published. */
+  hasMatches: boolean;
+}
