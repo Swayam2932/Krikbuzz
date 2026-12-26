@@ -109,10 +109,9 @@ describe("predictions", () => {
     expect(mine.map((p) => p.points)).toEqual([0, 1, 2].map((i) => [10, 3, 0][Math.abs(i - right)]));
     expect(mine[0].runs).toBe(runs);
     const { body } = await s.get("/matches/demo/leaderboard", fans[right]);
-    // A fan from an earlier test may also have 10 points by now, so find this one by name.
+    // A fan from an earlier test may also have 10 points by now, so find this one by name. Equal points share a rank.
     const entry = body.leaderboard.find((e: { name: string }) => e.name === `Fan ${buckets[right]}`);
-    expect(entry).toMatchObject({ rank: 1 + body.leaderboard.indexOf(entry), points: 10 });
-    expect(body.leaderboard[0].points).toBe(10);
+    expect(entry).toMatchObject({ rank: 1, points: 10 });
     expect(body.me.points).toBe(10);
   });
 
