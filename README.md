@@ -47,8 +47,8 @@ Errors look like `{ "error": "What went wrong", "code": "short_code" }`. Send th
 | `POST /api/matches/:id/ask` | | `{ question }` gives `{ answer, answered, basis }` |
 | `POST /api/matches/:id/simulate` | admin | `{ action: "start" or "stop", balls }`. `balls` bowls up to 60 at once. The demo cannot be stopped |
 | `GET /api/series`, `/api/series/:id` | | `?gender=men or women&kind=&q=&page=`. One series has its matches, points table and top players |
-| `GET /api/results`, `/api/results/:id` | | `?gender=&format=&top=1&page=`. One result is a full scorecard |
-| `GET /api/teams`, `/api/teams/:id` | | `?gender=` |
+| `GET /api/results`, `/api/results/:id` | | `?gender=&format=&top=1&team=&page=`. One result is a full scorecard |
+| `GET /api/teams`, `/api/teams/:id` | | `?gender=`. A team page has its record, strengths and weak spots, head to head, players and next matches |
 | `GET /api/players`, `/api/players/:id` | | `?gender=&q=&page=` |
 | `GET /api/rankings`, `/api/schedule` | | `?gender=` |
 | `WS /ws?matchId=&since=` | | Missed balls first, then live ones |
@@ -65,6 +65,6 @@ These pages use saved data, so they need no live feed and no key. To refresh the
 - **Series, results, teams and players:** run `npm run archive`. It takes about a minute and needs `unzip`, which Macs have.
 - **Rankings and fixtures:** edit `cricket-data/rankings.json` and `cricket-data/fixtures.json`. Each table and series carries its date or source. Finished fixtures disappear from the page by themselves.
 
-Match data is from [Cricsheet](https://cricsheet.org), under the [Open Data Commons Attribution License](https://opendatacommons.org/licenses/by/1-0/). Rankings and fixtures were copied from Wikipedia ([CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)).
+Flags are from [flag-icons](https://github.com/lipis/flag-icons) (MIT). Match data is from [Cricsheet](https://cricsheet.org), under the [Open Data Commons Attribution License](https://opendatacommons.org/licenses/by/1-0/). Rankings and fixtures were copied from Wikipedia ([CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)).
 
 How it works, and why, is in [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md).

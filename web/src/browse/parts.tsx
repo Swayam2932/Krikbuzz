@@ -1,6 +1,6 @@
 import type { ReactNode } from "react";
 import type { ApiError } from "../api";
-import type { ArchiveMatch, Gender, Leader } from "../../../shared/archive";
+import type { ArchiveMatch, Gender, Leader, Outcome } from "../../../shared/archive";
 import { teamId } from "../../../shared/archive";
 
 export interface Source {
@@ -50,6 +50,22 @@ export function Filter<T extends string>({ label, options, value, onChange }: { 
         </button>
       ))}
     </div>
+  );
+}
+
+const OUTCOME = { W: "Won", L: "Lost", D: "Drawn, tied or no result" };
+/** The latest results, newest first. */
+export function Form({ form }: { form: Outcome[] }) {
+  if (!form.length) return null;
+  return (
+    <span className="form">
+      <span className="sr-only">Latest first: {form.map((f) => OUTCOME[f]).join(", ")}</span>
+      {form.map((f, i) => (
+        <span key={i} className={`form-${f}`} aria-hidden="true">
+          {f}
+        </span>
+      ))}
+    </span>
   );
 }
 
