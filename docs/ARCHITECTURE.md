@@ -14,6 +14,7 @@ simulator -> Postgres (ball stored) -> event bus -> WebSocket hub -> every fan
 | `server/` | API, hub, match runner, predictions, accounts |
 | `server/ai/` | Model client, commentary, Ask the match, moderation, summaries, checks |
 | `web/` | The React app |
+| `scripts/archive/` | Turns Cricsheet matches into `cricket-data/` |
 
 ## The scorecard is never stored
 
@@ -59,6 +60,14 @@ The model providers are tried in order: Gemini, a second Gemini model, Groq, Ope
 - **Void:** if the innings ends before the over is bowled, the prediction does not count.
 
 The next over, and the one after it, are open. That way a prediction sent just as an over starts still counts for an over nobody has seen.
+
+## The real cricket pages
+
+The live match is simulated, with invented teams and players. Series, results, teams, players and rankings are real, and the two never mix: they have separate types, routes and storage, and Ask the match reads only the live match.
+
+`scripts/archive` reads every match on Cricsheet, ball by ball, and works out scorecards, points tables, net run rate and career figures. The result is about 7 MB of compressed files in `cricket-data/`, which ship with the code. Postgres is not involved, so these pages cannot slow the live match or fill the free database. Lists stay in memory (about 15 MB), and a scorecard or profile is read from disk when someone opens it.
+
+What the data lacks is said on the pages. Cricsheet withholds Afghanistan's matches, has no abandoned matches in which no ball was bowled, and misses some older ones. So a career total can be below the official one, and a points table can differ from it.
 
 ## Several servers
 
