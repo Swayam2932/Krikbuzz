@@ -6,9 +6,11 @@ import { promisify } from "node:util";
 import { gunzip, gunzipSync } from "node:zlib";
 import { Router } from "express";
 import { z } from "zod";
-import { FORMATS, FULL_MEMBERS, playerShard, teamId, type ArchiveIndex, type ArchiveMatch, type Fixtures, type PlayerProfile, type PlayerRow, type Rankings, type SeriesDetail, type TeamDetail, type TeamInfo, type TeamPageData, type TeamRank } from "../shared/archive";
+import { FORMATS, FULL_MEMBERS, playerShard, teamId, type ArchiveIndex, type ArchiveMatch, type Fixtures, type PlayerProfile, type PlayerRow, type Rankings, type RecentMatch, type RecentPage, type SeriesDetail, type TeamDetail, type TeamInfo, type TeamPageData, type TeamRank } from "../shared/archive";
 import { stillToCome, upcomingFor } from "./fixtures";
 import { HttpError, parse } from "./errors";
+import { Recent, todayInIndia } from "./recent";
+import { dayBefore } from "./wiki";
 
 const unzip = promisify(gunzip);
 /** The same place seen from server/ in development and from dist/ in production. */
@@ -19,7 +21,7 @@ const DAY = 86_400_000;
 const Gender = z.enum(["men", "women"]).default("men");
 const Page = z.coerce.number().int().min(1).max(1000).default(1);
 const SeriesQuery = z.object({ gender: Gender, kind: z.enum(["top", "international", "league", "domestic"]).optional(), q: z.string().trim().max(60).default(""), page: Page });
-const ResultsQuery = z.object({ gender: Gender, format: z.enum(FORMATS).optional(), top: z.enum(["1"]).optional(), team: z.string().max(80).optional(), page: Page });
+const ResultsQuery = z.object({ gender: Gender, format: z.enum(FORMATS).optional(), top: z.enum(["1"]).optional(), team: z.string().max(80).optional(), q: z.string().trim().max(60).default(""), page: Page });
 const PlayersQuery = z.object({ gender: z.enum(["men", "women"]).optional(), q: z.string().trim().max(60).default(""), page: Page });
 const ByGender = z.object({ gender: Gender });
 
@@ -33,7 +35,7 @@ const missing = (what: string) => new HttpError(404, "not_found", `There is no $
  * Read-only pages of real cricket: series, results, teams, players, rankings and schedule.
  * The lists stay in memory. Scorecards and profiles are read from disk when someone opens one.
  */
-export function archiveRoutes(dir = DATA): Router {
+export function archiveRoutes(dir = DATA): { router: Router; recent: Recent } {
   const load = <T>(name: string): T => JSON.parse(gunzipSync(readFileSync(path.join(dir, "archive", `${name}.json.gz`))).toString()) as T;
   const plain = <T>(name: string): T => JSON.parse(readFileSync(path.join(dir, `${name}.json`), "utf8")) as T;
 
@@ -89,6 +91,43 @@ export function archiveRoutes(dir = DATA): Router {
   const activeSince = new Date(Date.parse(index.upTo) - 365 * DAY).toISOString().slice(0, 10);
   players.sort((a, b) => b.matches - a.matches || a.name.localeCompare(b.name));
 
+  const recent = new Recent(plain<RecentMatch[]>("recent"), index.upTo);
+  const pairOf = (m: Pick<ArchiveMatch, "date" | "teams" | "gender">) => `${m.date} ${m.gender} ${[...m.teams].sort().join(" ")}`;
+  const archived = new Set(index.matches.map(pairOf));
+  /** Results newer than the archive, or that it lacks, in front of the ones it has. Built again only when a refresh brings something. */
+  let merged = { version: -1, matches: [] as (ArchiveMatch | RecentMatch)[], byTeam: new Map<string, (ArchiveMatch | RecentMatch)[]>() };
+  const allResults = () => {
+    if (merged.version !== recent.version) {
+      const extra = recent.matches.filter((m) => m.status === "finished" && !matchById.has(m.id) && !archived.has(pairOf(m)));
+      merged = { version: recent.version, matches: [...extra, ...index.matches].sort((a, b) => b.date.localeCompare(a.date)), byTeam: new Map() };
+      for (const m of merged.matches)
+        for (const name of m.teams) {
+          const id = teamId(name, m.gender);
+          const list = merged.byTeam.get(id) ?? [];
+          if (list.length < 10) list.push(m);
+          merged.byTeam.set(id, list);
+        }
+    }
+    return merged.matches;
+  };
+  /** A team's last ten results, with this week's in front. */
+  const latestOf = (team: TeamInfo): TeamDetail["recent"] => {
+    allResults();
+    return (merged.byTeam.get(team.id) ?? []).map((m) => ({
+      matchId: m.id,
+      date: m.date,
+      format: m.format,
+      against: m.teams.find((t) => t !== team.name) ?? team.name,
+      outcome: m.winner === team.name ? "W" : m.winner ? "L" : "D",
+      result: m.result,
+      scorecard: "scorecard" in m ? m.scorecard : null,
+    }));
+  };
+  const isTopMatch = (m: ArchiveMatch | RecentMatch) => ("kind" in m ? isTop(m.kind, m.teams) : topMatches.has(m.id));
+  const matchText = (m: ArchiveMatch | RecentMatch) => words(`${m.teams.join(" ")} ${m.series} ${initials(m.series)} ${m.label} ${m.venue} ${m.format}`);
+  const finds = (text: string, want: string[]) => want.every((w) => text.includes(w));
+  const split = (q: string) => words(q).split(/\s+/).filter(Boolean);
+
   const cache = new Map<string, Promise<unknown>>();
   /** `name` only ever comes from ids that are in the index, never straight from the address. */
   const read = <T>(name: string): Promise<T> => {
@@ -106,7 +145,7 @@ export function archiveRoutes(dir = DATA): Router {
 
   router.get("/series", (req, res) => {
     const { gender, kind, q, page } = parse(SeriesQuery, req.query);
-    const want = words(q).split(/\s+/).filter(Boolean);
+    const want = split(q);
     const list = index.series.filter((s) => s.gender === gender && (!kind || (kind === "top" ? isTop(s.kind, s.teams) : s.kind === kind)) && want.every((w) => seriesText.get(s.id)!.includes(w)));
     res.set("Cache-Control", cached).json({ ...paged(list, page), source });
   });
@@ -118,11 +157,12 @@ export function archiveRoutes(dir = DATA): Router {
   });
 
   router.get("/results", (req, res) => {
-    const { gender, format, top, team: id, page } = parse(ResultsQuery, req.query);
+    const { gender, format, top, team: id, q, page } = parse(ResultsQuery, req.query);
     const team = id === undefined ? null : teamById.get(id);
     if (team === undefined) throw missing("team");
-    const wanted = (m: ArchiveMatch) => (team ? m.gender === team.gender && m.teams.includes(team.name) : m.gender === gender);
-    res.set("Cache-Control", cached).json({ ...paged(index.matches.filter((m) => wanted(m) && (!format || m.format === format) && (!top || topMatches.has(m.id))), page), source });
+    const want = split(q);
+    const wanted = (m: ArchiveMatch | RecentMatch) => (team ? m.gender === team.gender && m.teams.includes(team.name) : m.gender === gender);
+    res.set("Cache-Control", cached).json({ ...paged(allResults().filter((m) => wanted(m) && (!format || m.format === format) && (!top || isTopMatch(m)) && (!want.length || finds(matchText(m), want))), page), source });
   });
   router.get("/results/:id", async (req, res) => {
     const match = matchById.get(req.params.id);
@@ -131,9 +171,44 @@ export function archiveRoutes(dir = DATA): Router {
     res.set("Cache-Control", cached).json({ match: scorecards.find((s) => s.id === match.id)!, source });
   });
 
+  /** Real matches of this week. The simulated ones stay at /matches. */
+  router.get("/recent", (_req, res) => {
+    const today = todayInIndia();
+    const [from, to] = [dayBefore(today, 7), dayBefore(today, -7)];
+    const ours: RecentMatch[] = index.matches
+      .filter((m) => m.date >= from)
+      .map((m) => ({ ...m, kind: seriesById.get(m.seriesId)!.kind, end: null, status: "finished", scorecard: null, source: source.url }));
+    const others = recent.matches.filter((m) => !matchById.has(m.id) && !archived.has(pairOf(m)));
+    const started = [...ours, ...others.filter((m) => m.status !== "upcoming" && (m.end ?? m.date) >= from)];
+    const body: RecentPage = {
+      today,
+      recent: started.sort((a, b) => b.date.localeCompare(a.date)),
+      upcoming: others.filter((m) => m.status === "upcoming" && m.date >= today && m.date <= to).sort((a, b) => a.date.localeCompare(b.date)),
+      checkedAt: recent.checkedAt,
+    };
+    res.set("Cache-Control", "public, max-age=60").json(body);
+  });
+
+  /** One search over everything, a few of each kind. */
+  router.get("/search", (req, res) => {
+    const { q } = parse(z.object({ q: z.string().trim().min(2).max(60) }), req.query);
+    const want = split(q);
+    if (!want.length) return void res.json({ teams: [], players: [], series: [], matches: [] });
+    const starts = (name: string) => (words(name).startsWith(want.join(" ")) ? 0 : 1);
+    const teams = index.teams
+      .filter((t) => t.lastPlayed >= activeSince && finds(words(`${t.name} ${initials(t.name)}`), want))
+      .sort((a, b) => starts(a.name) - starts(b.name) || Number(b.kind === "international") - Number(a.kind === "international") || b.matches - a.matches);
+    res.set("Cache-Control", cached).json({
+      teams: teams.slice(0, 6),
+      players: players.filter((p) => finds(search.get(p.id)!, want)).slice(0, 8),
+      series: index.series.filter((s) => finds(seriesText.get(s.id)!, want)).slice(0, 6),
+      matches: allResults().filter((m) => finds(matchText(m), want)).slice(0, 6),
+    });
+  });
+
   router.get("/teams", (req, res) => {
     const { gender } = parse(ByGender, req.query);
-    const teams = index.teams.filter((t) => t.gender === gender && t.lastPlayed >= activeSince).map(withRanks);
+    const teams = index.teams.filter((t) => t.gender === gender && t.lastPlayed >= activeSince).map((t) => ({ ...withRanks(t), form: latestOf(t).slice(0, 5).map((m) => m.outcome) }));
     res.set("Cache-Control", cached).json({ teams, source });
   });
   router.get("/teams/:id", async (req, res) => {
@@ -144,6 +219,7 @@ export function archiveRoutes(dir = DATA): Router {
     const other = teamById.get(teamId(team.name, team.gender === "men" ? "women" : "men"));
     const body: TeamPageData = {
       ...detail,
+      recent: latestOf(team),
       team: withRanks(team),
       other: other && other.lastPlayed >= activeSince ? { id: other.id, gender: other.gender } : null,
       players: named(detail.players),
@@ -157,7 +233,7 @@ export function archiveRoutes(dir = DATA): Router {
 
   router.get("/players", (req, res) => {
     const { gender, q, page } = parse(PlayersQuery, req.query);
-    const want = words(q).split(/\s+/).filter(Boolean);
+    const want = split(q);
     const list = players.filter((p) => (!gender || p.gender === gender) && (want.length ? want.every((w) => search.get(p.id)!.includes(w)) : p.lastPlayed >= activeSince));
     res.set("Cache-Control", cached).json({ ...paged(list, page), source });
   });
@@ -186,5 +262,5 @@ export function archiveRoutes(dir = DATA): Router {
     res.set("Cache-Control", cached).json({ checkedOn: schedule.checkedOn, series });
   });
 
-  return router;
+  return { router, recent };
 }

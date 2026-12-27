@@ -77,6 +77,12 @@ export class Auth {
     return { token: await this.token(user), user };
   }
 
+  /** For changes that a borrowed phone should not be able to make. */
+  async confirm(userId: string, password: string) {
+    const [row] = await this.db.query<{ password_hash: string }>("SELECT password_hash FROM users WHERE id = $1", [userId]);
+    if (!row || !(await checkPassword(password, row.password_hash))) throw new HttpError(403, "wrong_password", "That is not your current password.");
+  }
+
   private token(user: User) {
     return new SignJWT({}).setProtectedHeader({ alg: "HS256" }).setSubject(user.id).setIssuedAt().setExpirationTime("7d").sign(this.secret);
   }
