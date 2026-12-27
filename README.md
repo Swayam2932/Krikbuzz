@@ -49,7 +49,7 @@ Errors look like `{ "error": "What went wrong", "code": "short_code" }`. Send th
 | `GET /api/series`, `/api/series/:id` | | `?gender=men or women&kind=&q=&page=`. One series has its matches, points table and top players |
 | `GET /api/results`, `/api/results/:id` | | `?gender=&format=&top=1&team=&page=`. One result is a full scorecard |
 | `GET /api/recent` | | Real matches of the last and next seven days |
-| `GET /api/search` | | `?q=`. Teams, players, series and matches together |
+| `GET /api/search` | | `?q=`. Teams, players, series and matches together, with short names and close spellings |
 | `GET /api/account` | fan | Profile, points and latest predictions |
 | `POST /api/account/name`, `/password`, `/delete` | fan | `{name}`, `{current,next}`, `{password}` |
 | `GET /api/teams`, `/api/teams/:id` | | `?gender=`. A team page has its record, strengths and weak spots, head to head, players and next matches |

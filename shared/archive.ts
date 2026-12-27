@@ -379,3 +379,15 @@ export interface RecentPage {
   /** When the server last read the results, or null if it has only the saved copy. */
   checkedAt: string | null;
 }
+
+/** What the site search found, a few of each kind. */
+export interface SiteSearch {
+  /** True when nothing fits as typed, and these are close spellings. */
+  similar: boolean;
+  teams: TeamInfo[];
+  players: PlayerRow[];
+  series: SeriesInfo[];
+  /** Matches in progress and of the next days. */
+  upcoming: RecentMatch[];
+  matches: (ArchiveMatch | RecentMatch)[];
+}
