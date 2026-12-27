@@ -71,6 +71,8 @@ This week's results come from Wikipedia while the server runs. `server/recent.ts
 
 Fans can vote on who will win a match to come (`server/polls.ts`). Votes are stored in Postgres under the match number in its scorecard link, so they stay with the match when the list is read again. A match with no link yet uses its date and teams, and those votes still count once the link appears. The server closes a poll at the start time. Wikipedia gives that in local time, so `server/zones.ts` finds the time zone from the ground or the host. If the time or place is unknown, the poll closes at the earliest moment the match could start.
 
+Every search box uses the same rules, in `shared/search.ts`. A word matches the start of a word in the name, a short name ("ind", "rcb", "wi") or the initials, and "vs" is ignored. When nothing fits, spellings one or two letters away are tried. The words of each entry are kept in memory, so one search over all matches and players takes about 10 to 30 ms.
+
 `scripts/archive/teams.ts` works out each team page from the last 12 months: wins by format, batting first and chasing, home and away tours, and runs per over in each stage of the innings. Full members are compared with full members and clubs with their own league. Strengths and weak spots are fixed rules over those figures, with no AI, and each needs at least five matches (a run against one opponent needs four) so that a small sample is not called a pattern.
 
 What the data lacks is said on the pages. Cricsheet withholds Afghanistan's matches, has no abandoned matches in which no ball was bowled, and misses some older ones. So a career total can be below the official one, and a points table can differ from it.

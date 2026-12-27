@@ -6,7 +6,8 @@ import { promisify } from "node:util";
 import { gunzip, gunzipSync } from "node:zlib";
 import { Router } from "express";
 import { z } from "zod";
-import { FORMATS, FULL_MEMBERS, playerShard, teamId, type ArchiveIndex, type ArchiveMatch, type Fixtures, type PlayerProfile, type PlayerRow, type Rankings, type RecentMatch, type RecentPage, type SeriesDetail, type TeamDetail, type TeamInfo, type TeamPageData, type TeamRank } from "../shared/archive";
+import { FORMATS, FULL_MEMBERS, playerShard, teamId, type ArchiveIndex, type ArchiveMatch, type Fixtures, type PlayerProfile, type PlayerRow, type Rankings, type RecentMatch, type RecentPage, type SeriesDetail, type SeriesInfo, type SiteSearch, type TeamDetail, type TeamInfo, type TeamPageData, type TeamRank } from "../shared/archive";
+import { initials, queryWords, search, searchOrNear, searchWords, teamWords } from "../shared/search";
 import { stillToCome, upcomingFor } from "./fixtures";
 import { HttpError, parse } from "./errors";
 import { Recent, todayInIndia } from "./recent";
@@ -27,8 +28,6 @@ const ByGender = z.object({ gender: Gender });
 
 const paged = <T>(items: T[], page: number) => ({ items: items.slice((page - 1) * PAGE, page * PAGE), total: items.length, page, pages: Math.max(1, Math.ceil(items.length / PAGE)) });
 const words = (text: string) => text.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
-/** "Indian Premier League" is also found as "ipl". */
-const initials = (name: string) => words(name).replace(/[^a-z ]/g, "").split(/\s+/).map((w) => w[0] ?? "").join("");
 const missing = (what: string) => new HttpError(404, "not_found", `There is no ${what} with this id.`);
 
 /**
@@ -44,7 +43,6 @@ export function archiveRoutes(dir = DATA): { router: Router; recent: Recent } {
   const rankings = plain<Rankings>("rankings");
   const schedule = plain<Fixtures>("fixtures");
   const seriesById = new Map(index.series.map((s) => [s.id, s]));
-  const seriesText = new Map(index.series.map((s) => [s.id, words(`${s.name} ${initials(s.name)} ${s.season} ${s.teams.join(" ")}`)]));
   const matchById = new Map(index.matches.map((m) => [m.id, m]));
   // Cricsheet does not publish Afghanistan's matches, but its rankings and schedule are known.
   const stub: TeamInfo = { id: teamId("Afghanistan", "men"), name: "Afghanistan", gender: "men", kind: "international", competition: null, matches: 0, won: 0, lost: 0, lastPlayed: index.upTo, form: [] };
@@ -86,7 +84,6 @@ export function archiveRoutes(dir = DATA): { router: Router; recent: Recent } {
   /** What most fans look for first: full members against each other, and the big leagues. */
   const isTop = (kind: string, teams: string[]) => kind === "league" || (kind === "international" && teams.filter((t) => FULL_MEMBERS.includes(t)).length >= 2);
   const topMatches = new Set(index.matches.filter((m) => isTop(seriesById.get(m.seriesId)!.kind, m.teams)).map((m) => m.id));
-  const search = new Map(players.map((p) => [p.id, words(`${p.name} ${p.short}`)]));
   const source = { name: "Cricsheet", url: "https://cricsheet.org", upTo: index.upTo };
   const activeSince = new Date(Date.parse(index.upTo) - 365 * DAY).toISOString().slice(0, 10);
   players.sort((a, b) => b.matches - a.matches || a.name.localeCompare(b.name));
@@ -124,9 +121,23 @@ export function archiveRoutes(dir = DATA): { router: Router; recent: Recent } {
     }));
   };
   const isTopMatch = (m: ArchiveMatch | RecentMatch) => ("kind" in m ? isTop(m.kind, m.teams) : topMatches.has(m.id));
-  const matchText = (m: ArchiveMatch | RecentMatch) => words(`${m.teams.join(" ")} ${m.series} ${initials(m.series)} ${m.label} ${m.venue} ${m.format}`);
-  const finds = (text: string, want: string[]) => want.every((w) => text.includes(w));
-  const split = (q: string) => words(q).split(/\s+/).filter(Boolean);
+
+  /** The words each entry is found by. They are kept, and equal words share one string, so a search over all matches stays quick. */
+  const shared = new Map<string, string>();
+  const kept = new WeakMap<object, string[]>();
+  const wordsFor = <T extends object>(make: (item: T) => string[]) => (item: T) => {
+    let list = kept.get(item);
+    if (!list) kept.set(item, (list = make(item).map((w) => shared.get(w) ?? (shared.set(w, w), w))));
+    return list;
+  };
+  const teamsOf = (names: string[]) => names.flatMap(teamWords);
+  const teamText = wordsFor((t: TeamInfo) => [...searchWords(t.name, t.gender, t.competition ?? ""), ...teamWords(t.name)]);
+  const playerText = wordsFor((p: PlayerRow) => searchWords(p.name, p.short));
+  const seriesText = wordsFor((s: SeriesInfo) => [...searchWords(s.name, s.season, s.gender, ...s.teams), initials(s.name), ...teamsOf(s.teams)]);
+  const matchText = wordsFor((m: ArchiveMatch | RecentMatch) => [...searchWords(...m.teams, m.series, m.label, m.venue, m.format, m.gender), initials(m.series), ...teamsOf(m.teams)]);
+  index.series.forEach(seriesText);
+  index.matches.forEach(matchText);
+  players.forEach(playerText);
 
   const cache = new Map<string, Promise<unknown>>();
   /** `name` only ever comes from ids that are in the index, never straight from the address. */
@@ -145,8 +156,7 @@ export function archiveRoutes(dir = DATA): { router: Router; recent: Recent } {
 
   router.get("/series", (req, res) => {
     const { gender, kind, q, page } = parse(SeriesQuery, req.query);
-    const want = split(q);
-    const list = index.series.filter((s) => s.gender === gender && (!kind || (kind === "top" ? isTop(s.kind, s.teams) : s.kind === kind)) && want.every((w) => seriesText.get(s.id)!.includes(w)));
+    const list = searchOrNear(index.series.filter((s) => s.gender === gender && (!kind || (kind === "top" ? isTop(s.kind, s.teams) : s.kind === kind))), q, seriesText, { best: true });
     res.set("Cache-Control", cached).json({ ...paged(list, page), source });
   });
   router.get("/series/:id", async (req, res) => {
@@ -160,9 +170,8 @@ export function archiveRoutes(dir = DATA): { router: Router; recent: Recent } {
     const { gender, format, top, team: id, q, page } = parse(ResultsQuery, req.query);
     const team = id === undefined ? null : teamById.get(id);
     if (team === undefined) throw missing("team");
-    const want = split(q);
     const wanted = (m: ArchiveMatch | RecentMatch) => (team ? m.gender === team.gender && m.teams.includes(team.name) : m.gender === gender);
-    res.set("Cache-Control", cached).json({ ...paged(allResults().filter((m) => wanted(m) && (!format || m.format === format) && (!top || isTopMatch(m)) && (!want.length || finds(matchText(m), want))), page), source });
+    res.set("Cache-Control", cached).json({ ...paged(searchOrNear(allResults().filter((m) => wanted(m) && (!format || m.format === format) && (!top || isTopMatch(m))), q, matchText), page), source });
   });
   router.get("/results/:id", async (req, res) => {
     const match = matchById.get(req.params.id);
@@ -192,18 +201,21 @@ export function archiveRoutes(dir = DATA): { router: Router; recent: Recent } {
   /** One search over everything, a few of each kind. */
   router.get("/search", (req, res) => {
     const { q } = parse(z.object({ q: z.string().trim().min(2).max(60) }), req.query);
-    const want = split(q);
-    if (!want.length) return void res.json({ teams: [], players: [], series: [], matches: [] });
-    const starts = (name: string) => (words(name).startsWith(want.join(" ")) ? 0 : 1);
-    const teams = index.teams
-      .filter((t) => t.lastPlayed >= activeSince && finds(words(`${t.name} ${initials(t.name)}`), want))
-      .sort((a, b) => starts(a.name) - starts(b.name) || Number(b.kind === "international") - Number(a.kind === "international") || b.matches - a.matches);
-    res.set("Cache-Control", cached).json({
-      teams: teams.slice(0, 6),
-      players: players.filter((p) => finds(search.get(p.id)!, want)).slice(0, 8),
-      series: index.series.filter((s) => finds(seriesText.get(s.id)!, want)).slice(0, 6),
-      matches: allResults().filter((m) => finds(matchText(m), want)).slice(0, 6),
-    });
+    const active = index.teams.filter((t) => t.lastPlayed >= activeSince).sort((a, b) => Number(b.kind === "international") - Number(a.kind === "international") || b.matches - a.matches);
+    const today = todayInIndia();
+    const ahead = recent.matches.filter((m) => m.status !== "finished" && (m.end ?? m.date) >= today).sort((a, b) => a.date.localeCompare(b.date));
+    const none = queryWords(q).length === 0;
+    const find = (loose: boolean): SiteSearch => {
+      const pick = <T extends object>(items: T[], wordsOf: (item: T) => string[], most: number) => (none ? [] : search(items, q, wordsOf, { loose, best: true }).slice(0, most));
+      return { similar: loose, teams: pick(active, teamText, 6), players: pick(players, playerText, 8), series: pick(index.series, seriesText, 6), upcoming: pick(ahead, matchText, 4), matches: pick(allResults(), matchText, 6) };
+    };
+    let body = find(false);
+    if (!body.teams.length && !body.series.length && !body.upcoming.length && !body.matches.length && body.players.length < 3) {
+      // "koli" is a real surname, but most fans mean Kohli. So few hits are followed by close spellings.
+      const near = find(true);
+      body = body.players.length ? { ...body, players: near.players } : near;
+    }
+    res.set("Cache-Control", "public, max-age=60").json(body);
   });
 
   router.get("/teams", (req, res) => {
@@ -233,8 +245,9 @@ export function archiveRoutes(dir = DATA): { router: Router; recent: Recent } {
 
   router.get("/players", (req, res) => {
     const { gender, q, page } = parse(PlayersQuery, req.query);
-    const want = split(q);
-    const list = players.filter((p) => (!gender || p.gender === gender) && (want.length ? want.every((w) => search.get(p.id)!.includes(w)) : p.lastPlayed >= activeSince));
+    const all = players.filter((p) => !gender || p.gender === gender);
+    const exact = search(all, q, playerText, { best: true });
+    const list = !queryWords(q).length ? all.filter((p) => p.lastPlayed >= activeSince) : exact.length < 3 ? search(all, q, playerText, { best: true, loose: true }) : exact;
     res.set("Cache-Control", cached).json({ ...paged(list, page), source });
   });
   router.get("/players/:id", async (req, res) => {
