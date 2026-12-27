@@ -7,7 +7,7 @@ import type { Llm } from "./llm";
 
 const SYSTEM = `You write the summary of a cricket innings for a live score app.
 From the JSON facts, write a headline (at most 12 words) and exactly 3 highlights (one sentence each, at most 25 words), each built on one different fact.
-Use only numbers that appear in the fact you are using, written as digits. Do not calculate, compare with other matches, or add any other detail.
+Use the team names as given, never "their opponents". Use only numbers that appear in the fact you are using, written as digits. Do not calculate, compare with other matches, or add any other detail.
 Reply with JSON only: {"headline":"...","highlights":[{"fact":<fact number>,"text":"..."},{"fact":...},{"fact":...}]}`;
 
 /** The strongest things that happened in an innings, as true sentences the model can build on. */
@@ -46,7 +46,7 @@ export async function summarise(llm: Llm, state: MatchState, innings: 1 | 2): Pr
   const reply = (await llm.json({
     purpose: "summary",
     system: SYSTEM,
-    user: JSON.stringify({ team, facts: facts.map((text, i) => ({ fact: i + 1, text })) }),
+    user: JSON.stringify({ battingTeam: team, bowlingTeam: TEAMS[inn.bowling]!.name, facts: facts.map((text, i) => ({ fact: i + 1, text })) }),
     maxTokens: 500,
     timeoutMs: 12_000,
   })) as { headline?: unknown; highlights?: { fact?: unknown; text?: unknown }[] } | null;

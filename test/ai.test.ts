@@ -110,6 +110,9 @@ describe("commentary checks", () => {
     expect(isTrueOf(`${dot.striker} is gone, what a ball!`, dot)).toBe(false);
     expect(isTrueOf(`${dot.striker} sends it for six`, dot)).toBe(false);
   });
+  it("rejects claims about the rest of the match", () => {
+    for (const claim of ["gets off the mark", "finds the gap again", "adds another one"]) expect(isTrueOf(`${dot.striker} ${claim}`, dot)).toBe(false);
+  });
   it("rejects a player who was not involved", () => {
     const names = [dot.striker, dot.nonStriker, dot.bowler];
     const other = ["Arjun Kamat", "Dev Rathod", "Nikhil Sarang"].find((n) => !names.includes(n))!;
@@ -169,9 +172,9 @@ describe("chat moderation", () => {
 });
 
 describe("model client", () => {
-  const provider = (name: string) => ({ name, url: `https://${name}.test`, key: "k", model: "m", extra: {}, free: false, retryAt: 0, failures: 0, quota: null });
+  const provider = (name: string) => ({ name, url: `https://${name}.test`, key: "k", model: "m", extra: {}, free: false, retryAt: 0, failures: 0, quota: null, answered: 0, failed: 0 });
   const ok = () => new Response(JSON.stringify({ choices: [{ message: { content: '```json\n{"a":1}\n```' } }] }));
-  const req = { purpose: "ask", system: "", user: "", maxTokens: 1, timeoutMs: 1000 } as const;
+  const req = { purpose: "ask", system: "", user: "", maxTokens: 1, timeoutMs: 3000 } as const;
 
   it("moves to the next provider when one is out of quota, and lets it rest", async () => {
     const calls: string[] = [];
@@ -192,6 +195,7 @@ describe("model client", () => {
     });
     expect(await llm.json(req)).toEqual({ a: 1 });
     expect(await llm.json(req)).toEqual({ a: 1 });
+    // Asked while the slow one is still thinking, so the fan does not wait for the timeout.
     expect(calls).toEqual(["https://slow.test", "https://quick.test", "https://quick.test"]);
   });
   it("keeps most of a free plan for fans", async () => {
