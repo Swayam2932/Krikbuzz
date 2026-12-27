@@ -1,5 +1,5 @@
 import { useState, type ReactNode } from "react";
-import { FORMATS, type ArchiveMatch, type Format, type Tally, type TeamFixture, type TeamPageData, type TeamPlayer, type TeamRecord } from "../../../shared/archive";
+import { FORMATS, type ArchiveMatch, type Format, type RecentMatch, type Tally, type TeamFixture, type TeamPageData, type TeamPlayer, type TeamRecord } from "../../../shared/archive";
 import { runRate, strikeRate } from "../../../shared/scoring";
 import { useApi } from "../useApi";
 import { Flag } from "./Flag";
@@ -82,7 +82,7 @@ function Overview({ data: d }: { data: Data }) {
           <ol className="recent">
             {d.recent.map((m) => (
               <li key={m.matchId}>
-                <a href={`#/results/${m.matchId}`} title={`${m.result}. ${day(m.date)}`}>
+                <a href={m.scorecard ?? `#/results/${m.matchId}`} title={`${m.result}. ${day(m.date)}`}>
                   <Form form={[m.outcome]} />
                   <span>{m.against}</span>
                   <span className="muted small">{m.format}</span>
@@ -271,7 +271,7 @@ function Results({ data: d }: { data: Data }) {
   const [format, setFormat] = useState<Format | "all">("all");
   const [page, setPage] = useState(1);
   const params = new URLSearchParams({ team: d.team.id, page: String(page), ...(format === "all" ? {} : { format }) });
-  const state = useApi<Paged<ArchiveMatch>>(`/results?${params}`);
+  const state = useApi<Paged<ArchiveMatch | RecentMatch>>(`/results?${params}`);
   const formats = FORMATS.filter((f) => d.records.some((r) => r.format === f));
   if (!d.hasMatches) return <p className="card">{unplayed(d)}</p>;
   return (

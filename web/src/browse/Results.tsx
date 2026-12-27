@@ -1,18 +1,22 @@
 import { useState } from "react";
-import { FORMATS, type ArchiveInnings, type ArchiveMatch, type ArchiveScorecard, type Format, type Gender } from "../../../shared/archive";
+import { FORMATS, type ArchiveInnings, type ArchiveMatch, type ArchiveScorecard, type Format, type Gender, type RecentMatch } from "../../../shared/archive";
 import { formatOvers, runRate, strikeRate } from "../../../shared/scoring";
 import { useApi } from "../useApi";
+import { useDebounced } from "./useDebounced";
 import { Credit, day, Filter, Head, Load, MatchCard, Pager, PlayerLink, TeamLink, type Paged, type Source } from "./parts";
 
 export function ResultsList({ gender }: { gender: Gender }) {
   const [format, setFormat] = useState<Format | "all">("all");
   const [top, setTop] = useState(true);
   const [page, setPage] = useState(1);
-  const params = new URLSearchParams({ gender, page: String(page), ...(format === "all" ? {} : { format }), ...(top ? { top: "1" } : {}) });
-  const state = useApi<Paged<ArchiveMatch> & { source: Source }>(`/results?${params}`);
+  const [q, setQ] = useState("");
+  const search = useDebounced(q);
+  const params = new URLSearchParams({ gender, q: search, page: String(page), ...(format === "all" ? {} : { format }), ...(top && !search ? { top: "1" } : {}) });
+  const state = useApi<Paged<ArchiveMatch | RecentMatch> & { source: Source }>(`/results?${params}`);
   return (
     <>
       <Head title="Results" section="results" gender={gender} />
+      <input type="search" aria-label="Search results" placeholder="Search by team, series or ground" value={q} onChange={(e) => (setQ(e.target.value), setPage(1))} />
       <Filter label="Format" options={[["all", "All"], ...FORMATS.map((f): [Format, string] => [f, f])]} value={format} onChange={(f) => (setFormat(f), setPage(1))} />
       <label className="check">
         <input type="checkbox" checked={top} onChange={(e) => (setTop(e.target.checked), setPage(1))} />
@@ -21,12 +25,12 @@ export function ResultsList({ gender }: { gender: Gender }) {
       <Load state={state}>
         {(d) => (
           <>
-            {d.items.length === 0 && <p className="empty">No results in this format.</p>}
+            {d.items.length === 0 && <p className="empty">No results found.</p>}
             {d.items.map((m) => (
               <MatchCard key={m.id} match={m} />
             ))}
             <Pager page={d.page} pages={d.pages} onPage={setPage} />
-            <Credit source={d.source} />
+            <Credit source={d.source}>Newer results are read from Wikipedia every 30 minutes and have no scorecard here yet.</Credit>
           </>
         )}
       </Load>

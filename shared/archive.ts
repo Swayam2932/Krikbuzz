@@ -194,7 +194,7 @@ export interface TeamDetail {
   insights: TeamInsight[];
   /** From every match in the data, not just the last 12 months. */
   headToHead: { format: Format; since: string; rows: HeadToHead[] }[];
-  recent: { matchId: string; date: string; format: Format; against: string; outcome: Outcome; result: string }[];
+  recent: { matchId: string; date: string; format: Format; against: string; outcome: Outcome; result: string; scorecard?: string | null }[];
   players: TeamPlayer[];
 }
 /** A team's place in the ICC list. */
@@ -353,4 +353,29 @@ export interface TeamPageData extends TeamDetail {
   rankedPlayers: { id: string | null; name: string; list: "batting" | "bowling" | "allrounders"; format: TeamRank["format"]; rank: number }[];
   /** False for Afghanistan, whose matches are not published. */
   hasMatches: boolean;
+}
+
+/**
+ * A match from this week, read from Wikipedia by the server while it runs.
+ * It has scores and a result, but no scorecard until the archive is rebuilt with it.
+ */
+export interface RecentMatch extends Omit<ArchiveMatch, "seriesId"> {
+  /** Null when the series is not in the archive. */
+  seriesId: string | null;
+  kind: SeriesKind;
+  end: string | null;
+  status: "finished" | "playing" | "upcoming";
+  /** Full scorecard on another site. Null when we have our own. */
+  scorecard: string | null;
+  source: string;
+}
+/** What GET /api/recent returns. */
+export interface RecentPage {
+  today: string;
+  /** Today and the seven days before, latest first. */
+  recent: RecentMatch[];
+  /** The next seven days, soonest first. */
+  upcoming: RecentMatch[];
+  /** When the server last read the results, or null if it has only the saved copy. */
+  checkedAt: string | null;
 }

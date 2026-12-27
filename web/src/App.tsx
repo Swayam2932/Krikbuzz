@@ -1,14 +1,17 @@
 import { useEffect, useState } from "react";
+import { Avatar } from "./Avatar";
 import { Announcer } from "./Announcer";
 import { Browse, isSection, SECTIONS } from "./browse/Browse";
 import { Scoreboard } from "./Scoreboard";
 import { useSession } from "./session";
 import { useFeed } from "./useFeed";
+import { Account } from "./views/Account";
 import { Ask } from "./views/Ask";
 import { Chat } from "./views/Chat";
 import { Live } from "./views/Live";
 import { Matches } from "./views/Matches";
 import { Predict } from "./views/Predict";
+import { Search } from "./views/Search";
 import { Scorecard } from "./views/Scorecard";
 
 const MAIN = { live: "Live", card: "Scorecard" } as const;
@@ -29,7 +32,8 @@ function useRoute() {
 
 export function App() {
   const [first, tab, sub] = useRoute();
-  const { user, openLogin, logout } = useSession();
+  const { user, openLogin } = useSession();
+  const elsewhere = first === "matches" || first === "account" || first === "search" || isSection(first);
   // On a phone the sections scroll sideways, so bring the open one into view.
   useEffect(() => {
     document.querySelector(".sections [aria-current]")?.scrollIntoView({ block: "nearest", inline: "center" });
@@ -41,11 +45,19 @@ export function App() {
           <img src="/icon.svg" alt="" width="28" height="28" />
           Krikbuzz Live
         </a>
-        <nav aria-label="Account">
+        <nav aria-label="Search and account">
+          <a className="find" href="#/search" aria-label="Search" aria-current={first === "search" ? "page" : undefined}>
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" aria-hidden="true">
+              <circle cx="10.5" cy="10.5" r="6.5" />
+              <path d="m15.5 15.5 5 5" />
+            </svg>
+            <span aria-hidden="true">Search teams, players, series</span>
+          </a>
           {user ? (
-            <button className="link" onClick={logout} title={`Logged in as ${user.name}`}>
-              Log out
-            </button>
+            <a className="account-link" href="#/account" aria-current={first === "account" ? "page" : undefined}>
+              <Avatar name={user.name} />
+              <span>Account</span>
+            </a>
           ) : (
             <button className="link" onClick={openLogin}>
               Log in
@@ -54,7 +66,7 @@ export function App() {
         </nav>
       </header>
       <nav className="sections" aria-label="Sections">
-        <a href="#/demo/live" aria-current={first !== "matches" && !isSection(first) ? "page" : undefined}>
+        <a href="#/demo/live" aria-current={elsewhere ? undefined : "page"}>
           Live
         </a>
         <a href="#/matches" aria-current={first === "matches" ? "page" : undefined}>
@@ -66,7 +78,17 @@ export function App() {
           </a>
         ))}
       </nav>
-      {isSection(first) ? <Browse section={first} id={tab} tab={sub} /> : first === "matches" ? <Matches /> : <Match key={first || "demo"} id={first || "demo"} tab={tab || "live"} />}
+      {isSection(first) ? (
+        <Browse section={first} id={tab} tab={sub} />
+      ) : first === "matches" ? (
+        <Matches />
+      ) : first === "account" ? (
+        <Account />
+      ) : first === "search" ? (
+        <Search initial={tab ?? ""} />
+      ) : (
+        <Match key={first || "demo"} id={first || "demo"} tab={tab || "live"} />
+      )}
     </>
   );
 }

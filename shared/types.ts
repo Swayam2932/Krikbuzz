@@ -130,6 +130,13 @@ export type ServerMessage =
   | { type: "summary"; summary: InningsSummary }
   | { type: "presence"; viewers: number };
 
+/** What GET /api/account returns. */
+export interface Account {
+  user: User;
+  joined: string;
+  stats: { predictions: number; exact: number; near: number; points: number; messages: number };
+  predictions: Prediction[];
+}
 export interface User {
   id: string;
   email: string;

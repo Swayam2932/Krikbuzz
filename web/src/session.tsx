@@ -7,6 +7,7 @@ interface Session {
   user: User | null;
   openLogin: () => void;
   logout: () => void;
+  setUser: (user: User) => void;
 }
 
 const USER_KEY = "kb:user";
@@ -36,7 +37,7 @@ export function SessionProvider({ children }: { children: ReactNode }) {
     setToken(null);
     setUser(null);
   }, []);
-  const value = useMemo(() => ({ user, openLogin, logout }), [user, openLogin, logout]);
+  const value = useMemo(() => ({ user, openLogin, logout, setUser }), [user, openLogin, logout]);
 
   return (
     <Context.Provider value={value}>
