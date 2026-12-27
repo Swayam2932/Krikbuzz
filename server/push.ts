@@ -5,6 +5,7 @@ import { setting } from "./auth";
 import { config } from "./config";
 import type { Db } from "./db";
 import { HttpError } from "./errors";
+import { replayOf } from "./replays";
 
 /** Alerts stop by themselves, because the demo match never ends. */
 const HOURS = 2;
@@ -54,7 +55,7 @@ export class Push {
       [ball.matchId],
     );
     const payload = JSON.stringify({
-      title: `Wicket! ${ball.batting} ${ball.score.runs}/${ball.score.wickets} (${ball.score.overs})`,
+      title: `${replayOf(ball.matchId) ? "Replay: wicket!" : "Wicket!"} ${ball.batting} ${ball.score.runs}/${ball.score.wickets} (${ball.score.overs})`,
       body: factLine(ball),
       url: `/#/${ball.matchId}/live`,
     });

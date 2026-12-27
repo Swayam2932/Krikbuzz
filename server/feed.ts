@@ -1,8 +1,9 @@
 import { applyBall, buildState, currentInnings, emptyState, nextOver, scoreOf, type MatchState } from "../shared/scoring";
 import type { Fixture } from "../shared/simulator";
-import { TEAMS } from "../shared/teams";
+import { teamName } from "../shared/teams";
 import type { Ball, CommentarySource, MatchInfo, Upcoming } from "../shared/types";
 import type { Db } from "./db";
+import { replayOf, sidesOf } from "./replays";
 
 export interface MatchRow {
   id: string;
@@ -44,6 +45,15 @@ export class MatchFeed {
 
   get fixture(): Fixture {
     return this.match;
+  }
+
+  get replay() {
+    return replayOf(this.match.id);
+  }
+
+  /** Balls of the current round that are already stored. */
+  get played() {
+    return this.balls.filter((b) => b.round === this.state.round).length;
   }
 
   get lastSeq() {
@@ -141,13 +151,16 @@ export class MatchFeed {
   info(viewers: number): MatchInfo {
     const { state, match } = this;
     const inn = currentInnings(state);
-    const team = (code: string) => ({ code, name: TEAMS[code]!.name });
+    let [home, away] = sidesOf(match).map(({ code, players }) => ({ code, name: teamName(code), players: players.map((p) => p.name) }));
+    // Fans here look for India's matches by India's name, whoever batted first.
+    if (away!.code === "IND") [home, away] = [away, home];
     const roundStart = this.balls.find((b) => b.round === state.round)?.seq ?? this.lastSeq + 1;
     return {
       id: match.id,
-      title: `${TEAMS[match.home]!.name} v ${TEAMS[match.away]!.name}`,
-      home: team(match.home),
-      away: team(match.away),
+      title: `${home!.name} v ${away!.name}`,
+      replay: this.replay?.info ?? null,
+      home: home!,
+      away: away!,
       overs: match.overs,
       loop: match.loop,
       status: match.loop || match.running ? "live" : state.complete ? "complete" : "scheduled",

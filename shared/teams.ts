@@ -16,6 +16,10 @@ export interface Team {
   players: Player[];
 }
 
+/** Countries appear only in replays of real matches, which bring their own players. */
+const COUNTRIES: Record<string, string> = { IND: "India", PAK: "Pakistan", RSA: "South Africa", AUS: "Australia" };
+export const teamName = (code: string) => TEAMS[code]?.name ?? COUNTRIES[code] ?? code;
+
 export const TEAMS: Record<string, Team> = {
   MUM: {
     code: "MUM",

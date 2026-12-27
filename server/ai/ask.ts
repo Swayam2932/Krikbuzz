@@ -10,9 +10,10 @@ import {
   type MatchState,
 } from "../../shared/scoring";
 import { factLine, plural } from "../../shared/simulator";
-import { TEAMS, type Team } from "../../shared/teams";
+import { teamName } from "../../shared/teams";
 import type { Ball } from "../../shared/types";
 import type { MatchRow } from "../feed";
+import { sidesOf } from "../replays";
 import type { Llm } from "./llm";
 
 /**
@@ -42,7 +43,7 @@ const INTENTS = {
   wickets: "how many wickets fell, or the fall of wickets",
   last_ball: "what happened on the last ball",
   over: "runs in one single over, or the last completed over if no number is given",
-  powerplay: "runs and wickets in the powerplay (overs 1 to 6)",
+  powerplay: "runs and wickets in the powerplay, the first overs of an innings",
   score_after_overs: "a team's score after its first N overs. Put N in \"over\"",
   fifties: "who has reached fifty, or the fastest fifty",
   hundreds: "who has reached a hundred, or the fastest hundred",
@@ -81,8 +82,13 @@ export interface AskAnswer {
 export const REFUSAL =
   "I can't answer that from this match's data. Try asking about the score, a player's runs or wickets, the partnership or the chase.";
 
-const teamsOf = (m: MatchRow): Team[] => [TEAMS[m.home]!, TEAMS[m.away]!];
-const nameOf = (code: string) => TEAMS[code]!.name;
+interface Team {
+  code: string;
+  name: string;
+  players: { name: string }[];
+}
+const teamsOf = (m: MatchRow): Team[] => sidesOf(m).map((t) => ({ ...t, name: teamName(t.code) }));
+const nameOf = teamName;
 
 /** Matches a full name, or a first or last name that only one player in the match has. */
 export function findPlayer(match: MatchRow, query: string): string | null {
@@ -112,7 +118,8 @@ function leaders<T extends { name: string }>(rows: T[], value: (row: T) => numbe
   return rows.filter((r) => value(r) === best);
 }
 
-const POWERPLAY_OVERS = 6;
+/** A one-day innings has a longer first powerplay than a T20. */
+const powerplayOf = (m: MatchRow) => (m.overs > 20 ? 10 : 6);
 
 /** Runs and wickets in the first `overs` overs of an innings. */
 function scoreAfter(i: InningsState, overs: number) {
@@ -281,12 +288,13 @@ export function lookup(q: Query, data: AskData): string | null {
       return `${nameOf(i.batting)} ${over > done ? "have scored" : "scored"} ${plural(runs, "run")} in over ${over}${over > done ? " so far" : ""}.`;
     }
     case "powerplay": {
+      const powerplay = powerplayOf(match);
       if (!batInns.length) return `${team!.name} have not batted yet.`;
       return `${batInns
         .map((i) => {
-          const s = scoreAfter(i, POWERPLAY_OVERS);
-          const going = !i.closed && i.legalBalls < POWERPLAY_OVERS * 6;
-          return `${nameOf(i.batting)} ${going ? "have scored" : "scored"} ${plural(s.runs, "run")} for ${plural(s.wickets, "wicket")} in the powerplay${going ? ` so far (${formatOvers(i.legalBalls)} of ${POWERPLAY_OVERS} overs)` : ""}`;
+          const s = scoreAfter(i, powerplay);
+          const going = !i.closed && i.legalBalls < powerplay * 6;
+          return `${nameOf(i.batting)} ${going ? "have scored" : "scored"} ${plural(s.runs, "run")} for ${plural(s.wickets, "wicket")} in the powerplay${going ? ` so far (${formatOvers(i.legalBalls)} of ${powerplay} overs)` : ""}`;
         })
         .join(". ")}.`;
     }

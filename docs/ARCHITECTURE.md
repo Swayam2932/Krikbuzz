@@ -63,9 +63,17 @@ The model providers are tried in order: Gemini, a second Gemini model, Groq, Ope
 
 The next over, and the one after it, are open. That way a prediction sent just as an over starts still counts for an over nobody has seen.
 
+## Replays
+
+A replay takes its balls from `cricket-data/replays.json.gz` instead of the simulator (`shared/replay.ts`). Everything after that is the same: the ball is stored, sent, scored and answered from in the same way. The tests play each one to the end and compare it with the published scorecard.
+
+- **Nothing is made up.** The source does not say which shot was played or where the ball went, so those fields stay empty. Commentary comes only from reusable AI lines for that outcome, and a line that names a shot, an area or a length is refused.
+- **It cannot crowd out the demo.** A replay bowls about every 4 seconds, keeps its balls for 12 hours, writes no live commentary, and asks the model for an innings summary only while someone is watching.
+- **The ending is known.** A fan can look up the real scorecard, so points on a replay prove less than points on the demo. Each match has its own leaderboard.
+
 ## The real cricket pages
 
-The live match is simulated, with invented teams and players. Series, results, teams, players and rankings are real, and the two never mix: they have separate types, routes and storage, and Ask the match reads only the live match.
+The demo is simulated, with invented teams and players. Series, results, teams, players and rankings are real, and the two never mix: they have separate types, routes and storage, and Ask the match reads only the match it is asked about.
 
 `scripts/archive` reads every match on Cricsheet, ball by ball, and works out scorecards, points tables, net run rate and career figures. The result is about 8 MB of compressed files in `cricket-data/`, which ship with the code. Postgres is not involved, so these pages cannot slow the live match or fill the free database. Lists stay in memory (about 15 MB), and a scorecard or profile is read from disk when someone opens it.
 
@@ -97,6 +105,6 @@ In order, the fixes are:
 ## Known limits
 
 - Render's free server is one small instance that sleeps without a pinger. A deploy or restart pauses the match for a few seconds. Nothing is lost, but the 3-second rhythm breaks for that moment.
-- Free Supabase is 500 MB. Balls older than 3 days are deleted to stay inside it. Predictions and results are kept.
+- Free Supabase is 500 MB. Balls older than 3 days, or 12 hours on a replay, are deleted to stay inside it. Predictions and results are kept.
 - Without a working AI key, chat is checked by a word list only.
 - Wicket alerts are sent at most once a minute and stop after two hours, because the demo never ends. On an iPhone they work only after adding the app to the Home Screen.

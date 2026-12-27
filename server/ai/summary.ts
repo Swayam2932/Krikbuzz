@@ -1,8 +1,9 @@
 import { currentInnings, formatOvers, runRate, scoreOf, strikeRate, type InningsState, type MatchState } from "../../shared/scoring";
 import { plural } from "../../shared/simulator";
-import { TEAMS } from "../../shared/teams";
+import { TEAMS, teamName } from "../../shared/teams";
 import type { CatchUp, InningsSummary } from "../../shared/types";
 import { cleanLine, numbersAreFrom } from "./guard";
+import { REPLAYS } from "../replays";
 import type { Llm } from "./llm";
 
 const SYSTEM = `You write the summary of a cricket innings for a live score app.
@@ -25,17 +26,17 @@ export function inningsFacts(inn: InningsState, state: MatchState): string[] {
   const top = Math.max(...inn.overRuns);
   facts.push(`Over ${inn.overRuns.indexOf(top) + 1} was the most expensive, going for ${plural(top, "run")}.`);
   if (inn.overRuns.length > 6)
-    facts.push(`${TEAMS[inn.batting]!.name} scored ${inn.overRuns.slice(0, 6).reduce((a, b) => a + b, 0)} in the first 6 overs.`);
+    facts.push(`${teamName(inn.batting)} scored ${inn.overRuns.slice(0, 6).reduce((a, b) => a + b, 0)} in the first 6 overs.`);
   const s = scoreOf(inn);
-  facts.push(`${TEAMS[inn.batting]!.name} finished on ${s.runs}/${s.wickets} in ${s.overs} overs at ${runRate(inn.runs, inn.legalBalls)} an over.`);
+  facts.push(`${teamName(inn.batting)} finished on ${s.runs}/${s.wickets} in ${s.overs} overs at ${runRate(inn.runs, inn.legalBalls)} an over.`);
   if (state.result) facts.push(`${state.result}.`);
   return facts;
 }
 
-export async function summarise(llm: Llm, state: MatchState, innings: 1 | 2): Promise<InningsSummary> {
+export async function summarise(llm: Llm | null, state: MatchState, innings: 1 | 2): Promise<InningsSummary> {
   const inn = state.innings.find((i) => i.number === innings)!;
   const facts = inningsFacts(inn, state);
-  const team = TEAMS[inn.batting]!.name;
+  const team = teamName(inn.batting);
   const plain: InningsSummary = {
     round: state.round,
     innings,
@@ -43,25 +44,28 @@ export async function summarise(llm: Llm, state: MatchState, innings: 1 | 2): Pr
     highlights: facts.slice(0, 3),
     source: "facts",
   };
-  const worded = await word(llm, "summary", SYSTEM, { battingTeam: team, bowlingTeam: TEAMS[inn.bowling]!.name }, facts, 12_000);
+  const worded = llm && await word(llm, "summary", SYSTEM, inn, facts, 12_000);
   return worded ? { ...plain, ...worded, source: "ai" } : plain;
 }
 
-const SURNAMES = Object.values(TEAMS).flatMap((t) => t.players.map((p) => p.name.split(" ").at(-1)!));
-const names = (text: string) => SURNAMES.filter((n) => new RegExp(`\\b${n}\\b`).test(text));
+const surnames = (teams: { players: { name: string }[] }[]) => [...new Set(teams.flatMap((t) => t.players.map((p) => p.name.split(" ").at(-1)!)))];
+const INVENTED = surnames(Object.values(TEAMS));
+const REAL = surnames(REPLAYS.flatMap((r) => r.teams));
+/** Players the text names. Real surnames such as Head and Smith are looked for only in replays. */
+const names = (text: string, team: string) => (TEAMS[team] ? INVENTED : REAL).filter((n) => new RegExp(`\\b${n}\\b`).test(text));
 
 /** Asks the model to word three of the facts. Returns null unless the headline and all three pass the checks. */
-async function word(llm: Llm, purpose: "summary" | "ask", system: string, teams: object, facts: string[], timeoutMs: number, allowed: (text: string) => boolean = () => true) {
+async function word(llm: Llm, purpose: "summary" | "ask", system: string, inn: InningsState, facts: string[], timeoutMs: number, allowed: (text: string) => boolean = () => true) {
   const reply = (await llm.json({
     purpose,
     system,
-    user: JSON.stringify({ ...teams, facts: facts.map((text, i) => ({ fact: i + 1, text })) }),
+    user: JSON.stringify({ battingTeam: teamName(inn.batting), bowlingTeam: teamName(inn.bowling), facts: facts.map((text, i) => ({ fact: i + 1, text })) }),
     maxTokens: 500,
     timeoutMs,
   })) as { headline?: unknown; highlights?: { fact?: unknown; text?: unknown }[] } | null;
   if (!reply || !Array.isArray(reply.highlights)) return null;
 
-  const isFrom = (text: string, fact: string) => numbersAreFrom(text, fact) && names(text).every((n) => fact.includes(n)) && allowed(text);
+  const isFrom = (text: string, fact: string) => numbersAreFrom(text, fact) && names(text, inn.batting).every((n) => fact.includes(n)) && allowed(text);
   const headline = cleanLine(reply.headline, 110);
   const used = new Set<number>();
   const highlights: string[] = [];
@@ -88,7 +92,7 @@ Reply with JSON only: {"headline":"...","highlights":[{"fact":<fact number>,"tex
 export function catchUpFacts(state: MatchState, overs: number): string[] {
   const inn = currentInnings(state)!;
   const first = state.innings[0]!;
-  const batting = TEAMS[inn.batting]!.name;
+  const batting = teamName(inn.batting);
   const facts: string[] = [];
   if (state.result) facts.push(`${state.result}.`);
   facts.push(`${batting} ${inn.closed ? "made" : "are"} ${inn.runs}/${inn.wickets} in ${formatOvers(inn.legalBalls)} overs of the ${inn.number === 1 ? "first" : "second"} innings.`);
@@ -97,7 +101,7 @@ export function catchUpFacts(state: MatchState, overs: number): string[] {
       const left = overs * 6 - inn.legalBalls;
       facts.push(`${batting} need ${plural(inn.target - inn.runs, "run")} from ${plural(left, "ball")} to reach the target of ${inn.target}.`);
     }
-    facts.push(`${TEAMS[first.batting]!.name} made ${first.runs}/${first.wickets} in the first innings.`);
+    facts.push(`${teamName(first.batting)} made ${first.runs}/${first.wickets} in the first innings.`);
   }
   const best = state.innings.flatMap((i) => i.batters).sort((a, b) => b.runs - a.runs)[0]!;
   facts.push(`${best.name} is the top scorer of the match with ${best.runs}${best.out ? "" : " not out"} off ${plural(best.balls, "ball")}.`);
@@ -108,7 +112,7 @@ export function catchUpFacts(state: MatchState, overs: number): string[] {
   if (!inn.closed) {
     facts.push(`${inn.striker} and ${inn.nonStriker} are batting and have added ${plural(inn.partnership.runs, "run")} from ${plural(inn.partnership.balls, "ball")}.`);
   }
-  if (facts.length < 3) facts.push(`${TEAMS[first.batting]!.name} batted first.`);
+  if (facts.length < 3) facts.push(`${teamName(first.batting)} batted first.`);
   return facts;
 }
 
@@ -120,8 +124,7 @@ export async function catchUp(llm: Llm, state: MatchState, overs: number): Promi
   const inn = currentInnings(state)!;
   const facts = catchUpFacts(state, overs);
   const at = { innings: inn.number, overs: formatOvers(inn.legalBalls) };
-  const teams = { battingTeam: TEAMS[inn.batting]!.name, bowlingTeam: TEAMS[inn.bowling]!.name };
-  const worded = await word(llm, "ask", CATCH_UP_SYSTEM, teams, facts, 5000, (text) => state.complete || !CLAIMS_A_WIN.test(text.replace(WHAT_A_WIN_TAKES, "")));
+  const worded = await word(llm, "ask", CATCH_UP_SYSTEM, inn, facts, 5000, (text) => state.complete || !CLAIMS_A_WIN.test(text.replace(WHAT_A_WIN_TAKES, "")));
   if (worded) return { ...at, ...worded, source: "ai" };
   return { ...at, headline: facts[0]!.replace(/( of the (first|second) innings)?\.$/, ""), highlights: facts.slice(1, 4), source: "facts" };
 }
