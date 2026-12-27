@@ -26,6 +26,12 @@ describe("health and accounts", () => {
     expect((await s.post("/auth/login", { ...account, password: "wrong-one" })).status).toBe(401);
   });
 
+  it("refuses an abusive name, and accepts ordinary ones", async () => {
+    const send = (name: string, n: number) => s.post("/auth/signup", { email: `name${n}@example.com`, password: "password123", name });
+    expect(await send("fuck you", 1)).toMatchObject({ status: 422, body: { code: "blocked" } });
+    for (const [i, name] of ["Test User 1", "Priya D'Souza", "A. K. Singh", "Dickson", "सचिन"].entries()) expect((await send(name, i + 2)).status, name).toBe(201);
+  });
+
   it("rejects bad input and bad tokens", async () => {
     expect((await s.post("/auth/signup", { email: "nope", password: "password123", name: "X" })).status).toBe(400);
     expect((await s.post("/auth/signup", { email: "a@b.co", password: "short", name: "X" })).status).toBe(400);
@@ -61,6 +67,17 @@ describe("matches and balls", () => {
     expect((await s.get(`/matches/demo/balls?since=${since}`)).body.balls).toHaveLength(3);
     expect((await s.get(`/matches/demo/balls?since=${s.feed.lastSeq}`)).body.balls).toEqual([]);
     expect((await s.get("/matches/demo/balls?since=abc")).status).toBe(400);
+  });
+});
+
+describe("catch-up", () => {
+  it("sums up the match so far, and says when there is nothing to sum up", async () => {
+    const { status, body } = await s.get("/matches/demo/catch-up");
+    expect(status).toBe(200);
+    expect(body).toMatchObject({ source: "facts", headline: expect.any(String) });
+    expect(body.highlights.length).toBeGreaterThanOrEqual(2);
+    expect((await s.get("/matches/del-kol/catch-up")).body.code).toBe("not_started");
+    expect((await s.get("/matches/nope/catch-up")).status).toBe(404);
   });
 });
 

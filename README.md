@@ -45,6 +45,7 @@ Errors look like `{ "error": "What went wrong", "code": "short_code" }`. Send th
 | `GET /api/matches/:id/leaderboard` | | `{ leaderboard: [...] }`. Add `?scope=round` for the current match only |
 | `GET`, `POST /api/matches/:id/chat` | fan to post | `{ text }`. 429 over 5 messages in 10 seconds, 422 for abuse |
 | `POST /api/matches/:id/ask` | | `{ question }` gives `{ answer, answered, basis }` |
+| `GET /api/matches/:id/catch-up` | | "What did I miss?": `{ innings, overs, headline, highlights, source }` |
 | `POST /api/matches/:id/simulate` | admin | `{ action: "start" or "stop", balls }`. `balls` bowls up to 60 at once. The demo cannot be stopped |
 | `GET /api/series`, `/api/series/:id` | | `?gender=men or women&kind=&q=&page=`. One series has its matches, points table and top players |
 | `GET /api/results`, `/api/results/:id` | | `?gender=&format=&top=1&team=&page=`. One result is a full scorecard |

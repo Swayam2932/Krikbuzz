@@ -1,10 +1,10 @@
 import { randomUUID } from "node:crypto";
-import { bucketFor } from "../shared/scoring";
+import { bucketFor, currentInnings } from "../shared/scoring";
 import { nextBall } from "../shared/simulator";
-import type { Ball, InningsSummary, ServerMessage } from "../shared/types";
+import type { Ball, CatchUp, InningsSummary, ServerMessage } from "../shared/types";
 import { Commentator } from "./ai/commentary";
 import type { Llm } from "./ai/llm";
-import { summarise } from "./ai/summary";
+import { catchUp, summarise } from "./ai/summary";
 import { localBus, redisBus, type Bus } from "./bus";
 import { config } from "./config";
 import type { Db } from "./db";
@@ -14,6 +14,8 @@ import { leaderboard, settle } from "./predictions";
 import type { Push } from "./push";
 
 const LEASE_SECONDS = 6;
+/** Fans who ask within this time share one answer, so a crowd costs two AI calls a minute. */
+const CATCH_UP_MS = 30_000;
 
 const SEED: Omit<MatchRow, "running">[] = [
   { id: "demo", home: "MUM", away: "CHE", overs: 20, loop: true },
@@ -36,6 +38,7 @@ export class Game {
   private bowling = new Map<string, NodeJS.Timeout>();
   private locks = new Map<string, Promise<unknown>>();
   private stopped = false;
+  private caughtUp = new Map<string, { until: number; innings: string; answer: Promise<CatchUp> }>();
 
   constructor(
     private db: Db,
@@ -226,6 +229,19 @@ export class Game {
       [matchId, round - 1],
     );
     return rows.map((r) => r.data);
+  }
+
+  /** What a fan who has just arrived missed. Null before the first ball. */
+  async catchUp(feed: MatchFeed): Promise<CatchUp | null> {
+    if (!feed.state.innings.length) return null;
+    // A new innings, a finished one or a new match always gets a new answer.
+    const innings = `${feed.state.round}:${feed.state.innings.length}:${currentInnings(feed.state)!.closed}`;
+    const saved = this.caughtUp.get(feed.match.id);
+    if (saved && saved.until > Date.now() && saved.innings === innings) return saved.answer;
+    // Copied now, because balls keep coming while the model writes.
+    const answer = catchUp(this.llm, structuredClone(feed.state), feed.match.overs);
+    this.caughtUp.set(feed.match.id, { until: Date.now() + CATCH_UP_MS, innings, answer });
+    return answer;
   }
 
   async setRunning(feed: MatchFeed, running: boolean) {

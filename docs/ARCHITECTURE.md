@@ -32,11 +32,13 @@ A connection that goes silent for 12 seconds is closed and opened again. Waits b
 
 ## How is the AI stopped from inventing stats?
 
-**Ask the match.** The model never writes the answer. It only turns the question into lookups from a fixed list, such as `top_scorer` or `batter: Dev Rathod`. Our code runs them on the stored balls and writes the sentence. A question that fits no lookup, or names a player who is not in the match, is refused. Even a model that has been tricked can only choose a different lookup.
+**Ask the match.** The model never writes the answer. It only turns the question into lookups from a fixed list, such as `top_scorer` or `batter: Dev Rathod`. Our code runs them on the stored balls and writes the sentence. A question that fits no lookup, or names a player who is not in the match, is refused. Even a model that has been tricked can only choose a different lookup. Our code also corrects a lookup that is close to the question but answers another one, such as one over for a question about the powerplay.
 
 **Commentary.** The model sees one ball: bowler, batter, outcome, shot, area, length and score. It never sees career or innings totals. Each line is checked before anyone sees it. A line is dropped if it has a number that is not in the ball (as digits or as a word like "fifty"), contradicts the outcome, or names a player who was not involved.
 
 **Innings summary.** Our code picks the facts and the model words them. Each highlight is checked against its own fact, so a number cannot move to the wrong player. If one fails, the plain facts are shown.
+
+**What did I miss?** Works the same way on the match so far. A sentence is also dropped if it names a player its fact does not, or claims a winner while the match is still going on. Fans who ask within 30 seconds share one answer.
 
 The checks catch wrong numbers, outcomes and names. They cannot judge every adjective, so a line may still be more excited than the ball deserved.
 
