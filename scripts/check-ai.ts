@@ -28,7 +28,7 @@ const reply = (await llm.json({
 })) as { text?: string } | null;
 console.log("Commentary:", reply?.text, reply?.text ? `(passes the checks: ${isTrueOf(reply.text, ball)})` : "(no reply)");
 for (const q of ["Who top scored, and who took the most wickets?", "Who will win the next World Cup?"]) {
-  const a = await ask(llm, q, { match, state, lastBall: ball, previousResult: null });
+  const a = await ask(llm, q, { match, state, lastBall: ball, balls: [ball], previousResult: null });
   console.log(`Ask: ${q}\n  ${a.answer} (understood by ${a.understoodBy})`);
 }
 for (const t of ["What a catch!", "tu bilkul bekaar aadmi hai, nikal yahan se"]) {
