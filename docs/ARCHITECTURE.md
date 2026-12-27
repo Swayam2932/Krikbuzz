@@ -48,7 +48,7 @@ A ball goes out first. Its line follows as a separate `commentary` message.
 - **Nobody watching, or the quota is spent:** the app uses a line the model wrote earlier for the same kind of ball, with the names filled in. This is what keeps an endless match affordable.
 - **No AI at all:** the ball shows its plain description.
 
-The model providers are tried in order: Gemini, a second Gemini model, Groq, OpenRouter. When a fan is waiting (Ask and chat checks) and a provider has not answered after 1.2 seconds, the next one is asked as well, and the first usable reply wins. The slow one is then left alone for 10 seconds. On a free plan such as Groq's, the app reads the remaining quota from each reply. It fills the bank of reusable lines first, writes live lines only while more than 75% of a roomy quota is left, and always keeps at least half for questions and chat moderation.
+The model providers are tried in order: Gemini, a second Gemini model, Groq, OpenRouter. When a fan is waiting (Ask and chat checks) and a provider has not answered after 1.2 seconds, the next one is asked as well, and the first usable reply wins. The slow one then goes to the back of the queue for 10 seconds, and is still asked if no other can answer. On a free plan such as Groq's, the app reads the remaining quota from each reply. It fills the bank of reusable lines first, writes live lines only while more than 75% of a roomy quota is left, and always keeps at least half for questions and chat moderation.
 
 `commentarySource` on each ball says which one it was: `live`, `bank` or `facts`.
 

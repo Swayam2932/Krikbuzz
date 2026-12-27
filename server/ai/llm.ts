@@ -9,6 +9,8 @@ interface Provider {
   /** On a free plan, so commentary may use only part of the quota and the rest is kept for fans. */
   free: boolean;
   retryAt: number;
+  /** Until then it goes to the back of the queue, because it was slow. It still gets asked when no other can answer. */
+  slowUntil: number;
   failures: number;
   /** Requests left today and the daily limit, as the provider last reported them. */
   quota: { left: number; limit: number } | null;
@@ -38,7 +40,7 @@ export interface Llm {
 /** Every provider here speaks the same chat completions format. They are tried in this order. */
 function providersFromEnv(env = process.env): Provider[] {
   const make = (name: string, url: string, key: string | undefined, model: string, extra = {}, free = false): Provider[] =>
-    key ? [{ name, url, key, model, extra, free, retryAt: 0, failures: 0, quota: null, answered: 0, failed: 0 }] : [];
+    key ? [{ name, url, key, model, extra, free, retryAt: 0, slowUntil: 0, failures: 0, quota: null, answered: 0, failed: 0 }] : [];
   return [
     ...make(
       "gemini",
@@ -89,9 +91,9 @@ export function parseJson(text: string): unknown {
 }
 
 const shortError = (message: string | undefined) =>
-  message ? [message.match(/^HTTP \d+/)?.[0] ?? (/timeout|aborted/.test(message) ? "too slow" : "no usable reply"), message.match(/"status":\s*"([A-Z_]+)"/)?.[1]].filter(Boolean).join(" ") : null;
+  message ? [message.match(/^HTTP \d+/)?.[0] ?? (/timeout|aborted/.test(message) ? "too slow" : "no usable reply"), message.match(/"status":\s*"([A-Z_]+)"/)?.[1], /FreeTier/i.test(message) && "(free tier limit)"].filter(Boolean).join(" ") : null;
 
-const SLOW_REST_MS = 10_000;
+const SLOW_MS = 10_000;
 const HEDGE_MS = 1200;
 
 /** The first usable reply, or null once every request has failed. */
@@ -162,7 +164,7 @@ export function createLlm(providers = providersFromEnv(), fetcher: typeof fetch 
     const left = res.headers.get("x-ratelimit-remaining-requests");
     if (limit > 0 && left !== null) p.quota = { limit, left: Number(left) };
     if (!res.ok) {
-      const detail = (await res.text()).slice(0, 400);
+      const detail = (await res.text()).slice(0, 2000);
       // The model wrote broken JSON this once. The provider itself is fine.
       if (detail.includes("json_validate_failed")) throw new Error("reply was not JSON");
       // Rest a provider that is out of quota, for as long as it asks. Back off on other errors.
@@ -193,8 +195,7 @@ export function createLlm(providers = providersFromEnv(), fetcher: typeof fetch 
           return reply;
         } catch (err) {
           const message = (err as Error).message;
-          // Slow is not broken, so a timeout never earns more than a short rest.
-          if ((err as Error).name === "TimeoutError") p.retryAt = Date.now() + SLOW_REST_MS;
+          if ((err as Error).name === "TimeoutError") p.slowUntil = Date.now() + SLOW_MS;
           p.failed += 1;
           if (lastError.get(p.name) !== message) console.warn(`[llm] ${p.name} ${req.purpose}: ${message}`);
           lastError.set(p.name, message);
@@ -203,10 +204,12 @@ export function createLlm(providers = providersFromEnv(), fetcher: typeof fetch 
       };
 
       const running = new Set<Promise<unknown>>();
-      for (const [i, p] of providers.entries()) {
+      const slow = (p: Provider) => p.slowUntil > Date.now();
+      const queue = [...providers.filter((p) => !slow(p)), ...providers.filter(slow)];
+      for (const [i, p] of queue.entries()) {
         const left = deadline - Date.now();
         if (!usable(p, req.purpose) || left < 200) continue;
-        const others = providers.slice(i + 1).some((next) => usable(next, req.purpose));
+        const others = queue.slice(i + 1).some((next) => usable(next, req.purpose));
         if (background(req.purpose)) {
           // Nobody is waiting, so one provider at a time. A slow one may use half of the time left.
           const reply = await attempt(p, others ? left / 2 : left);
@@ -220,7 +223,7 @@ export function createLlm(providers = providersFromEnv(), fetcher: typeof fetch 
         const reply = await (patience ? Promise.race([firstReply(running), patience]) : firstReply(running));
         if (reply !== null) return reply;
         // Still thinking: let the next questions go straight to a quicker provider for a while.
-        if (running.has(task)) p.retryAt = Math.max(p.retryAt, Date.now() + SLOW_REST_MS);
+        if (running.has(task)) p.slowUntil = Date.now() + SLOW_MS;
       }
       return firstReply(running);
     },

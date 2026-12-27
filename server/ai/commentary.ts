@@ -48,11 +48,14 @@ const SURNAMES = new Map(
 const BEYOND_THE_BALL =
   /\b(off the mark|(open|get)s? (his|her|their) (account|innings)|back[- ]to[- ]back|consecutive|in a row|again|another|yet another|once more|continues?|still|duck|milestone|debut|personal best|new batter|last ball|final ball|end of the over|partnership|required|target|in form|momentum)\b/i;
 
+/** Words that say or suggest a wicket fell. */
+const WICKET_WORDS = /\b(is out|gone|wicket|dismissed|departs|catch|catches|caught|stumped|run out|lbw|bowled (him|her|them)|got (him|her|them))\b/i;
+
 /** Rejects a line that adds a number, contradicts the outcome, or names someone who was not involved. */
 export function isTrueOf(text: string, b: Ball): boolean {
   const facts = JSON.stringify(ballFacts(b)).replace(/"id":\d+,?/, "");
   if (!numbersAreFrom(text, facts, RUN_WORDS[b.batRuns] ?? []) || BEYOND_THE_BALL.test(text)) return false;
-  if (!b.wicket && (/\b(is out|gone|dismissed|departs|bowled (him|her|them)|got (him|her|them))\b/i.test(text) || /\bOUT\b/.test(text)))
+  if (!b.wicket && (WICKET_WORDS.test(text) || /\bOUT\b/.test(text)))
     return false;
   if (b.wicket && /\b(not out|survives|safe)\b/i.test(text)) return false;
   if (!b.boundary && /\b(boundary|over the rope|maximum)\b/i.test(text)) return false;
@@ -79,7 +82,7 @@ function fitsKind(key: string, hasFielder: boolean, line: string): boolean {
   const text = cleanLine(bare, 160);
   const words = Object.values(RUN_WORDS).find((w) => outcome === w[0] || outcome.startsWith(`${w[0]} `)) ?? [];
   if (!text || /\d/.test(text) || !numbersAreFrom(text, "", words) || BEYOND_THE_BALL.test(text)) return false;
-  return outcome.startsWith("out") || !/\b(gone|wicket|dismissed|departs)\b/i.test(text);
+  return outcome.startsWith("out") || !WICKET_WORDS.test(text);
 }
 
 const LINES_WANTED = 6;
