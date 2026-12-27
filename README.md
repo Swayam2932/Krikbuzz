@@ -83,4 +83,4 @@ These pages use saved data, so they need no live feed and no key. To refresh the
 
 Flags are from [flag-icons](https://github.com/lipis/flag-icons) (MIT). Match data is from [Cricsheet](https://cricsheet.org), under the [Open Data Commons Attribution License](https://opendatacommons.org/licenses/by/1-0/). Rankings and fixtures were copied from Wikipedia ([CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)).
 
-How it works, and why, is in [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md).
+How it works, and why, is in [ARCHITECTURE.md](ARCHITECTURE.md).
