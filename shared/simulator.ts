@@ -288,6 +288,7 @@ export function factLine(b: Ball): string {
   if (b.extraType === "wide") return `${bowlerTo}, ${b.runs === 1 ? "wide" : `${b.runs} wides`}.`;
   if (b.extraType === "noball") return `${bowlerTo}, no-ball, ${plural(b.runs, "run")} in all. Free hit next.`;
   if (b.extraType) return `${bowlerTo}, ${plural(b.runs, b.extraType === "bye" ? "bye" : "leg-bye")}.`;
+  if (!b.shot) return `${bowlerTo}, ${b.boundary === 6 ? "SIX" : b.boundary ? "FOUR" : b.runs ? plural(b.runs, "run") : "no run"}.`;
   if (b.boundary) return `${bowlerTo}, ${b.boundary === 6 ? "SIX" : "FOUR"}. ${cap(b.shot)}, ${b.zone}.`;
   if (b.runs === 0) return `${bowlerTo}, no run. ${cap(b.shot)}, ${b.zone}.`;
   return `${bowlerTo}, ${plural(b.runs, "run")}. ${cap(b.shot)} to ${b.zone}.`;

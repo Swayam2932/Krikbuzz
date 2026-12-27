@@ -65,6 +65,12 @@ Errors look like `{ "error": "What went wrong", "code": "short_code" }`. Send th
 
 WebSocket messages have a `type`: `hello`, `ball`, `commentary`, `chat`, `over_result`, `leaderboard`, `summary` or `presence`. Only `ball` has a `seq`.
 
+## Replays of real India matches
+
+Three real matches run beside the demo, ball by ball, and start again when they end: the T20 World Cup 2024 final against South Africa (`ind-rsa-2024`), the T20 World Cup 2021 match against Pakistan (`ind-pak-2021`) and the Champions Trophy 2025 semi-final against Australia (`ind-aus-2025`). They are marked as replays with their date, and have the same predictions, chat and Ask as the demo. A ball comes about every 4 seconds, and `since` reaches back 12 hours.
+
+`npm run replays` builds them from Cricsheet into `cricket-data/replays.json.gz`. To add a match, add it to `PICKS` in `scripts/replays.ts`.
+
 ## Keep the real cricket pages up to date
 
 These pages use saved data, so they need no live feed and no key. To refresh them, commit the changes to `cricket-data/` and deploy.

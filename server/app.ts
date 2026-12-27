@@ -94,7 +94,7 @@ export async function createApp(db: Db, options: { llm?: Llm; intervalMs?: numbe
   });
   api.get("/matches/:id", async (req, res) => {
     const feed = feedOf(req);
-    res.json({ match: feed.info(game.hub.viewers(feed.match.id)), summaries: await game.summaries(feed.match.id, feed.state.round) });
+    res.json({ match: feed.info(game.hub.viewers(feed.match.id)), summaries: await game.summaries(feed.match.id, feed.state.round, !feed.replay) });
   });
   api.get("/matches/:id/balls", async (req, res) => {
     const feed = feedOf(req);
@@ -155,7 +155,8 @@ export async function createApp(db: Db, options: { llm?: Llm; intervalMs?: numbe
       state: feed.state,
       lastBall: feed.balls.at(-1) ?? null,
       balls: feed.balls,
-      previousResult: previous?.result ?? null,
+      // A replay's last round had the same result as this one will, so it would give the ending away.
+      previousResult: feed.replay ? null : (previous?.result ?? null),
     }));
   });
 
@@ -171,7 +172,7 @@ export async function createApp(db: Db, options: { llm?: Llm; intervalMs?: numbe
   api.post("/matches/:id/simulate", auth.admin, async (req, res) => {
     const feed = feedOf(req);
     const { action, balls } = parse(Simulate, req.body);
-    if (action === "stop" && feed.match.loop) throw new HttpError(409, "always_live", "The demo match is always live.");
+    if (action === "stop" && feed.match.loop) throw new HttpError(409, "always_live", "This match is always on.");
     if (feed.state.complete && !feed.match.loop) throw new HttpError(409, "match_over", "This match is over.");
     await game.setRunning(feed, action === "start");
     let bowled = 0;

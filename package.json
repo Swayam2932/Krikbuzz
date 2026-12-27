@@ -15,6 +15,7 @@
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
     "check:ai": "tsx --env-file-if-exists=.env scripts/check-ai.ts",
+    "replays": "tsx scripts/replays.ts",
     "archive": "tsx scripts/archive/build.ts",
     "loadtest": "tsx scripts/loadtest.ts"
   },

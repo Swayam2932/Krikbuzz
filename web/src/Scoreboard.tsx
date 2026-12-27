@@ -1,5 +1,6 @@
 import { currentInnings, formatOvers, runRate, type InningsState } from "../../shared/scoring";
 import type { Ball } from "../../shared/types";
+import { day } from "./browse/parts";
 import { ballMark, clock } from "./format";
 import type { Feed } from "./useFeed";
 
@@ -48,9 +49,14 @@ export function Scoreboard({ feed }: { feed: Feed }) {
       <div className="board-top">
         <h1>{match.title}</h1>
         <span className={`status status-${connection}`}>
-          {match.status === "live" || connection !== "live" ? CONNECTION[connection] : match.status === "complete" ? "Finished" : "Not started"}
+          {match.status === "live" || connection !== "live" ? (match.replay && connection === "live" ? "Replay" : CONNECTION[connection]) : match.status === "complete" ? "Finished" : "Not started"}
         </span>
       </div>
+      {match.replay && (
+        <p className="board-first small">
+          {match.replay.title}, played on {day(match.replay.date)} at {match.replay.venue}. <a href={`#/results/${match.replay.resultId}`}>Full scorecard</a>
+        </p>
+      )}
       {connection !== "live" && connection !== "connecting" && (
         <p className="board-note" role="status">
           {connection === "offline" ? "You are offline. " : "Connection lost. Catching up as soon as it is back. "}

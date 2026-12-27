@@ -1,5 +1,5 @@
 import { formatOvers, runRate, strikeRate, type InningsState } from "../../../shared/scoring";
-import { TEAMS } from "../../../shared/teams";
+import type { MatchInfo } from "../../../shared/types";
 import type { Feed } from "../useFeed";
 
 export function Scorecard({ feed }: { feed: Feed }) {
@@ -14,19 +14,19 @@ export function Scorecard({ feed }: { feed: Feed }) {
   return (
     <>
       {[...innings].reverse().map((inn) => (
-        <Innings key={inn.number} inn={inn} />
+        <Innings key={inn.number} inn={inn} team={feed.match && [feed.match.home, feed.match.away].find((t) => t.code === inn.batting)} />
       ))}
     </>
   );
 }
 
-function Innings({ inn }: { inn: InningsState }) {
+function Innings({ inn, team }: { inn: InningsState; team: MatchInfo["home"] | null | undefined }) {
   const { extras: e } = inn;
-  const yetToBat = TEAMS[inn.batting]!.players.filter((p) => !inn.batters.some((b) => b.name === p.name));
+  const yetToBat = (team?.players ?? []).filter((p) => !inn.batters.some((b) => b.name === p));
   return (
     <article className="card">
       <div className="row-between">
-        <h2>{TEAMS[inn.batting]!.name}</h2>
+        <h2>{team?.name ?? inn.batting}</h2>
         <p className="figure">
           {inn.runs}/{inn.wickets} <span className="muted">({formatOvers(inn.legalBalls)})</span>
         </p>
@@ -68,7 +68,7 @@ function Innings({ inn }: { inn: InningsState }) {
       </p>
       {yetToBat.length > 0 && (
         <p className="small">
-          {inn.closed ? "Did not bat" : "Yet to bat"} <span className="muted">{yetToBat.map((p) => p.name).join(", ")}</span>
+          {inn.closed ? "Did not bat" : "Yet to bat"} <span className="muted">{yetToBat.join(", ")}</span>
         </p>
       )}
       <table>
