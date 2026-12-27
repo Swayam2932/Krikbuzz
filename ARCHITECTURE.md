@@ -2,10 +2,23 @@
 
 One Node server does everything: it serves the web app, the API and the WebSocket, and runs the simulator. Postgres holds all the data. Redis is optional and connects several servers.
 
-```
-simulator -> Postgres (ball stored) -> event bus -> WebSocket hub -> every fan
-                                          |
-                                          +-> commentary, scoring of predictions, summary, alerts
+```mermaid
+flowchart LR
+  SIM["Simulator or replay"] -->|"1. store the ball"| PG[("Postgres")]
+  SIM -->|"2. then announce it"| BUS["Event bus"]
+  BUS --> HUB["WebSocket hub"]
+  HUB -->|"live balls, and missed ones by seq"| FANS["Fans' browsers"]
+  FANS -->|"log in, predict, chat, ask"| API["API"]
+  API --> PG
+  API -->|"chat"| BUS
+  BUS --> JOBS["After each ball: scoring, commentary, summary, alerts"]
+  JOBS --> PG
+  JOBS -->|"results and AI lines"| BUS
+  JOBS --> LLM["Gemini, then Groq"]
+  API -->|"questions and moderation"| LLM
+  BUS <-.->|"optional, for several servers"| REDIS[("Redis pub/sub")]
+  FILES[("cricket-data files")] --> API
+  WIKI["Wikipedia, every 30 min"] --> API
 ```
 
 | Folder | What is in it |
@@ -15,6 +28,97 @@ simulator -> Postgres (ball stored) -> event bus -> WebSocket hub -> every fan
 | `server/ai/` | Model client, commentary, Ask the match, moderation, summaries, checks |
 | `web/` | The React app |
 | `scripts/archive/` | Turns Cricsheet matches into `cricket-data/` |
+
+## Data model
+
+The tables are created by `server/schema.ts` when the server starts.
+
+```mermaid
+erDiagram
+  users ||--o{ predictions : makes
+  users ||--o{ chat_messages : writes
+  users ||--o{ winner_votes : casts
+  matches ||--o{ balls : has
+  matches ||--o{ predictions : receives
+  matches ||--o{ chat_messages : has
+  matches ||--o{ summaries : has
+  matches ||--o{ results : has
+  matches ||--o{ push_subscriptions : alerts
+  users {
+    uuid id PK
+    text email UK
+    text name
+    text password_hash
+    text role "fan or admin"
+  }
+  matches {
+    text id PK
+    text home
+    text away
+    int overs
+    boolean loop
+    boolean running
+  }
+  balls {
+    text match_id PK, FK
+    int seq PK
+    int round
+    int innings
+    int over_no
+    boolean over_end
+    jsonb data
+    text commentary
+    text commentary_source
+  }
+  predictions {
+    bigint id PK
+    text match_id FK
+    uuid user_id FK
+    int round
+    int innings
+    int over_no
+    text bucket "0-5, 6-10 or 11+"
+    text status "open, scored or void"
+    int runs
+    int points
+  }
+  chat_messages {
+    int id PK
+    text match_id FK
+    uuid user_id FK
+    text text
+  }
+  winner_votes {
+    text match_id PK
+    uuid user_id PK, FK
+    text team
+  }
+  summaries {
+    text match_id PK, FK
+    int round PK
+    int innings PK
+    jsonb data
+  }
+  results {
+    text match_id PK, FK
+    int round PK
+    text result
+  }
+  push_subscriptions {
+    text endpoint PK
+    text match_id FK
+    jsonb data
+    timestamptz expires_at
+  }
+```
+
+- **`round`** counts the matches played under one id. The demo starts a new round each time it loops, while `seq` keeps going up.
+- **`balls`** is the source of every score. Its key `(match_id, seq)` is what replay reads by, and it makes a duplicate ball impossible. The full delivery is in `data`. The columns beside it are the ones that queries filter on.
+- **`predictions`** is unique on `(match_id, round, innings, over_no, user_id)`, which is the rule of one per fan per over. It points to an over by number, because the over has no balls yet. The leaderboard is a query over this table, so there is no total to get out of step.
+- **`winner_votes`** has one row per fan and match. Its `match_id` is a real match from Wikipedia, so it has no row in `matches` to point to.
+- **Three tables stand alone:** `commentary_bank` (reusable AI lines), `leases` (which server bowls) and `settings` (values the server creates once, such as the alert keys).
+- **Passwords** are stored as salted scrypt hashes. Row security is on for every table, so Supabase's own web API can read none of them.
+- **How long it stays:** balls for 3 days (12 hours on a replay), chat for 7 days, alert sign-ups for 2 hours. Deleting an account also deletes its predictions, chat and votes.
 
 ## The scorecard is never stored
 
@@ -101,6 +205,22 @@ In order, the fixes are:
 2. **Smaller messages.** A ball could be about 100 bytes if names were sent once.
 3. **Reconnect storms.** If a server restarts, all its fans ask for a replay together. Recent balls already come from memory, and waits are random. At this size the replay should come from a CDN, as files of 50 balls that never change.
 4. **Chat.** 100,000 people talking is unreadable and multiplies messages. It would need rooms or sampling.
+
+## Trade-offs
+
+| Choice | What it gives | What it costs |
+| --- | --- | --- |
+| One server for web, API, WebSocket and simulator | One thing to deploy, no calls between services, free to host | Everything shares one CPU core, and a deploy pauses the match for about 7 to 10 seconds |
+| Store the ball, then send it | A reconnecting fan can always be given what they missed | Each ball waits for one database write |
+| Work the score out from the balls | The score cannot disagree with the feed, and a restart loses nothing | More work on each read, so the current match is kept in memory |
+| Postgres for everything, Redis optional | Locks and unique rules live in the database, with one system to run | More than one server needs Redis as well |
+| AI picks a lookup and our code writes the answer | Ask cannot invent a number | Answers sound plainer, and a question with no lookup is refused |
+| Commentary follows the ball | A slow model never delays the score | A line can appear a moment after its ball |
+| Reuse AI lines when nobody is watching | An endless match stays affordable | Some lines repeat |
+| Balls kept for 3 days | Fits the free 500 MB database | A fan away for longer gets a cut-off replay, marked `truncated` |
+| Real cricket pages from saved files | They cannot slow the live match or fill the database | Most need a refresh and a deploy to update |
+| Free hosting | No server cost | One small instance that needs a pinger to stay awake |
+| Login tokens last 7 days and are not stored | No session lookup table | A single token cannot be cancelled early. The role is still read from the database on every request |
 
 ## Known limits
 

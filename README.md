@@ -4,6 +4,37 @@
 
 A live cricket match centre. A simulator bowls a ball every 2.3 seconds, forever, and every connected fan sees it at once. Fans can predict overs, chat, and ask questions that are answered from the match data. Around it are pages of real cricket, for men and women: series, schedule, results with scorecards, teams, players and ICC rankings.
 
+## Test logins
+
+| Role | Email | Password |
+| --- | --- | --- |
+| Fan | `judge@krikbuzz.example` | `KrikbuzzJudge2026` |
+
+- **The fan login works on the live site.** It can predict, chat and vote. Watching, the leaderboard and Ask the match need no login.
+- **It is shared.** A fan gets one prediction per over, so if someone else has used an over, sign up with any email address. Nothing is sent to it and no confirmation is needed.
+- **Admin:** the password is not in this public repository. The admin is the account named by `ADMIN_EMAIL` and `ADMIN_PASSWORD` on the server, and nobody can sign up as one. The only admin action is `POST /api/matches/:id/simulate`, which answers 401 without a login and 403 to a fan. To try it as an admin, ask Swayam for the login, or set both values in `.env` and run the app on your computer.
+
+## Feature status
+
+Checked from 22 to 27 December 2026. "Live" means checked on the live site, and "tests" means covered by the automated tests (185, all passing).
+
+| Item | Status | How it was checked |
+| --- | --- | --- |
+| **M1** Auth and roles | Done | Live and tests. The admin's own use of `simulate` is covered by tests only |
+| **M2** Live feed and scorecard | Done | Live and tests, which compare 300 whole matches with their scorecards |
+| **M3** Realtime and replay | Done | Live with 50 fans: every ball reached everyone, the slowest in 0.26 s, and a fan who dropped out missed nothing |
+| **M4** Predictions and leaderboard | Done | Live and tests: locking, one per over, 10 and 3 points |
+| **M5** Fan chat | Done | Live and tests: abuse gets 422. The limit of 5 messages in 10 seconds is covered by tests |
+| **M6** AI commentary and Ask | Done, with a limit | Live and tests. Every ball has a line, but it is written fresh only while fans are watching and AI quota is left. Otherwise an earlier AI line, or a plain description, is used |
+| **M7** Product quality | Done | Pages opened at phone size with no errors. Keyboard and screen-reader basics are built in, but have had no formal accessibility audit |
+| **G1** Two servers with Redis | Built, not used live | Run with two local servers, including one taking over from the other. The live site is one server without Redis |
+| **G2** Innings summary with 3 highlights | Done | Live and tests |
+| **Bonus** Offline scorecard (PWA) | Done | Live, in a desktop browser |
+| **Bonus** Wicket alerts | Built, not confirmed | Not yet confirmed on a real phone |
+| **Bonus** Voice Ask the match | Built, not confirmed | Not yet confirmed on a real phone. Needs a browser with speech recognition |
+
+Beyond the brief: "What did I miss?", replays of three real India matches, real series, teams, players and rankings, winner polls, site search and an account page.
+
 ## Run it on your computer
 
 You need Node 22 or newer. Nothing else: without `DATABASE_URL` the app uses a built-in Postgres.
@@ -80,6 +111,33 @@ These pages use saved data, so they need no live feed and no key. To refresh the
 - **This week's matches:** nothing to do. The server reads them from Wikipedia every 30 minutes. `npm run recent` refreshes the saved copy it shows before the first read.
 - **Series, results, teams and players:** run `npm run archive`. It takes about a minute and needs `unzip`, which Macs have.
 - **Rankings and fixtures:** edit `cricket-data/rankings.json` and `cricket-data/fixtures.json`. Each table and series carries its date or source. Finished fixtures disappear from the page by themselves.
+
+## AI usage log
+
+### Building it
+
+Claude (Anthropic), working as a coding agent, wrote the code, the tests and the documents in this repository, including this log. Swayam directed the work. Commits are in Swayam's name, and the code in them was written by Claude.
+
+| Date (2026) | Swayam | Claude |
+| --- | --- | --- |
+| 22 Dec | Gave the brief, chose the hosting, database and AI services, created the accounts and keys, deployed | Designed and wrote the first full version and its tests, tested the live site, fixed the AI fallback |
+| 26 Dec | Asked for real cricket sections like Cricbuzz's and a better Teams section, approved the merges | Wrote the data scripts and pages for series, results, teams, players and rankings |
+| 27 Dec | Asked for the account page, this week's matches, search, polls and replays, chose the three India matches, approved the fixes and "What did I miss?", deployed | Wrote those features, found and fixed weak spots in Ask, sign-up and commentary, ran the 50-fan tests, wrote these documents |
+
+Claude's work was checked with the automated tests, load tests and checks of the live site, most of which Claude also wrote and ran.
+
+### Inside the app
+
+| Used for | Model | What stops a wrong answer |
+| --- | --- | --- |
+| Ball commentary | Gemini, then Groq | Sees one ball only. A line with a wrong number, outcome or name is dropped |
+| Ask the match | Gemini, then Groq | Only picks a lookup. Our code reads the stored balls and writes the answer |
+| Chat and name moderation | A word list, then Gemini or Groq | The word list still works when no AI answers |
+| Innings summary, "What did I miss?" | Gemini, then Groq | Our code picks the facts, and each sentence is checked against its own |
+
+The models are `gemini-3.1-flash-lite`, `gemini-3.5-flash-lite` and Groq's `openai/gpt-oss-20b`. OpenRouter is supported but not set up on the live site. `/api/status` shows today's calls and failures. Match simulation, scoring, predictions and team strengths use no AI.
+
+## Credits
 
 Flags are from [flag-icons](https://github.com/lipis/flag-icons) (MIT). Match data is from [Cricsheet](https://cricsheet.org), under the [Open Data Commons Attribution License](https://opendatacommons.org/licenses/by/1-0/). Rankings and fixtures were copied from Wikipedia ([CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)).
 
