@@ -49,6 +49,8 @@ Errors look like `{ "error": "What went wrong", "code": "short_code" }`. Send th
 | `GET /api/series`, `/api/series/:id` | | `?gender=men or women&kind=&q=&page=`. One series has its matches, points table and top players |
 | `GET /api/results`, `/api/results/:id` | | `?gender=&format=&top=1&team=&page=`. One result is a full scorecard |
 | `GET /api/recent` | | Real matches of the last and next seven days |
+| `GET /api/polls` | | Votes on who will win each of those matches, and your own if logged in |
+| `POST /api/polls/:id` | fan | `{ team }`. Votes, or changes the vote. 409 once the match has started |
 | `GET /api/search` | | `?q=`. Teams, players, series and matches together, with short names and close spellings |
 | `GET /api/account` | fan | Profile, points and latest predictions |
 | `POST /api/account/name`, `/password`, `/delete` | fan | `{name}`, `{current,next}`, `{password}` |

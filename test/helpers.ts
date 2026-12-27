@@ -32,6 +32,7 @@ export async function startServer(options: { llm?: Llm; intervalMs?: number } = 
     port,
     feed,
     game: app.game,
+    recent: app.recent,
     get: (path: string, token?: string) => request("GET", path, undefined, token),
     post: (path: string, body?: unknown, token?: string) => request("POST", path, body, token),
     async fan(name = "Asha") {

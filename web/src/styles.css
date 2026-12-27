@@ -301,6 +301,19 @@ input { min-width: 0; min-height: 44px; padding: 0 12px; border-radius: 8px; bor
 .dialog-foot { display: flex; justify-content: space-between; }
 .dialog-foot button { min-height: 44px; }
 
+/* Who will win: two teams side by side */
+.poll { gap: 10px; }
+.poll h4 { font: 700 1.3rem/1.15 var(--display); }
+.poll-sides { position: relative; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.poll-side { display: grid; justify-items: center; align-content: start; gap: 8px; min-height: 128px; padding: 14px 10px; border: 2px solid var(--line); border-radius: 10px; background: var(--surface); text-align: center; line-height: 1.25; }
+.poll-side:not(:disabled):hover { border-color: var(--link); }
+.poll-side[aria-pressed="true"] { border-color: var(--link); background: color-mix(in srgb, var(--link) 10%, var(--surface)); }
+.poll-share { font: 700 1.7rem/1 var(--display); font-variant-numeric: tabular-nums; }
+.poll-mine { font-size: 0.875rem; font-weight: 600; color: var(--link); }
+.poll-vs { position: absolute; top: 41px; left: 50%; translate: -50% -50%; display: grid; place-items: center; width: 32px; height: 32px; border-radius: 16px; background: var(--ink); color: var(--page); font: 700 1rem/1 var(--display); }
+.poll-bar { display: block; height: 8px; border-radius: 4px; overflow: hidden; background: var(--four); }
+.poll-bar span { display: block; height: 100%; background: var(--link); transition: width 0.3s; }
+
 /* Loading */
 .skeleton { display: block; height: 16px; width: 55%; border-radius: 4px; background: color-mix(in srgb, currentColor 14%, transparent); animation: breathe 1.4s ease-in-out infinite alternate; }
 .skeleton.wide { width: 85%; margin-bottom: 8px; }

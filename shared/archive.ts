@@ -368,6 +368,14 @@ export interface RecentMatch extends Omit<ArchiveMatch, "seriesId"> {
   /** Full scorecard on another site. Null when we have our own. */
   scorecard: string | null;
   source: string;
+  /** When it starts, or if that is not `exact`, the earliest it could. Missing on matches from the archive. */
+  starts?: { at: string; exact: boolean };
+}
+/** Fans' votes on who will win a real match. Votes are in the order of the match's teams. */
+export interface WinnerPoll {
+  open: boolean;
+  votes: [number, number];
+  mine: string | null;
 }
 /** What GET /api/recent returns. */
 export interface RecentPage {
