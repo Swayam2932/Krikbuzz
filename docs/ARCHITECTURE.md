@@ -38,6 +38,8 @@ A connection that goes silent for 12 seconds is closed and opened again. Waits b
 
 **Innings summary.** Our code picks the facts and the model words them. Each highlight is checked against its own fact, so a number cannot move to the wrong player. If one fails, the plain facts are shown.
 
+**What did I miss?** Works the same way on the match so far. A sentence is also dropped if it names a player its fact does not, or claims a winner while the match is still going on. Fans who ask within 30 seconds share one answer.
+
 The checks catch wrong numbers, outcomes and names. They cannot judge every adjective, so a line may still be more excited than the ball deserved.
 
 ## Commentary never holds up the feed

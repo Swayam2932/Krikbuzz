@@ -4,7 +4,7 @@ import { Commentator, fitsKind, isTrueOf } from "../server/ai/commentary";
 import { numbersAreFrom } from "../server/ai/guard";
 import { createLlm, parseJson } from "../server/ai/llm";
 import { moderate, wordlistBlocks } from "../server/ai/moderation";
-import { inningsFacts, summarise } from "../server/ai/summary";
+import { catchUp, catchUpFacts, inningsFacts, summarise } from "../server/ai/summary";
 import { applyBall, emptyState } from "../shared/scoring";
 import { nextBall } from "../shared/simulator";
 import type { Ball } from "../shared/types";
@@ -216,6 +216,34 @@ describe("innings summary", () => {
     const summary = await summarise(llm, state, 1);
     expect(summary.source).toBe("facts");
     expect(summary.highlights).toHaveLength(3);
+  });
+});
+
+describe("what did I miss", () => {
+  const { state } = playTo((b) => b.innings === 2 && b.over === 3 && b.overEnd);
+  const facts = catchUpFacts(state, 20);
+  const say = (headline: string, change = (text: string) => text) =>
+    fakeLlm(() => ({ headline, highlights: [1, 2, 3].map((fact) => ({ fact, text: change(facts[fact - 1]!) })) }));
+
+  it("has three true facts at every ball of a match", () => {
+    const s = emptyState();
+    while (!s.complete) {
+      applyBall(s, nextBall(s, match));
+      const all = catchUpFacts(s, 20);
+      expect(all.length).toBeGreaterThanOrEqual(3);
+      expect(all.join(" ")).not.toMatch(/NaN|undefined|null|-\d/);
+    }
+  });
+  it("uses the model's words when they match the facts", async () => {
+    expect(await catchUp(say("A tense chase is on"), state, 20)).toMatchObject({ source: "ai", innings: 2, overs: "3.0", headline: "A tense chase is on" });
+  });
+  it("shows the plain facts when the model invents a number, a player or a winner, or is away", async () => {
+    const bad = [say("A tense chase", (t) => `${t} 487 more`), say("A tense chase", (t) => `${t} Kohli and Rathod and Velan star.`), say("Chennai Comets won this one"), noLlm];
+    for (const llm of bad) {
+      const res = await catchUp(llm, state, 20);
+      expect(res.source).toBe("facts");
+      expect(res.highlights).toEqual(facts.slice(1, 4));
+    }
   });
 });
 

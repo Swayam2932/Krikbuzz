@@ -1,5 +1,6 @@
 import { useState } from "react";
 import type { Ball } from "../../../shared/types";
+import { CatchUp } from "../CatchUp";
 import { BallMark } from "../Scoreboard";
 import { outcomeWords } from "../format";
 import type { Feed } from "../useFeed";
@@ -37,6 +38,7 @@ export function Live({ feed }: { feed: Feed }) {
         <p className="muted small">{feed.connection !== "live" ? "" : feed.viewers === 1 ? "You are the only one watching" : `${feed.viewers} watching now`}</p>
         <WicketAlerts matchId={feed.id} />
       </div>
+      <CatchUp matchId={feed.id} />
       {summary && (summary.round === feed.state.round || feed.state.innings.length < 2) && (
         <article className="card summary">
           <h2>{summary.headline}</h2>
