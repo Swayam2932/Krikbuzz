@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { FULL_MEMBERS, type RecentMatch, type RecentPage } from "../../../shared/archive";
+import { initials, searchOrNear, searchWords, teamWords } from "../../../shared/search";
 import { useApi } from "../useApi";
 import { day, Filter, Load, MatchCard } from "./parts";
 
@@ -12,6 +13,8 @@ const REFRESH_MS = 5 * 60_000;
 const isTop = (m: RecentMatch) => m.kind === "league" || (m.kind === "international" && m.teams.every((t) => FULL_MEMBERS.includes(t)));
 const fits = (m: RecentMatch, kind: Kind) => (kind === "all" ? true : kind === "top" ? isTop(m) : kind === "women" ? m.gender === "women" : m.kind === kind);
 
+const wordsOf = (m: RecentMatch) => [...searchWords(...m.teams, m.series, m.label, m.venue, m.format, m.gender), initials(m.series), ...m.teams.flatMap(teamWords)];
+
 /** Real matches from the last seven days and the next seven, grouped by day. */
 export function ThisWeek() {
   const state = useApi<RecentPage>("/recent");
@@ -23,7 +26,6 @@ export function ThisWeek() {
     const t = setInterval(retry, REFRESH_MS);
     return () => clearInterval(t);
   }, [retry]);
-  const want = q.toLowerCase().split(/\s+/).filter(Boolean);
   return (
     <section className="stack this-week" aria-labelledby="this-week">
       <h2 id="this-week" className="group-title">
@@ -35,12 +37,12 @@ export function ThisWeek() {
       <Load state={state}>
         {(d) => {
           // A search looks at every match, whatever kind is chosen.
-          const list = d[when].filter((m) => (want.length ? want.every((w) => `${m.teams.join(" ")} ${m.series} ${m.label} ${m.venue}`.toLowerCase().includes(w)) : fits(m, kind)));
+          const list = q.trim() ? searchOrNear(d[when], q, wordsOf) : d[when].filter((m) => fits(m, kind));
           const dayOf = (m: RecentMatch) => (m.status === "playing" ? d.today : m.date);
           const days = [...Map.groupBy(list, dayOf)].sort(([a], [b]) => (when === "recent" ? b.localeCompare(a) : a.localeCompare(b)));
           return (
             <>
-              {days.length === 0 && <p className="empty">No matches found. Try another filter.</p>}
+              {days.length === 0 && <p className="empty">{q.trim() ? `No ${when} matches fit "${q.trim()}".` : "No matches found. Try another filter."}</p>}
               {days.map(([date, matches]) => (
                 <section className="stack" key={date}>
                   <h3>{dayName(date, d.today)}</h3>

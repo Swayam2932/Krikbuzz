@@ -17,7 +17,7 @@ export function PlayersList({ gender }: { gender: Gender }) {
         {(d) => (
           <>
             {d.items.length === 0 ? (
-              <p className="empty">No player has that name. Try the surname only.</p>
+              <p className="empty">No {gender}'s player has that name. Try the surname only.</p>
             ) : (
               <section className="card">
                 <table>

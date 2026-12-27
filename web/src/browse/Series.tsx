@@ -28,7 +28,7 @@ export function SeriesList({ gender }: { gender: Gender }) {
       <Load state={state}>
         {(d) => (
           <>
-            {d.items.length === 0 && <p className="empty">No series match your search.</p>}
+            {d.items.length === 0 && <p className="empty">No {gender}'s series match your search.</p>}
             <ul className="card rows links">
               {d.items.map((s) => (
                 <li key={s.id}>
