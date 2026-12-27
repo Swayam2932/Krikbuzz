@@ -1,5 +1,7 @@
 # Krikbuzz Live
 
+**Live site: [krikbuzz-live-9n1d.onrender.com](https://krikbuzz-live-9n1d.onrender.com/#/demo/live)**. It opens on the live match, and you can watch without an account.
+
 A live cricket match centre. A simulator bowls a ball every 2.3 seconds, forever, and every connected fan sees it at once. Fans can predict overs, chat, and ask questions that are answered from the match data. Around it are pages of real cricket, for men and women: series, schedule, results with scorecards, teams, players and ICC rankings.
 
 ## Run it on your computer
