@@ -1,13 +1,17 @@
 import { useEffect, useState } from "react";
-import { FULL_MEMBERS, type RecentMatch, type RecentPage } from "../../../shared/archive";
+import { FULL_MEMBERS, type RecentMatch, type RecentPage, type WinnerPoll } from "../../../shared/archive";
+import { api } from "../api";
 import { useApi } from "../useApi";
+import { useSession } from "../session";
 import { day, Filter, Load, MatchCard } from "./parts";
+import { PollCard, PollResult } from "./Poll";
 
 type When = "recent" | "upcoming";
 type Kind = "top" | "all" | "international" | "league" | "domestic" | "women";
 const KINDS: [Kind, string][] = [["top", "Top"], ["all", "All"], ["international", "International"], ["league", "Leagues"], ["domestic", "Domestic"], ["women", "Women"]];
 const ORDER = { international: 0, league: 1, domestic: 2 };
 const REFRESH_MS = 5 * 60_000;
+const POLL_REFRESH_MS = 20_000;
 
 const isTop = (m: RecentMatch) => m.kind === "league" || (m.kind === "international" && m.teams.every((t) => FULL_MEMBERS.includes(t)));
 const fits = (m: RecentMatch, kind: Kind) => (kind === "all" ? true : kind === "top" ? isTop(m) : kind === "women" ? m.gender === "women" : m.kind === kind);
@@ -19,6 +23,7 @@ export function ThisWeek() {
   const [kind, setKind] = useState<Kind>("top");
   const [q, setQ] = useState("");
   const { retry } = state;
+  const { polls, setPoll } = usePolls();
   useEffect(() => {
     const t = setInterval(retry, REFRESH_MS);
     return () => clearInterval(t);
@@ -29,7 +34,7 @@ export function ThisWeek() {
       <h2 id="this-week" className="group-title">
         Real matches this week
       </h2>
-      <Filter label="When" options={[["recent", "Recent"], ["upcoming", "Upcoming"]]} value={when} onChange={setWhen} />
+      <Filter label="When" options={[["recent", "Recent"], ["upcoming", "Upcoming, vote now"]]} value={when} onChange={setWhen} />
       <input type="search" aria-label="Search this week's matches" placeholder="Search by team, series or ground" value={q} onChange={(e) => setQ(e.target.value)} />
       <Filter label="Kind of match" options={KINDS} value={kind} onChange={setKind} />
       <Load state={state}>
@@ -46,9 +51,15 @@ export function ThisWeek() {
                   <h3>{dayName(date, d.today)}</h3>
                   {matches
                     .sort((a, b) => Number(b.status === "playing") - Number(a.status === "playing") || Number(isTop(b)) - Number(isTop(a)) || ORDER[a.kind] - ORDER[b.kind])
-                    .map((m) => (
-                      <MatchCard key={m.id} match={m} />
-                    ))}
+                    .map((m) => {
+                      const poll = polls[m.id];
+                      if (when === "upcoming") return <PollCard key={m.id} match={m} poll={poll} onVoted={(p) => setPoll(m.id, p)} />;
+                      return (
+                        <MatchCard key={m.id} match={m}>
+                          {poll && <PollResult match={m} poll={poll} />}
+                        </MatchCard>
+                      );
+                    })}
                 </section>
               ))}
               <p className="muted small credit">
@@ -62,6 +73,27 @@ export function ThisWeek() {
       </Load>
     </section>
   );
+}
+
+/** Votes on this week's matches. Loaded again when a fan logs in or out, because their own votes are in it. */
+function usePolls() {
+  const { user } = useSession();
+  const [polls, setPolls] = useState<Record<string, WinnerPoll>>({});
+  const setPoll = (id: string, poll: WinnerPoll) => setPolls((all) => ({ ...all, [id]: poll }));
+  useEffect(() => {
+    let current = true;
+    const load = () =>
+      api<{ polls: Record<string, WinnerPoll> }>("/polls")
+        .then((r) => current && setPolls(r.polls))
+        .catch(() => {}); // The matches still show, and the next try is soon.
+    void load();
+    const t = setInterval(load, POLL_REFRESH_MS);
+    return () => {
+      current = false;
+      clearInterval(t);
+    };
+  }, [user?.id]);
+  return { polls, setPoll };
 }
 
 function dayName(date: string, today: string) {

@@ -29,7 +29,7 @@ export function AuthDialog({ onClose, onDone }: { onClose: () => void; onDone: (
     <dialog ref={dialog} className="dialog" aria-labelledby="auth-title" onClose={onClose}>
       <form onSubmit={submit}>
         <h2 id="auth-title">{signup ? "Create your account" : "Log in"}</h2>
-        <p className="muted">You need an account to predict overs and chat.</p>
+        <p className="muted">You need an account to predict overs, vote and chat.</p>
         {signup && (
           <label>
             Name

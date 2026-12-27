@@ -15,6 +15,7 @@ import type { Db } from "./db";
 import { HttpError, parse } from "./errors";
 import type { MatchFeed } from "./feed";
 import { Game } from "./game";
+import { pollRoutes } from "./polls";
 import { leaderboard, myPredictions, predict } from "./predictions";
 import { Push } from "./push";
 
@@ -182,6 +183,7 @@ export async function createApp(db: Db, options: { llm?: Llm; intervalMs?: numbe
   api.use("/account", auth.required, accountRoutes(db, auth, llm, (key) => limit(key, 10, 600_000, "Too many attempts. Wait a few minutes and try again.")));
 
   const archive = archiveRoutes();
+  api.use("/polls", pollRoutes(db, archive.recent, auth.optional, auth.required, (key) => limit(key, 40, 60_000, "That is a lot of votes. Wait a minute and try again.")));
   api.use(archive.router);
 
   api.use((_req, _res) => {

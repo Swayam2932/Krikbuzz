@@ -60,7 +60,8 @@ export function accountRoutes(db: Db, auth: Auth, llm: Llm, limit: (key: string)
     await auth.confirm(id, password);
     // One statement, so an account is never left half deleted.
     await db.query(
-      `WITH p AS (DELETE FROM predictions WHERE user_id = $1), c AS (DELETE FROM chat_messages WHERE user_id = $1)
+      `WITH p AS (DELETE FROM predictions WHERE user_id = $1), c AS (DELETE FROM chat_messages WHERE user_id = $1),
+            v AS (DELETE FROM winner_votes WHERE user_id = $1)
        DELETE FROM users WHERE id = $1`,
       [id],
     );

@@ -53,6 +53,15 @@ CREATE TABLE IF NOT EXISTS predictions (
 );
 CREATE INDEX IF NOT EXISTS predictions_open ON predictions (match_id) WHERE status = 'open';
 
+-- Who fans think will win a real match. Those matches come from Wikipedia, so match_id has no table to point to.
+CREATE TABLE IF NOT EXISTS winner_votes (
+  match_id text NOT NULL,
+  user_id  uuid NOT NULL REFERENCES users(id),
+  team     text NOT NULL,
+  voted_at timestamptz NOT NULL DEFAULT now(),
+  PRIMARY KEY (match_id, user_id)
+);
+
 CREATE TABLE IF NOT EXISTS chat_messages (
   id         int GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
   match_id   text NOT NULL REFERENCES matches(id),
@@ -107,6 +116,7 @@ ALTER TABLE users ENABLE ROW LEVEL SECURITY;
 ALTER TABLE matches ENABLE ROW LEVEL SECURITY;
 ALTER TABLE balls ENABLE ROW LEVEL SECURITY;
 ALTER TABLE predictions ENABLE ROW LEVEL SECURITY;
+ALTER TABLE winner_votes ENABLE ROW LEVEL SECURITY;
 ALTER TABLE chat_messages ENABLE ROW LEVEL SECURITY;
 ALTER TABLE summaries ENABLE ROW LEVEL SECURITY;
 ALTER TABLE results ENABLE ROW LEVEL SECURITY;
