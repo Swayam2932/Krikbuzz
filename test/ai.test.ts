@@ -237,6 +237,18 @@ describe("what did I miss", () => {
   it("uses the model's words when they match the facts", async () => {
     expect(await catchUp(say("A tense chase is on"), state, 20)).toMatchObject({ source: "ai", innings: 2, overs: "3.0", headline: "A tense chase is on" });
   });
+  it("keeps ordinary wording about a chase, and drops one bad sentence of four", async () => {
+    const [now, need, before, best] = facts;
+    const wording = [
+      { fact: 1, text: now },
+      { fact: 2, text: need!.replace(/to reach.*$/, "for victory in the chase.") },
+      { fact: 3, text: before!.replace(".", " with 999 to spare.") },
+      { fact: 4, text: best },
+    ];
+    const res = await catchUp(fakeLlm(() => ({ headline: "Chase under way in the second innings", highlights: wording })), state, 20);
+    expect(res.source).toBe("ai");
+    expect(res.highlights).toEqual([wording[0]!.text, wording[1]!.text, wording[3]!.text]);
+  });
   it("shows the plain facts when the model invents a number, a player or a winner, or is away", async () => {
     const bad = [say("A tense chase", (t) => `${t} 487 more`), say("A tense chase", (t) => `${t} Kohli and Rathod and Velan star.`), say("Chennai Comets won this one"), noLlm];
     for (const llm of bad) {

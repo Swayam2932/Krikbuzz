@@ -79,10 +79,10 @@ async function word(llm: Llm, purpose: "summary" | "ask", system: string, teams:
 }
 
 const CATCH_UP_SYSTEM = `You tell a cricket fan who just opened a live score app what they missed.
-From the JSON facts, write a headline (at most 12 words) and exactly 3 highlights (one sentence each, at most 25 words), each built on one different fact. Prefer the facts that come first.
-Unless a fact gives the result, the match is still going on: never say or suggest who wins, and never say an innings "finished".
+From the JSON facts, write a headline (at most 12 words) and 4 highlights, or 3 if there are only 3 facts (one sentence each, at most 25 words), each built on one different fact. Prefer the facts that come first.
+Unless a fact gives the result, the match is still going on: never say or suggest who wins. Mention the first or second innings only in a sentence whose fact mentions it.
 Use the team and player names as given. Use only numbers that appear in the fact you are using, written as digits. Do not calculate or add any other detail.
-Reply with JSON only: {"headline":"...","highlights":[{"fact":<fact number>,"text":"..."},{"fact":...},{"fact":...}]}`;
+Reply with JSON only: {"headline":"...","highlights":[{"fact":<fact number>,"text":"..."},{"fact":...},{"fact":...},{"fact":...}]}`;
 
 /** What a fan who has just arrived needs to know, most important first. Always at least three facts. */
 export function catchUpFacts(state: MatchState, overs: number): string[] {
@@ -91,11 +91,11 @@ export function catchUpFacts(state: MatchState, overs: number): string[] {
   const batting = TEAMS[inn.batting]!.name;
   const facts: string[] = [];
   if (state.result) facts.push(`${state.result}.`);
-  facts.push(`${batting} ${inn.closed ? "made" : "are"} ${inn.runs}/${inn.wickets} in ${formatOvers(inn.legalBalls)} overs.`);
+  facts.push(`${batting} ${inn.closed ? "made" : "are"} ${inn.runs}/${inn.wickets} in ${formatOvers(inn.legalBalls)} overs of the ${inn.number === 1 ? "first" : "second"} innings.`);
   if (inn.target !== null) {
     if (!inn.closed) {
       const left = overs * 6 - inn.legalBalls;
-      facts.push(`${batting} need ${plural(inn.target - inn.runs, "run")} from ${plural(left, "ball")} to win.`);
+      facts.push(`${batting} need ${plural(inn.target - inn.runs, "run")} from ${plural(left, "ball")} to reach the target of ${inn.target}.`);
     }
     facts.push(`${TEAMS[first.batting]!.name} made ${first.runs}/${first.wickets} in the first innings.`);
   }
@@ -112,14 +112,16 @@ export function catchUpFacts(state: MatchState, overs: number): string[] {
   return facts;
 }
 
-const CLAIMS_A_WIN = /\b(won|wins|winners?|victory|victorious|beat|beats|clinch\w*|triumph\w*|finish(ed|es)?)\b/i;
+const CLAIMS_A_WIN = /\b(won|wins|winners?|victory|victorious|beat|beats|clinch\w*|triumph\w*)\b/i;
+/** "Need 40 more for victory" says what a win takes, not who gets it. */
+const WHAT_A_WIN_TAKES = /\b(need|require)(s|ed|ing)?\b[^.]*\b(for|to secure|to claim|to seal) (a |the )?victory\b/gi;
 
 export async function catchUp(llm: Llm, state: MatchState, overs: number): Promise<CatchUp> {
   const inn = currentInnings(state)!;
   const facts = catchUpFacts(state, overs);
   const at = { innings: inn.number, overs: formatOvers(inn.legalBalls) };
   const teams = { battingTeam: TEAMS[inn.batting]!.name, bowlingTeam: TEAMS[inn.bowling]!.name };
-  const worded = await word(llm, "ask", CATCH_UP_SYSTEM, teams, facts, 5000, (text) => state.complete || !CLAIMS_A_WIN.test(text));
+  const worded = await word(llm, "ask", CATCH_UP_SYSTEM, teams, facts, 5000, (text) => state.complete || !CLAIMS_A_WIN.test(text.replace(WHAT_A_WIN_TAKES, "")));
   if (worded) return { ...at, ...worded, source: "ai" };
-  return { ...at, headline: facts[0]!.replace(/\.$/, ""), highlights: facts.slice(1, 4), source: "facts" };
+  return { ...at, headline: facts[0]!.replace(/( of the (first|second) innings)?\.$/, ""), highlights: facts.slice(1, 4), source: "facts" };
 }
