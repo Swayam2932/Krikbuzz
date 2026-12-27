@@ -1,18 +1,19 @@
 import { useState } from "react";
 import { FULL_MEMBERS, type Gender, type SeriesKind, type TeamListItem } from "../../../shared/archive";
+import { searchOrNear, searchWords, teamWords } from "../../../shared/search";
 import { useApi } from "../useApi";
 import { Flag } from "./Flag";
 import { Credit, Form, Head, Load, type Source } from "./parts";
 
 const KINDS: [SeriesKind, string][] = [["international", "International"], ["league", "League"], ["domestic", "Domestic"]];
 const FIRST = ["Indian Premier League", "Women's Premier League"];
-const plain = (text: string) => text.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
+const wordsOf = (t: TeamListItem) => [...searchWords(t.name, t.competition ?? "", t.gender), ...teamWords(t.name)];
 
 export function TeamsList({ gender, kind }: { gender: Gender; kind: string | undefined }) {
   const state = useApi<{ teams: TeamListItem[]; source: Source }>(`/teams?gender=${gender}`);
   const [query, setQuery] = useState("");
   const shown = KINDS.find(([key]) => key === kind)?.[0] ?? "international";
-  const want = plain(query).split(/\s+/).filter(Boolean);
+  const searching = query.trim() !== "";
   return (
     <>
       <Head title="Cricket teams" section="teams" gender={gender} />
@@ -23,13 +24,12 @@ export function TeamsList({ gender, kind }: { gender: Gender; kind: string | und
       <Load state={state}>
         {({ teams, source }) => {
           const kinds = KINDS.filter(([key]) => teams.some((t) => t.kind === key));
-          const found = teams.filter((t) => want.every((w) => plain(`${t.name} ${t.competition ?? ""}`).includes(w)));
-          // The team whose own name starts with the search comes first, so "ind" leads to India.
-          const first = (t: TeamListItem) => (plain(t.name).startsWith(want.join(" ")) ? 0 : 1);
-          if (want.length) found.sort((a, b) => first(a) - first(b));
+          // National teams first, then the busiest, so "ind" leads to India.
+          const order = (a: TeamListItem, b: TeamListItem) => Number(b.kind === "international") - Number(a.kind === "international") || b.matches - a.matches;
+          const found = searching ? searchOrNear([...teams].sort(order), query, wordsOf, { best: true }) : [];
           return (
             <>
-              {want.length === 0 && (
+              {!searching && (
                 <nav className="chips" aria-label="Kind of team">
                   {kinds.map(([key, text]) => (
                     <a key={key} className="chip" href={`#/teams/${gender}/${key}`} aria-current={key === shown ? "page" : undefined}>
@@ -38,7 +38,7 @@ export function TeamsList({ gender, kind }: { gender: Gender; kind: string | und
                   ))}
                 </nav>
               )}
-              {want.length > 0 ? found.length ? <Group title="Teams found" teams={found} /> : <p className="empty">No {gender}'s team has that name.</p> : groups(teams, shown).map(([name, list]) => <Group key={name} title={name} teams={list} />)}
+              {searching ? found.length ? <Group title="Teams found" teams={found} /> : <p className="empty">No {gender}'s team has that name.</p> : groups(teams, shown).map(([name, list]) => <Group key={name} title={name} teams={list} />)}
               <Credit source={source}>Win figures cover the last 12 months. Letters are the latest five results, newest first. Teams that have not played for a year are left out.</Credit>
             </>
           );
