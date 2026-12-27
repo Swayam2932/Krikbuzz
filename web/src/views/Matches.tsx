@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useState } from "react";
+import { ThisWeek } from "../browse/ThisWeek";
 import type { MatchInfo, Score } from "../../../shared/types";
 import { api } from "../api";
 import { useSession } from "../session";
@@ -30,22 +31,24 @@ export function Matches() {
       .catch((err: Error) => setError(err.message));
 
   return (
-    <main className="page narrow">
+    <main className="page narrow browse">
       <h1>Matches</h1>
       {error && (
         <p className="error" role="alert">
           {error}
         </p>
       )}
+      <h2 className="group-title">Play along on Krikbuzz</h2>
+      <p className="muted small">These matches are simulated, so there is always a ball to predict.</p>
       {!matches && !error && <span className="skeleton wide" aria-label="Loading" />}
       {matches?.map((m) => (
         <article className="card match" key={m.id}>
           <p className="muted small">
             {m.status === "live" ? "Live now" : m.status === "complete" ? "Finished" : "Not started"}, {m.overs} overs
           </p>
-          <h2>
+          <h3>
             <a href={`#/${m.id}/live`}>{m.title}</a>
-          </h2>
+          </h3>
           {m.score && (
             <p>
               {m.batting} {line(m.score)}
@@ -69,6 +72,7 @@ export function Matches() {
           )}
         </article>
       ))}
+      <ThisWeek />
     </main>
   );
 }

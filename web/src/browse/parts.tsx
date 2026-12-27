@@ -1,6 +1,6 @@
 import type { ReactNode } from "react";
 import type { ApiError } from "../api";
-import type { ArchiveMatch, Gender, Leader, Outcome } from "../../../shared/archive";
+import type { ArchiveMatch, Gender, Leader, Outcome, RecentMatch } from "../../../shared/archive";
 import { teamId } from "../../../shared/archive";
 
 export interface Source {
@@ -117,15 +117,20 @@ export function Pager({ page, pages, onPage }: { page: number; pages: number; on
 export const TeamLink = ({ name, gender }: { name: string; gender: Gender }) => <a href={`#/teams/${teamId(name, gender)}`}>{name}</a>;
 export const PlayerLink = ({ id, name }: { id: string | null; name: string }) => (id ? <a href={`#/players/${id}`}>{name}</a> : <>{name}</>);
 
-export function MatchCard({ match: m, showSeries = true }: { match: ArchiveMatch; showSeries?: boolean }) {
+/** One real match. This week's matches have no scorecard page of ours yet, so they link to the one their source names. */
+export function MatchCard({ match: m, showSeries = true }: { match: ArchiveMatch | RecentMatch; showSeries?: boolean }) {
+  const recent = "status" in m ? m : null;
+  const href = recent && (recent.scorecard || !recent.seriesId) ? recent.scorecard : `#/results/${m.id}`;
+  const text = m.result || "Not started";
   return (
     <article className="card result">
       <p className="muted small">
-        {m.label}, {day(m.date)}
+        {recent?.status === "playing" && <strong className="playing">In progress. </strong>}
+        {m.label}, {recent ? days(m.date, recent.end) : day(m.date)}
         {showSeries && (
           <>
             {". "}
-            <a href={`#/series/${m.seriesId}`}>{m.series}</a>
+            {m.seriesId ? <a href={`#/series/${m.seriesId}`}>{m.series}</a> : m.series}
           </>
         )}
       </p>
@@ -136,7 +141,7 @@ export function MatchCard({ match: m, showSeries = true }: { match: ArchiveMatch
             <li key={t} className={m.winner === t ? "is-winner" : undefined}>
               <span>{t}</span>
               <span className="side-score">
-                {scores.length ? scores.map((s) => `${s.runs}${s.wickets >= 10 ? "" : `/${s.wickets}`}${s.declared ? "d" : ""}`).join(" & ") : "did not bat"}
+                {scores.length ? scores.map((s) => `${s.runs}${s.wickets >= 10 ? "" : `/${s.wickets}`}${s.declared ? "d" : ""}`).join(" & ") : recent && recent.status !== "finished" ? "" : "did not bat"}
                 {scores.length === 1 && <span className="muted small"> ({scores[0]!.overs})</span>}
               </span>
             </li>
@@ -144,11 +149,18 @@ export function MatchCard({ match: m, showSeries = true }: { match: ArchiveMatch
         })}
       </ul>
       <p>
-        <a className="stretch" href={`#/results/${m.id}`}>
-          {m.result}
-        </a>
+        {href ? (
+          <a className="stretch" href={href}>
+            {text}
+          </a>
+        ) : (
+          text
+        )}
       </p>
-      <p className="muted small">{m.venue}</p>
+      <p className="muted small">
+        {m.venue}
+        {recent?.scorecard && ". Opens the scorecard on ESPNcricinfo"}
+      </p>
     </article>
   );
 }

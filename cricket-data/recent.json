@@ -1,0 +1,2227 @@
+[
+ {
+  "id": "1525671",
+  "seriesId": null,
+  "series": "England in South Africa",
+  "kind": "international",
+  "gender": "men",
+  "format": "Test",
+  "label": "1st Test",
+  "date": "2026-12-17",
+  "end": "2026-12-20",
+  "venue": "Wanderers Stadium, Johannesburg",
+  "teams": [
+   "England",
+   "South Africa"
+  ],
+  "scores": [
+   {
+    "team": "England",
+    "runs": 372,
+    "wickets": 10,
+    "overs": "93.2"
+   },
+   {
+    "team": "South Africa",
+    "runs": 150,
+    "wickets": 10,
+    "overs": "50.5"
+   },
+   {
+    "team": "England",
+    "runs": 328,
+    "wickets": 8,
+    "overs": "72",
+    "declared": true
+   },
+   {
+    "team": "South Africa",
+    "runs": 332,
+    "wickets": 10,
+    "overs": "92.2"
+   }
+  ],
+  "result": "England won by 218 runs",
+  "winner": "England",
+  "status": "finished",
+  "scorecard": "https://www.cricinfo.com/series/england-in-south-africa-2026-27-1525641/south-africa-vs-england-1st-test-1525671/live-cricket-score",
+  "source": "https://en.wikipedia.org/wiki/English_cricket_team_in_South_Africa_in_2026%E2%80%9327"
+ },
+ {
+  "id": "1528712",
+  "seriesId": null,
+  "series": "New Zealand in Australia",
+  "kind": "international",
+  "gender": "men",
+  "format": "Test",
+  "label": "2nd Test",
+  "date": "2026-12-17",
+  "end": "2026-12-21",
+  "venue": "Adelaide Oval, Adelaide",
+  "teams": [
+   "New Zealand",
+   "Australia"
+  ],
+  "scores": [
+   {
+    "team": "New Zealand",
+    "runs": 384,
+    "wickets": 10,
+    "overs": "131.3"
+   },
+   {
+    "team": "Australia",
+    "runs": 363,
+    "wickets": 10,
+    "overs": "116.5"
+   },
+   {
+    "team": "New Zealand",
+    "runs": 329,
+    "wickets": 8,
+    "overs": "90.5",
+    "declared": true
+   },
+   {
+    "team": "Australia",
+    "runs": 273,
+    "wickets": 10,
+    "overs": "88.1"
+   }
+  ],
+  "result": "New Zealand won by 77 runs",
+  "winner": "New Zealand",
+  "status": "finished",
+  "scorecard": "https://www.cricinfo.com/ci/engine/match/1528712.html",
+  "source": "https://en.wikipedia.org/wiki/New_Zealand_cricket_team_in_Australia_in_2026%E2%80%9327"
+ },
+ {
+  "id": "1529237",
+  "seriesId": null,
+  "series": "Sri Lanka in India",
+  "kind": "international",
+  "gender": "men",
+  "format": "ODI",
+  "label": "3rd ODI",
+  "date": "2026-12-19",
+  "end": null,
+  "venue": "Narendra Modi Stadium, Ahmedabad",
+  "teams": [
+   "Sri Lanka",
+   "India"
+  ],
+  "scores": [
+   {
+    "team": "Sri Lanka",
+    "runs": 311,
+    "wickets": 5,
+    "overs": "50"
+   },
+   {
+    "team": "India",
+    "runs": 314,
+    "wickets": 1,
+    "overs": "47.2"
+   }
+  ],
+  "result": "India won by 9 wickets",
+  "winner": "India",
+  "status": "finished",
+  "scorecard": "https://www.cricinfo.com/series/sri-lanka-in-india-2026-27-1529220/india-vs-sri-lanka-3rd-odi-1529237/live-cricket-score",
+  "source": "https://en.wikipedia.org/wiki/Sri_Lankan_cricket_team_in_India_in_2026%E2%80%9327"
+ },
+ {
+  "id": "1543894",
+  "seriesId": null,
+  "series": "India in South Africa",
+  "kind": "international",
+  "gender": "women",
+  "format": "ODI",
+  "label": "2nd ODI",
+  "date": "2026-12-19",
+  "end": null,
+  "venue": "Newlands Cricket Ground, Cape Town",
+  "teams": [
+   "India",
+   "South Africa"
+  ],
+  "scores": [
+   {
+    "team": "India",
+    "runs": 366,
+    "wickets": 5,
+    "overs": "50"
+   },
+   {
+    "team": "South Africa",
+    "runs": 236,
+    "wickets": 10,
+    "overs": "46"
+   }
+  ],
+  "result": "India won by 130 runs",
+  "winner": "India",
+  "status": "finished",
+  "scorecard": "https://www.cricinfo.com/ci/engine/match/1543894.html",
+  "source": "https://en.wikipedia.org/wiki/India_women's_cricket_team_in_South_Africa_in_2026%E2%80%9327"
+ },
+ {
+  "id": "1545503",
+  "seriesId": null,
+  "series": "Big Bash League 2026–27",
+  "kind": "league",
+  "gender": "men",
+  "format": "T20",
+  "label": "Match 6",
+  "date": "2026-12-19",
+  "end": null,
+  "venue": "Sydney Showground Stadium, Sydney",
+  "teams": [
+   "Sydney Thunder",
+   "Sydney Sixers"
+  ],
+  "scores": [
+   {
+    "team": "Sydney Thunder",
+    "runs": 163,
+    "wickets": 6,
+    "overs": "17"
+   },
+   {
+    "team": "Sydney Sixers",
+    "runs": 163,
+    "wickets": 7,
+    "overs": "17"
+   }
+  ],
+  "result": "Sydney Thunder won by 5 runs (DLS method)",
+  "winner": "Sydney Thunder",
+  "status": "finished",
+  "scorecard": "https://www.cricinfo.com/ci/engine/match/1545503.html",
+  "source": "https://en.wikipedia.org/wiki/2026%E2%80%9327_Big_Bash_League_season"
+ },
+ {
+  "id": "1545504",
+  "seriesId": null,
+  "series": "Big Bash League 2026–27",
+  "kind": "league",
+  "gender": "men",
+  "format": "T20",
+  "label": "Match 7",
+  "date": "2026-12-20",
+  "end": null,
+  "venue": "Perth Stadium, Perth",
+  "teams": [
+   "Hobart Hurricanes",
+   "Perth Scorchers"
+  ],
+  "scores": [
+   {
+    "team": "Hobart Hurricanes",
+    "runs": 130,
+    "wickets": 10,
+    "overs": "18.4"
+   },
+   {
+    "team": "Perth Scorchers",
+    "runs": 131,
+    "wickets": 4,
+    "overs": "14"
+   }
+  ],
+  "result": "Perth Scorchers won by 6 wickets",
+  "winner": "Perth Scorchers",
+  "status": "finished",
+  "scorecard": "https://www.cricinfo.com/ci/engine/match/1545504.html",
+  "source": "https://en.wikipedia.org/wiki/2026%E2%80%9327_Big_Bash_League_season"
+ },
+ {
+  "id": "1557476",
+  "seriesId": null,
+  "series": "International League T20 2026",
+  "kind": "league",
+  "gender": "men",
+  "format": "T20",
+  "label": "Final",
+  "date": "2026-12-20",
+  "end": null,
+  "venue": "Dubai International Cricket Stadium, Dubai",
+  "teams": [
+   "Gulf Giants",
+   "Abu Dhabi Knight Riders"
+  ],
+  "scores": [
+   {
+    "team": "Gulf Giants",
+    "runs": 144,
+    "wickets": 4,
+    "overs": "20"
+   },
+   {
+    "team": "Abu Dhabi Knight Riders",
+    "runs": 145,
+    "wickets": 0,
+    "overs": "16.1"
+   }
+  ],
+  "result": "Abu Dhabi Knight Riders won by 10 wickets",
+  "winner": "Abu Dhabi Knight Riders",
+  "status": "finished",
+  "scorecard": "https://www.cricinfo.com/ci/engine/match/1557476.html",
+  "source": "https://en.wikipedia.org/wiki/2026_International_League_T20"
+ },
+ {
+  "id": "1561124",
+  "seriesId": null,
+  "series": "2026 Cricket World Cup Qualifier Play-off",
+  "kind": "international",
+  "gender": "men",
+  "format": "ODI",
+  "label": "Match 25",
+  "date": "2026-12-20",
+  "end": null,
+  "venue": "Tribhuvan University International Cricket Ground, Kirtipur",
+  "teams": [
+   "United Arab Emirates",
+   "Namibia"
+  ],
+  "scores": [
+   {
+    "team": "United Arab Emirates",
+    "runs": 228,
+    "wickets": 8,
+    "overs": "50"
+   },
+   {
+    "team": "Namibia",
+    "runs": 207,
+    "wickets": 8,
+    "overs": "50"
+   }
+  ],
+  "result": "United Arab Emirates won by 21 runs",
+  "winner": "United Arab Emirates",
+  "status": "finished",
+  "scorecard": "https://www.cricinfo.com/ci/engine/match/1561124.html",
+  "source": "https://en.wikipedia.org/wiki/2026_Cricket_World_Cup_Qualifier_Play-off"
+ },
+ {
+  "id": "1561125",
+  "seriesId": null,
+  "series": "2026 Cricket World Cup Qualifier Play-off",
+  "kind": "international",
+  "gender": "men",
+  "format": "ODI",
+  "label": "Match 26",
+  "date": "2026-12-20",
+  "end": null,
+  "venue": "Mulpani International Cricket Ground, Mulpani",
+  "teams": [
+   "Jersey",
+   "Italy"
+  ],
+  "scores": [
+   {
+    "team": "Jersey",
+    "runs": 308,
+    "wickets": 4,
+    "overs": "50"
+   },
+   {
+    "team": "Italy",
+    "runs": 289,
+    "wickets": 10,
+    "overs": "50"
+   }
+  ],
+  "result": "Jersey won by 19 runs",
+  "winner": "Jersey",
+  "status": "finished",
+  "scorecard": "https://www.cricinfo.com/ci/engine/match/1561125.html",
+  "source": "https://en.wikipedia.org/wiki/2026_Cricket_World_Cup_Qualifier_Play-off"
+ },
+ {
+  "id": "1563433",
+  "seriesId": null,
+  "series": "Australia in Sri Lanka",
+  "kind": "international",
+  "gender": "women",
+  "format": "ODI",
+  "label": "3rd ODI",
+  "date": "2026-12-20",
+  "end": null,
+  "venue": "Rangiri Dambulla International Stadium, Dambulla",
+  "teams": [
+   "Australia",
+   "Sri Lanka"
+  ],
+  "scores": [
+   {
+    "team": "Australia",
+    "runs": 332,
+    "wickets": 5,
+    "overs": "50"
+   },
+   {
+    "team": "Sri Lanka",
+    "runs": 281,
+    "wickets": 9,
+    "overs": "50"
+   }
+  ],
+  "result": "Australia won by 51 runs",
+  "winner": "Australia",
+  "status": "finished",
+  "scorecard": "https://www.cricinfo.com/ci/engine/match/1563433.html",
+  "source": "https://en.wikipedia.org/wiki/Australia_women's_cricket_team_in_Sri_Lanka_in_2026%E2%80%9327"
+ },
+ {
+  "id": "1564613",
+  "seriesId": null,
+  "series": "Pakistan in the West Indies",
+  "kind": "international",
+  "gender": "women",
+  "format": "ODI",
+  "label": "3rd ODI",
+  "date": "2026-12-20",
+  "end": null,
+  "venue": "Windsor Park, Dominica",
+  "teams": [
+   "Pakistan",
+   "West Indies"
+  ],
+  "scores": [
+   {
+    "team": "Pakistan",
+    "runs": 209,
+    "wickets": 10,
+    "overs": "46.5"
+   },
+   {
+    "team": "West Indies",
+    "runs": 163,
+    "wickets": 10,
+    "overs": "37.4"
+   }
+  ],
+  "result": "Pakistan won by 46 runs",
+  "winner": "Pakistan",
+  "status": "finished",
+  "scorecard": "https://www.cricinfo.com/ci/engine/match/1564613.html",
+  "source": "https://en.wikipedia.org/wiki/Pakistan_women's_cricket_team_in_the_West_Indies_in_2026%E2%80%9327"
+ },
+ {
+  "id": "1539525",
+  "seriesId": null,
+  "series": "Bangladesh in New Zealand",
+  "kind": "international",
+  "gender": "women",
+  "format": "ODI",
+  "label": "2nd ODI",
+  "date": "2026-12-21",
+  "end": null,
+  "venue": "Bay Oval, Mount Maunganui",
+  "teams": [
+   "Bangladesh",
+   "New Zealand"
+  ],
+  "scores": [
+   {
+    "team": "Bangladesh",
+    "runs": 194,
+    "wickets": 9,
+    "overs": "46"
+   },
+   {
+    "team": "New Zealand",
+    "runs": 197,
+    "wickets": 3,
+    "overs": "33.5"
+   }
+  ],
+  "result": "New Zealand won by 7 wickets (DLS method)",
+  "winner": "New Zealand",
+  "status": "finished",
+  "scorecard": "https://www.cricinfo.com/ci/engine/match/1539525.html",
+  "source": "https://en.wikipedia.org/wiki/Bangladesh_women's_cricket_team_in_New_Zealand_in_2026%E2%80%9327"
+ },
+ {
+  "id": "1545505",
+  "seriesId": null,
+  "series": "Big Bash League 2026–27",
+  "kind": "league",
+  "gender": "men",
+  "format": "T20",
+  "label": "Match 8",
+  "date": "2026-12-21",
+  "end": null,
+  "venue": "Junction Oval, Melbourne",
+  "teams": [
+   "Melbourne Stars",
+   "Brisbane Heat"
+  ],
+  "scores": [
+   {
+    "team": "Melbourne Stars",
+    "runs": 149,
+    "wickets": 10,
+    "overs": "19.5"
+   },
+   {
+    "team": "Brisbane Heat",
+    "runs": 152,
+    "wickets": 5,
+    "overs": "18.1"
+   }
+  ],
+  "result": "Brisbane Heat won by 5 wickets",
+  "winner": "Brisbane Heat",
+  "status": "finished",
+  "scorecard": "https://www.cricinfo.com/ci/engine/match/1545505.html",
+  "source": "https://en.wikipedia.org/wiki/2026%E2%80%9327_Big_Bash_League_season"
+ },
+ {
+  "id": "1561126",
+  "seriesId": null,
+  "series": "2026 Cricket World Cup Qualifier Play-off",
+  "kind": "international",
+  "gender": "men",
+  "format": "ODI",
+  "label": "Match 27",
+  "date": "2026-12-21",
+  "end": null,
+  "venue": "Tribhuvan University International Cricket Ground, Kirtipur",
+  "teams": [
+   "Nepal",
+   "Kuwait"
+  ],
+  "scores": [
+   {
+    "team": "Nepal",
+    "runs": 279,
+    "wickets": 6,
+    "overs": "50"
+   },
+   {
+    "team": "Kuwait",
+    "runs": 69,
+    "wickets": 10,
+    "overs": "22.3"
+   }
+  ],
+  "result": "Nepal won by 210 runs",
+  "winner": "Nepal",
+  "status": "finished",
+  "scorecard": "https://www.cricinfo.com/ci/engine/match/1561126.html",
+  "source": "https://en.wikipedia.org/wiki/2026_Cricket_World_Cup_Qualifier_Play-off"
+ },
+ {
+  "id": "1561127",
+  "seriesId": null,
+  "series": "2026 Cricket World Cup Qualifier Play-off",
+  "kind": "international",
+  "gender": "men",
+  "format": "ODI",
+  "label": "Match 28",
+  "date": "2026-12-21",
+  "end": null,
+  "venue": "Mulpani International Cricket Ground, Mulpani",
+  "teams": [
+   "Canada",
+   "Uganda"
+  ],
+  "scores": [
+   {
+    "team": "Canada",
+    "runs": 264,
+    "wickets": 9,
+    "overs": "50"
+   },
+   {
+    "team": "Uganda",
+    "runs": 168,
+    "wickets": 10,
+    "overs": "32.1"
+   }
+  ],
+  "result": "Canada won by 96 runs",
+  "winner": "Canada",
+  "status": "finished",
+  "scorecard": "https://www.cricinfo.com/ci/engine/match/1561127.html",
+  "source": "https://en.wikipedia.org/wiki/2026_Cricket_World_Cup_Qualifier_Play-off"
+ },
+ {
+  "id": "1529238",
+  "seriesId": null,
+  "series": "Sri Lanka in India",
+  "kind": "international",
+  "gender": "men",
+  "format": "T20I",
+  "label": "1st T20I",
+  "date": "2026-12-22",
+  "end": null,
+  "venue": "Niranjan Shah Stadium, Rajkot",
+  "teams": [
+   "Sri Lanka",
+   "India"
+  ],
+  "scores": [
+   {
+    "team": "Sri Lanka",
+    "runs": 168,
+    "wickets": 8,
+    "overs": "20"
+   },
+   {
+    "team": "India",
+    "runs": 169,
+    "wickets": 5,
+    "overs": "16.3"
+   }
+  ],
+  "result": "India won by 5 wickets",
+  "winner": "India",
+  "status": "finished",
+  "scorecard": "https://www.cricinfo.com/series/sri-lanka-in-india-2026-27-1529220/india-vs-sri-lanka-1st-t20i-1529238/live-cricket-score",
+  "source": "https://en.wikipedia.org/wiki/Sri_Lankan_cricket_team_in_India_in_2026%E2%80%9327"
+ },
+ {
+  "id": "1543895",
+  "seriesId": null,
+  "series": "India in South Africa",
+  "kind": "international",
+  "gender": "women",
+  "format": "ODI",
+  "label": "3rd ODI",
+  "date": "2026-12-22",
+  "end": null,
+  "venue": "Mangaung Oval, Bloemfontein",
+  "teams": [
+   "India",
+   "South Africa"
+  ],
+  "scores": [
+   {
+    "team": "India",
+    "runs": 378,
+    "wickets": 5,
+    "overs": "50"
+   },
+   {
+    "team": "South Africa",
+    "runs": 224,
+    "wickets": 10,
+    "overs": "38.3"
+   }
+  ],
+  "result": "India won by 154 runs",
+  "winner": "India",
+  "status": "finished",
+  "scorecard": "https://www.cricinfo.com/ci/engine/match/1543895.html",
+  "source": "https://en.wikipedia.org/wiki/India_women's_cricket_team_in_South_Africa_in_2026%E2%80%9327"
+ },
+ {
+  "id": "1545506",
+  "seriesId": null,
+  "series": "Big Bash League 2026–27",
+  "kind": "league",
+  "gender": "men",
+  "format": "T20",
+  "label": "Match 9",
+  "date": "2026-12-22",
+  "end": null,
+  "venue": "Sydney Cricket Ground, Sydney",
+  "teams": [
+   "Melbourne Renegades",
+   "Sydney Sixers"
+  ],
+  "scores": [
+   {
+    "team": "Melbourne Renegades",
+    "runs": 228,
+    "wickets": 9,
+    "overs": "20"
+   },
+   {
+    "team": "Sydney Sixers",
+    "runs": 203,
+    "wickets": 8,
+    "overs": "20"
+   }
+  ],
+  "result": "Melbourne Renegades won by 25 runs",
+  "winner": "Melbourne Renegades",
+  "status": "finished",
+  "scorecard": "https://www.cricinfo.com/ci/engine/match/1545506.html",
+  "source": "https://en.wikipedia.org/wiki/2026%E2%80%9327_Big_Bash_League_season"
+ },
+ {
+  "id": "1539526",
+  "seriesId": null,
+  "series": "Bangladesh in New Zealand",
+  "kind": "international",
+  "gender": "women",
+  "format": "ODI",
+  "label": "3rd ODI",
+  "date": "2026-12-23",
+  "end": null,
+  "venue": "Bay Oval, Mount Maunganui",
+  "teams": [
+   "Bangladesh",
+   "New Zealand"
+  ],
+  "scores": [
+   {
+    "team": "Bangladesh",
+    "runs": 162,
+    "wickets": 10,
+    "overs": "49.4"
+   },
+   {
+    "team": "New Zealand",
+    "runs": 163,
+    "wickets": 5,
+    "overs": "30.3"
+   }
+  ],
+  "result": "New Zealand won by 5 wickets",
+  "winner": "New Zealand",
+  "status": "finished",
+  "scorecard": "https://www.cricinfo.com/ci/engine/match/1539526.html",
+  "source": "https://en.wikipedia.org/wiki/Bangladesh_women's_cricket_team_in_New_Zealand_in_2026%E2%80%9327"
+ },
+ {
+  "id": "1545507",
+  "seriesId": null,
+  "series": "Big Bash League 2026–27",
+  "kind": "league",
+  "gender": "men",
+  "format": "T20",
+  "label": "Match 10",
+  "date": "2026-12-23",
+  "end": null,
+  "venue": "Adelaide Oval, Adelaide",
+  "teams": [
+   "Sydney Thunder",
+   "Adelaide Strikers"
+  ],
+  "scores": [
+   {
+    "team": "Sydney Thunder",
+    "runs": 133,
+    "wickets": 9,
+    "overs": "20"
+   },
+   {
+    "team": "Adelaide Strikers",
+    "runs": 135,
+    "wickets": 6,
+    "overs": "17.4"
+   }
+  ],
+  "result": "Adelaide Strikers won by 4 wickets",
+  "winner": "Adelaide Strikers",
+  "status": "finished",
+  "scorecard": "https://www.cricinfo.com/ci/engine/match/1545507.html",
+  "source": "https://en.wikipedia.org/wiki/2026%E2%80%9327_Big_Bash_League_season"
+ },
+ {
+  "id": "1529239",
+  "seriesId": null,
+  "series": "Sri Lanka in India",
+  "kind": "international",
+  "gender": "men",
+  "format": "T20I",
+  "label": "2nd T20I",
+  "date": "2026-12-24",
+  "end": null,
+  "venue": "Barabati Stadium, Cuttack",
+  "teams": [
+   "India",
+   "Sri Lanka"
+  ],
+  "scores": [
+   {
+    "team": "India",
+    "runs": 191,
+    "wickets": 8,
+    "overs": "20"
+   },
+   {
+    "team": "Sri Lanka",
+    "runs": 161,
+    "wickets": 7,
+    "overs": "20"
+   }
+  ],
+  "result": "India won by 30 runs",
+  "winner": "India",
+  "status": "finished",
+  "scorecard": "https://www.cricinfo.com/series/sri-lanka-in-india-2026-27-1529220/india-vs-sri-lanka-2nd-t20i-1529239/live-cricket-score",
+  "source": "https://en.wikipedia.org/wiki/Sri_Lankan_cricket_team_in_India_in_2026%E2%80%9327"
+ },
+ {
+  "id": "1545508",
+  "seriesId": null,
+  "series": "Big Bash League 2026–27",
+  "kind": "league",
+  "gender": "men",
+  "format": "T20",
+  "label": "Match 11",
+  "date": "2026-12-24",
+  "end": null,
+  "venue": "Junction Oval, Melbourne",
+  "teams": [
+   "Hobart Hurricanes",
+   "Melbourne Renegades"
+  ],
+  "scores": [
+   {
+    "team": "Hobart Hurricanes",
+    "runs": 153,
+    "wickets": 8,
+    "overs": "20"
+   },
+   {
+    "team": "Melbourne Renegades",
+    "runs": 134,
+    "wickets": 4,
+    "overs": "14.3"
+   }
+  ],
+  "result": "Melbourne Renegades won by 6 wickets (DLS method)",
+  "winner": "Melbourne Renegades",
+  "status": "finished",
+  "scorecard": "https://www.cricinfo.com/ci/engine/match/1545508.html",
+  "source": "https://en.wikipedia.org/wiki/2026%E2%80%9327_Big_Bash_League_season"
+ },
+ {
+  "id": "1525672",
+  "seriesId": null,
+  "series": "England in South Africa",
+  "kind": "international",
+  "gender": "men",
+  "format": "Test",
+  "label": "2nd Test",
+  "date": "2026-12-26",
+  "end": "2026-12-30",
+  "venue": "Centurion Park, Centurion",
+  "teams": [
+   "South Africa",
+   "England"
+  ],
+  "scores": [
+   {
+    "team": "South Africa",
+    "runs": 247,
+    "wickets": 10,
+    "overs": "75.4"
+   },
+   {
+    "team": "England",
+    "runs": 8,
+    "wickets": 0,
+    "overs": "4"
+   }
+  ],
+  "result": "Stumps, Day 1",
+  "winner": null,
+  "status": "playing",
+  "scorecard": "https://www.cricinfo.com/series/england-in-south-africa-2026-27-1525641/south-africa-vs-england-2nd-test-1525672/live-cricket-score",
+  "source": "https://en.wikipedia.org/wiki/English_cricket_team_in_South_Africa_in_2026%E2%80%9327"
+ },
+ {
+  "id": "1528713",
+  "seriesId": null,
+  "series": "New Zealand in Australia",
+  "kind": "international",
+  "gender": "men",
+  "format": "Test",
+  "label": "3rd Test",
+  "date": "2026-12-26",
+  "end": "2026-12-30",
+  "venue": "Melbourne Cricket Ground, Melbourne",
+  "teams": [
+   "Australia",
+   "New Zealand"
+  ],
+  "scores": [
+   {
+    "team": "Australia",
+    "runs": 228,
+    "wickets": 10,
+    "overs": "75.4"
+   },
+   {
+    "team": "New Zealand",
+    "runs": 28,
+    "wickets": 0,
+    "overs": "13"
+   }
+  ],
+  "result": "Tea, Day 2",
+  "winner": null,
+  "status": "playing",
+  "scorecard": "https://www.cricinfo.com/ci/engine/match/1528713.html",
+  "source": "https://en.wikipedia.org/wiki/New_Zealand_cricket_team_in_Australia_in_2026%E2%80%9327"
+ },
+ {
+  "id": "1545509",
+  "seriesId": null,
+  "series": "Big Bash League 2026–27",
+  "kind": "league",
+  "gender": "men",
+  "format": "T20",
+  "label": "Match 12",
+  "date": "2026-12-26",
+  "end": null,
+  "venue": "Sydney Cricket Ground, Sydney",
+  "teams": [
+   "Sydney Sixers",
+   "Brisbane Heat"
+  ],
+  "scores": [
+   {
+    "team": "Sydney Sixers",
+    "runs": 169,
+    "wickets": 7,
+    "overs": "20"
+   },
+   {
+    "team": "Brisbane Heat",
+    "runs": 142,
+    "wickets": 6,
+    "overs": "20"
+   }
+  ],
+  "result": "Sydney Sixers won by 27 runs",
+  "winner": "Sydney Sixers",
+  "status": "finished",
+  "scorecard": "https://www.cricinfo.com/ci/engine/match/1545509.html",
+  "source": "https://en.wikipedia.org/wiki/2026%E2%80%9327_Big_Bash_League_season"
+ },
+ {
+  "id": "1545510",
+  "seriesId": null,
+  "series": "Big Bash League 2026–27",
+  "kind": "league",
+  "gender": "men",
+  "format": "T20",
+  "label": "Match 13",
+  "date": "2026-12-26",
+  "end": null,
+  "venue": "Perth Stadium, Perth",
+  "teams": [
+   "Melbourne Stars",
+   "Perth Scorchers"
+  ],
+  "scores": [
+   {
+    "team": "Melbourne Stars",
+    "runs": 179,
+    "wickets": 9,
+    "overs": "20"
+   },
+   {
+    "team": "Perth Scorchers",
+    "runs": 148,
+    "wickets": 8,
+    "overs": "20"
+   }
+  ],
+  "result": "Melbourne Stars won by 31 runs",
+  "winner": "Melbourne Stars",
+  "status": "finished",
+  "scorecard": "https://www.cricinfo.com/ci/engine/match/1545510.html",
+  "source": "https://en.wikipedia.org/wiki/2026%E2%80%9327_Big_Bash_League_season"
+ },
+ {
+  "id": "1548868",
+  "seriesId": null,
+  "series": "India in South Africa",
+  "kind": "international",
+  "gender": "women",
+  "format": "T20I",
+  "label": "1st T20I",
+  "date": "2026-12-26",
+  "end": null,
+  "venue": "Willowmoore Park, Benoni",
+  "teams": [
+   "South Africa",
+   "India"
+  ],
+  "scores": [
+   {
+    "team": "South Africa",
+    "runs": 157,
+    "wickets": 9,
+    "overs": "20"
+   },
+   {
+    "team": "India",
+    "runs": 159,
+    "wickets": 5,
+    "overs": "17.3"
+   }
+  ],
+  "result": "India won by 5 wickets",
+  "winner": "India",
+  "status": "finished",
+  "scorecard": "https://www.cricinfo.com/ci/engine/match/1548868.html",
+  "source": "https://en.wikipedia.org/wiki/India_women's_cricket_team_in_South_Africa_in_2026%E2%80%9327"
+ },
+ {
+  "id": "1529240",
+  "seriesId": null,
+  "series": "Sri Lanka in India",
+  "kind": "international",
+  "gender": "men",
+  "format": "T20I",
+  "label": "3rd T20I",
+  "date": "2026-12-27",
+  "end": null,
+  "venue": "Maharashtra Cricket Association Stadium, Pune",
+  "teams": [
+   "India",
+   "Sri Lanka"
+  ],
+  "scores": [],
+  "result": "",
+  "winner": null,
+  "status": "upcoming",
+  "scorecard": "https://www.cricinfo.com/series/sri-lanka-in-india-2026-27-1529220/india-vs-sri-lanka-3rd-t20i-1529240/live-cricket-score",
+  "source": "https://en.wikipedia.org/wiki/Sri_Lankan_cricket_team_in_India_in_2026%E2%80%9327"
+ },
+ {
+  "id": "1545511",
+  "seriesId": null,
+  "series": "Big Bash League 2026–27",
+  "kind": "league",
+  "gender": "men",
+  "format": "T20",
+  "label": "Match 14",
+  "date": "2026-12-27",
+  "end": null,
+  "venue": "Sydney Showground Stadium, Sydney",
+  "teams": [
+   "Sydney Thunder",
+   "Melbourne Renegades"
+  ],
+  "scores": [],
+  "result": "",
+  "winner": null,
+  "status": "upcoming",
+  "scorecard": "https://www.cricinfo.com/ci/engine/match/1545511.html",
+  "source": "https://en.wikipedia.org/wiki/2026%E2%80%9327_Big_Bash_League_season"
+ },
+ {
+  "id": "1546895",
+  "seriesId": null,
+  "series": "Vijay Hazare Trophy 2026–27",
+  "kind": "domestic",
+  "gender": "men",
+  "format": "One-day",
+  "label": "Fixtures Group A",
+  "date": "2026-12-27",
+  "end": null,
+  "venue": "Rajkot",
+  "teams": [
+   "Tamil Nadu",
+   "Baroda"
+  ],
+  "scores": [],
+  "result": "",
+  "winner": null,
+  "status": "upcoming",
+  "scorecard": "https://www.cricinfo.com/series/vijay-hazare-trophy-2026-27-1546523/tamil-nadu-vs-baroda-elite-group-a-1546895/full-scorecard",
+  "source": "https://en.wikipedia.org/wiki/2026%E2%80%9327_Vijay_Hazare_Trophy"
+ },
+ {
+  "id": "1546896",
+  "seriesId": null,
+  "series": "Vijay Hazare Trophy 2026–27",
+  "kind": "domestic",
+  "gender": "men",
+  "format": "One-day",
+  "label": "Fixtures Group A",
+  "date": "2026-12-27",
+  "end": null,
+  "venue": "Rajkot",
+  "teams": [
+   "Vidarbha",
+   "Bihar"
+  ],
+  "scores": [],
+  "result": "",
+  "winner": null,
+  "status": "upcoming",
+  "scorecard": "https://www.cricinfo.com/series/vijay-hazare-trophy-2026-27-1546523/vidarbha-vs-bihar-elite-group-a-1546896/full-scorecard",
+  "source": "https://en.wikipedia.org/wiki/2026%E2%80%9327_Vijay_Hazare_Trophy"
+ },
+ {
+  "id": "1546897",
+  "seriesId": null,
+  "series": "Vijay Hazare Trophy 2026–27",
+  "kind": "domestic",
+  "gender": "men",
+  "format": "One-day",
+  "label": "Fixtures Group A",
+  "date": "2026-12-27",
+  "end": null,
+  "venue": "Rajkot",
+  "teams": [
+   "Uttarakhand",
+   "Andhra"
+  ],
+  "scores": [],
+  "result": "",
+  "winner": null,
+  "status": "upcoming",
+  "scorecard": "https://www.cricinfo.com/series/vijay-hazare-trophy-2026-27-1546523/uttarakhand-vs-andhra-elite-group-a-1546897/full-scorecard",
+  "source": "https://en.wikipedia.org/wiki/2026%E2%80%9327_Vijay_Hazare_Trophy"
+ },
+ {
+  "id": "1546898",
+  "seriesId": null,
+  "series": "Vijay Hazare Trophy 2026–27",
+  "kind": "domestic",
+  "gender": "men",
+  "format": "One-day",
+  "label": "Fixtures Group A",
+  "date": "2026-12-27",
+  "end": null,
+  "venue": "Rajkot",
+  "teams": [
+   "Railways",
+   "Madhya Pradesh"
+  ],
+  "scores": [],
+  "result": "",
+  "winner": null,
+  "status": "upcoming",
+  "scorecard": "https://www.cricinfo.com/series/vijay-hazare-trophy-2026-27-1546523/railways-vs-madhya-pradesh-elite-group-a-1546898/full-scorecard",
+  "source": "https://en.wikipedia.org/wiki/2026%E2%80%9327_Vijay_Hazare_Trophy"
+ },
+ {
+  "id": "1546899",
+  "seriesId": null,
+  "series": "Vijay Hazare Trophy 2026–27",
+  "kind": "domestic",
+  "gender": "men",
+  "format": "One-day",
+  "label": "Fixtures Group B",
+  "date": "2026-12-27",
+  "end": null,
+  "venue": "Bengaluru",
+  "teams": [
+   "Saurashtra",
+   "Haryana"
+  ],
+  "scores": [],
+  "result": "",
+  "winner": null,
+  "status": "upcoming",
+  "scorecard": "https://www.cricinfo.com/series/vijay-hazare-trophy-2026-27-1546523/saurashtra-vs-haryana-elite-group-b-1546899/full-scorecard",
+  "source": "https://en.wikipedia.org/wiki/2026%E2%80%9327_Vijay_Hazare_Trophy"
+ },
+ {
+  "id": "1546900",
+  "seriesId": null,
+  "series": "Vijay Hazare Trophy 2026–27",
+  "kind": "domestic",
+  "gender": "men",
+  "format": "One-day",
+  "label": "Fixtures Group B",
+  "date": "2026-12-27",
+  "end": null,
+  "venue": "Bengaluru",
+  "teams": [
+   "Hyderabad",
+   "Jharkhand"
+  ],
+  "scores": [],
+  "result": "",
+  "winner": null,
+  "status": "upcoming",
+  "scorecard": "https://www.cricinfo.com/series/vijay-hazare-trophy-2026-27-1546523/hyderabad-vs-jharkhand-elite-group-b-1546900/full-scorecard",
+  "source": "https://en.wikipedia.org/wiki/2026%E2%80%9327_Vijay_Hazare_Trophy"
+ },
+ {
+  "id": "1546901",
+  "seriesId": null,
+  "series": "Vijay Hazare Trophy 2026–27",
+  "kind": "domestic",
+  "gender": "men",
+  "format": "One-day",
+  "label": "Fixtures Group B",
+  "date": "2026-12-27",
+  "end": null,
+  "venue": "Bengaluru",
+  "teams": [
+   "Gujarat",
+   "Mumbai"
+  ],
+  "scores": [],
+  "result": "",
+  "winner": null,
+  "status": "upcoming",
+  "scorecard": "https://www.cricinfo.com/series/vijay-hazare-trophy-2026-27-1546523/gujarat-vs-mumbai-elite-group-b-1546901/full-scorecard",
+  "source": "https://en.wikipedia.org/wiki/2026%E2%80%9327_Vijay_Hazare_Trophy"
+ },
+ {
+  "id": "1546902",
+  "seriesId": null,
+  "series": "Vijay Hazare Trophy 2026–27",
+  "kind": "domestic",
+  "gender": "men",
+  "format": "One-day",
+  "label": "Fixtures Group B",
+  "date": "2026-12-27",
+  "end": null,
+  "venue": "Bengaluru",
+  "teams": [
+   "Jammu and Kashmir",
+   "Services"
+  ],
+  "scores": [],
+  "result": "",
+  "winner": null,
+  "status": "upcoming",
+  "scorecard": "https://www.cricinfo.com/series/vijay-hazare-trophy-2026-27-1546523/jammu-and-kashmir-vs-services-elite-group-b-1546902/full-scorecard",
+  "source": "https://en.wikipedia.org/wiki/2026%E2%80%9327_Vijay_Hazare_Trophy"
+ },
+ {
+  "id": "1546903",
+  "seriesId": null,
+  "series": "Vijay Hazare Trophy 2026–27",
+  "kind": "domestic",
+  "gender": "men",
+  "format": "One-day",
+  "label": "Fixtures Group C",
+  "date": "2026-12-27",
+  "end": null,
+  "venue": "Ahmedabad",
+  "teams": [
+   "Chandigarh",
+   "Maharashtra"
+  ],
+  "scores": [],
+  "result": "",
+  "winner": null,
+  "status": "upcoming",
+  "scorecard": "https://www.cricinfo.com/series/vijay-hazare-trophy-2026-27-1546523/chandigarh-vs-maharashtra-elite-group-c-1546903/full-scorecard",
+  "source": "https://en.wikipedia.org/wiki/2026%E2%80%9327_Vijay_Hazare_Trophy"
+ },
+ {
+  "id": "1546904",
+  "seriesId": null,
+  "series": "Vijay Hazare Trophy 2026–27",
+  "kind": "domestic",
+  "gender": "men",
+  "format": "One-day",
+  "label": "Fixtures Group C",
+  "date": "2026-12-27",
+  "end": null,
+  "venue": "Ahmedabad",
+  "teams": [
+   "Chhattisgarh",
+   "Rajasthan"
+  ],
+  "scores": [],
+  "result": "",
+  "winner": null,
+  "status": "upcoming",
+  "scorecard": "https://www.cricinfo.com/series/vijay-hazare-trophy-2026-27-1546523/chhattisgarh-vs-rajasthan-elite-group-c-1546904/full-scorecard",
+  "source": "https://en.wikipedia.org/wiki/2026%E2%80%9327_Vijay_Hazare_Trophy"
+ },
+ {
+  "id": "1546905",
+  "seriesId": null,
+  "series": "Vijay Hazare Trophy 2026–27",
+  "kind": "domestic",
+  "gender": "men",
+  "format": "One-day",
+  "label": "Fixtures Group C",
+  "date": "2026-12-27",
+  "end": null,
+  "venue": "Ahmedabad",
+  "teams": [
+   "Himachal Pradesh",
+   "Delhi"
+  ],
+  "scores": [],
+  "result": "",
+  "winner": null,
+  "status": "upcoming",
+  "scorecard": "https://www.cricinfo.com/series/vijay-hazare-trophy-2026-27-1546523/himachal-pradesh-vs-delhi-elite-group-c-1546905/full-scorecard",
+  "source": "https://en.wikipedia.org/wiki/2026%E2%80%9327_Vijay_Hazare_Trophy"
+ },
+ {
+  "id": "1546906",
+  "seriesId": null,
+  "series": "Vijay Hazare Trophy 2026–27",
+  "kind": "domestic",
+  "gender": "men",
+  "format": "One-day",
+  "label": "Fixtures Group C",
+  "date": "2026-12-27",
+  "end": null,
+  "venue": "",
+  "teams": [
+   "Punjab",
+   "Goa"
+  ],
+  "scores": [],
+  "result": "",
+  "winner": null,
+  "status": "upcoming",
+  "scorecard": "https://www.cricinfo.com/series/vijay-hazare-trophy-2026-27-1546523/punjab-vs-goa-elite-group-c-1546906/full-scorecard",
+  "source": "https://en.wikipedia.org/wiki/2026%E2%80%9327_Vijay_Hazare_Trophy"
+ },
+ {
+  "id": "1546907",
+  "seriesId": null,
+  "series": "Vijay Hazare Trophy 2026–27",
+  "kind": "domestic",
+  "gender": "men",
+  "format": "One-day",
+  "label": "Fixtures Group D",
+  "date": "2026-12-27",
+  "end": null,
+  "venue": "Ranchi",
+  "teams": [
+   "Puducherry",
+   "Assam"
+  ],
+  "scores": [],
+  "result": "",
+  "winner": null,
+  "status": "upcoming",
+  "scorecard": "https://www.cricinfo.com/series/vijay-hazare-trophy-2026-27-1546523/puducherry-vs-assam-elite-group-d-1546907/full-scorecard",
+  "source": "https://en.wikipedia.org/wiki/2026%E2%80%9327_Vijay_Hazare_Trophy"
+ },
+ {
+  "id": "1546908",
+  "seriesId": null,
+  "series": "Vijay Hazare Trophy 2026–27",
+  "kind": "domestic",
+  "gender": "men",
+  "format": "One-day",
+  "label": "Fixtures Group D",
+  "date": "2026-12-27",
+  "end": null,
+  "venue": "Ranchi",
+  "teams": [
+   "Keralam",
+   "Odisha"
+  ],
+  "scores": [],
+  "result": "",
+  "winner": null,
+  "status": "upcoming",
+  "scorecard": "https://www.cricinfo.com/series/vijay-hazare-trophy-2026-27-1546523/keralam-vs-odisha-elite-group-d-1546908/full-scorecard",
+  "source": "https://en.wikipedia.org/wiki/2026%E2%80%9327_Vijay_Hazare_Trophy"
+ },
+ {
+  "id": "1546909",
+  "seriesId": null,
+  "series": "Vijay Hazare Trophy 2026–27",
+  "kind": "domestic",
+  "gender": "men",
+  "format": "One-day",
+  "label": "Fixtures Group D",
+  "date": "2026-12-27",
+  "end": null,
+  "venue": "Ranchi",
+  "teams": [
+   "Tripura",
+   "Bengal"
+  ],
+  "scores": [],
+  "result": "",
+  "winner": null,
+  "status": "upcoming",
+  "scorecard": "https://www.cricinfo.com/series/vijay-hazare-trophy-2026-27-1546523/tripura-vs-bengal-elite-group-d-1546909/full-scorecard",
+  "source": "https://en.wikipedia.org/wiki/2026%E2%80%9327_Vijay_Hazare_Trophy"
+ },
+ {
+  "id": "1546910",
+  "seriesId": null,
+  "series": "Vijay Hazare Trophy 2026–27",
+  "kind": "domestic",
+  "gender": "men",
+  "format": "One-day",
+  "label": "Fixtures Group D",
+  "date": "2026-12-27",
+  "end": null,
+  "venue": "Ranchi",
+  "teams": [
+   "Karnataka",
+   "Uttar Pradesh"
+  ],
+  "scores": [],
+  "result": "",
+  "winner": null,
+  "status": "upcoming",
+  "scorecard": "https://www.cricinfo.com/series/vijay-hazare-trophy-2026-27-1546523/karnataka-vs-uttar-pradesh-elite-group-d-1546910/full-scorecard",
+  "source": "https://en.wikipedia.org/wiki/2026%E2%80%9327_Vijay_Hazare_Trophy"
+ },
+ {
+  "id": "1558092",
+  "seriesId": null,
+  "series": "Super Smash 2026–27",
+  "kind": "league",
+  "gender": "men",
+  "format": "T20",
+  "label": "Match 1",
+  "date": "2026-12-27",
+  "end": null,
+  "venue": "Fitzherbert Park, Palmerston North",
+  "teams": [
+   "Central Districts",
+   "Wellington"
+  ],
+  "scores": [],
+  "result": "",
+  "winner": null,
+  "status": "upcoming",
+  "scorecard": "https://www.cricinfo.com/ci/engine/match/1558092.html",
+  "source": "https://en.wikipedia.org/wiki/2026%E2%80%9327_Super_Smash_(men's_cricket)"
+ },
+ {
+  "id": "1558094",
+  "seriesId": null,
+  "series": "Super Smash 2026–27",
+  "kind": "league",
+  "gender": "men",
+  "format": "T20",
+  "label": "Match 3",
+  "date": "2026-12-27",
+  "end": null,
+  "venue": "Molyneux Park, Alexandra",
+  "teams": [
+   "Otago",
+   "Canterbury"
+  ],
+  "scores": [],
+  "result": "",
+  "winner": null,
+  "status": "upcoming",
+  "scorecard": "https://www.cricinfo.com/ci/engine/match/1558094.html",
+  "source": "https://en.wikipedia.org/wiki/2026%E2%80%9327_Super_Smash_(men's_cricket)"
+ },
+ {
+  "id": "1545512",
+  "seriesId": null,
+  "series": "Big Bash League 2026–27",
+  "kind": "league",
+  "gender": "men",
+  "format": "T20",
+  "label": "Match 15",
+  "date": "2026-12-28",
+  "end": null,
+  "venue": "The Gabba, Brisbane",
+  "teams": [
+   "Brisbane Heat",
+   "Adelaide Strikers"
+  ],
+  "scores": [],
+  "result": "",
+  "winner": null,
+  "status": "upcoming",
+  "scorecard": "https://www.cricinfo.com/ci/engine/match/1545512.html",
+  "source": "https://en.wikipedia.org/wiki/2026%E2%80%9327_Big_Bash_League_season"
+ },
+ {
+  "id": "1545513",
+  "seriesId": null,
+  "series": "Big Bash League 2026–27",
+  "kind": "league",
+  "gender": "men",
+  "format": "T20",
+  "label": "Match 16",
+  "date": "2026-12-29",
+  "end": null,
+  "venue": "Bellerive Oval, Hobart",
+  "teams": [
+   "Hobart Hurricanes",
+   "Melbourne Stars"
+  ],
+  "scores": [],
+  "result": "",
+  "winner": null,
+  "status": "upcoming",
+  "scorecard": "https://www.cricinfo.com/ci/engine/match/1545513.html",
+  "source": "https://en.wikipedia.org/wiki/2026%E2%80%9327_Big_Bash_League_season"
+ },
+ {
+  "id": "1546912",
+  "seriesId": null,
+  "series": "Vijay Hazare Trophy 2026–27",
+  "kind": "domestic",
+  "gender": "men",
+  "format": "One-day",
+  "label": "Fixtures Group A",
+  "date": "2026-12-29",
+  "end": null,
+  "venue": "Rajkot",
+  "teams": [
+   "Uttarakhand",
+   "Madhya Pradesh"
+  ],
+  "scores": [],
+  "result": "",
+  "winner": null,
+  "status": "upcoming",
+  "scorecard": "https://www.cricinfo.com/series/vijay-hazare-trophy-2026-27-1546523/uttarakhand-vs-madhya-pradesh-elite-group-a-1546912/full-scorecard",
+  "source": "https://en.wikipedia.org/wiki/2026%E2%80%9327_Vijay_Hazare_Trophy"
+ },
+ {
+  "id": "1546913",
+  "seriesId": null,
+  "series": "Vijay Hazare Trophy 2026–27",
+  "kind": "domestic",
+  "gender": "men",
+  "format": "One-day",
+  "label": "Fixtures Group A",
+  "date": "2026-12-29",
+  "end": null,
+  "venue": "Rajkot",
+  "teams": [
+   "Baroda",
+   "Andhra"
+  ],
+  "scores": [],
+  "result": "",
+  "winner": null,
+  "status": "upcoming",
+  "scorecard": "https://www.cricinfo.com/series/vijay-hazare-trophy-2026-27-1546523/baroda-vs-andhra-elite-group-a-1546913/full-scorecard",
+  "source": "https://en.wikipedia.org/wiki/2026%E2%80%9327_Vijay_Hazare_Trophy"
+ },
+ {
+  "id": "1546914",
+  "seriesId": null,
+  "series": "Vijay Hazare Trophy 2026–27",
+  "kind": "domestic",
+  "gender": "men",
+  "format": "One-day",
+  "label": "Fixtures Group A",
+  "date": "2026-12-29",
+  "end": null,
+  "venue": "Rajkot",
+  "teams": [
+   "Railways",
+   "Bihar"
+  ],
+  "scores": [],
+  "result": "",
+  "winner": null,
+  "status": "upcoming",
+  "scorecard": "https://www.cricinfo.com/series/vijay-hazare-trophy-2026-27-1546523/railways-vs-bihar-elite-group-a-1546914/full-scorecard",
+  "source": "https://en.wikipedia.org/wiki/2026%E2%80%9327_Vijay_Hazare_Trophy"
+ },
+ {
+  "id": "1546915",
+  "seriesId": null,
+  "series": "Vijay Hazare Trophy 2026–27",
+  "kind": "domestic",
+  "gender": "men",
+  "format": "One-day",
+  "label": "Fixtures Group A",
+  "date": "2026-12-29",
+  "end": null,
+  "venue": "Rajkot",
+  "teams": [
+   "Tamil Nadu",
+   "Vidarbha"
+  ],
+  "scores": [],
+  "result": "",
+  "winner": null,
+  "status": "upcoming",
+  "scorecard": "https://www.cricinfo.com/series/vijay-hazare-trophy-2026-27-1546523/tamil-nadu-vs-vidarbha-elite-group-a-1546915/full-scorecard",
+  "source": "https://en.wikipedia.org/wiki/2026%E2%80%9327_Vijay_Hazare_Trophy"
+ },
+ {
+  "id": "1546916",
+  "seriesId": null,
+  "series": "Vijay Hazare Trophy 2026–27",
+  "kind": "domestic",
+  "gender": "men",
+  "format": "One-day",
+  "label": "Fixtures Group B",
+  "date": "2026-12-29",
+  "end": null,
+  "venue": "Bengaluru",
+  "teams": [
+   "Gujarat",
+   "Services"
+  ],
+  "scores": [],
+  "result": "",
+  "winner": null,
+  "status": "upcoming",
+  "scorecard": "https://www.cricinfo.com/series/vijay-hazare-trophy-2026-27-1546523/gujarat-vs-services-elite-group-b-1546916/full-scorecard",
+  "source": "https://en.wikipedia.org/wiki/2026%E2%80%9327_Vijay_Hazare_Trophy"
+ },
+ {
+  "id": "1546917",
+  "seriesId": null,
+  "series": "Vijay Hazare Trophy 2026–27",
+  "kind": "domestic",
+  "gender": "men",
+  "format": "One-day",
+  "label": "Fixtures Group B",
+  "date": "2026-12-29",
+  "end": null,
+  "venue": "Bengaluru",
+  "teams": [
+   "Haryana",
+   "Mumbai"
+  ],
+  "scores": [],
+  "result": "",
+  "winner": null,
+  "status": "upcoming",
+  "scorecard": "https://www.cricinfo.com/series/vijay-hazare-trophy-2026-27-1546523/haryana-vs-mumbai-elite-group-b-1546917/full-scorecard",
+  "source": "https://en.wikipedia.org/wiki/2026%E2%80%9327_Vijay_Hazare_Trophy"
+ },
+ {
+  "id": "1546918",
+  "seriesId": null,
+  "series": "Vijay Hazare Trophy 2026–27",
+  "kind": "domestic",
+  "gender": "men",
+  "format": "One-day",
+  "label": "Fixtures Group B",
+  "date": "2026-12-29",
+  "end": null,
+  "venue": "Bengaluru",
+  "teams": [
+   "Jammu and Kashmir",
+   "Jharkhand"
+  ],
+  "scores": [],
+  "result": "",
+  "winner": null,
+  "status": "upcoming",
+  "scorecard": "https://www.cricinfo.com/series/vijay-hazare-trophy-2026-27-1546523/jammu-and-kashmir-vs-jharkhand-elite-group-b-1546918/full-scorecard",
+  "source": "https://en.wikipedia.org/wiki/2026%E2%80%9327_Vijay_Hazare_Trophy"
+ },
+ {
+  "id": "1546919",
+  "seriesId": null,
+  "series": "Vijay Hazare Trophy 2026–27",
+  "kind": "domestic",
+  "gender": "men",
+  "format": "One-day",
+  "label": "Fixtures Group B",
+  "date": "2026-12-29",
+  "end": null,
+  "venue": "Bengaluru",
+  "teams": [
+   "Saurashtra",
+   "Hyderabad"
+  ],
+  "scores": [],
+  "result": "",
+  "winner": null,
+  "status": "upcoming",
+  "scorecard": "https://www.cricinfo.com/series/vijay-hazare-trophy-2026-27-1546523/saurashtra-vs-hyderabad-elite-group-b-1546919/full-scorecard",
+  "source": "https://en.wikipedia.org/wiki/2026%E2%80%9327_Vijay_Hazare_Trophy"
+ },
+ {
+  "id": "1546920",
+  "seriesId": null,
+  "series": "Vijay Hazare Trophy 2026–27",
+  "kind": "domestic",
+  "gender": "men",
+  "format": "One-day",
+  "label": "Fixtures Group C",
+  "date": "2026-12-29",
+  "end": null,
+  "venue": "",
+  "teams": [
+   "Chandigarh",
+   "Chhattisgarh"
+  ],
+  "scores": [],
+  "result": "",
+  "winner": null,
+  "status": "upcoming",
+  "scorecard": "https://www.cricinfo.com/series/vijay-hazare-trophy-2026-27-1546523/chandigarh-vs-chhattisgarh-elite-group-c-1546920/full-scorecard",
+  "source": "https://en.wikipedia.org/wiki/2026%E2%80%9327_Vijay_Hazare_Trophy"
+ },
+ {
+  "id": "1546921",
+  "seriesId": null,
+  "series": "Vijay Hazare Trophy 2026–27",
+  "kind": "domestic",
+  "gender": "men",
+  "format": "One-day",
+  "label": "Fixtures Group C",
+  "date": "2026-12-29",
+  "end": null,
+  "venue": "Ahmedabad",
+  "teams": [
+   "Himachal Pradesh",
+   "Goa"
+  ],
+  "scores": [],
+  "result": "",
+  "winner": null,
+  "status": "upcoming",
+  "scorecard": "https://www.cricinfo.com/series/vijay-hazare-trophy-2026-27-1546523/himachal-pradesh-vs-goa-elite-group-c-1546921/full-scorecard",
+  "source": "https://en.wikipedia.org/wiki/2026%E2%80%9327_Vijay_Hazare_Trophy"
+ },
+ {
+  "id": "1546922",
+  "seriesId": null,
+  "series": "Vijay Hazare Trophy 2026–27",
+  "kind": "domestic",
+  "gender": "men",
+  "format": "One-day",
+  "label": "Fixtures Group C",
+  "date": "2026-12-29",
+  "end": null,
+  "venue": "Ahmedabad",
+  "teams": [
+   "Maharashtra",
+   "Delhi"
+  ],
+  "scores": [],
+  "result": "",
+  "winner": null,
+  "status": "upcoming",
+  "scorecard": "https://www.cricinfo.com/series/vijay-hazare-trophy-2026-27-1546523/maharashtra-vs-delhi-elite-group-c-1546922/full-scorecard",
+  "source": "https://en.wikipedia.org/wiki/2026%E2%80%9327_Vijay_Hazare_Trophy"
+ },
+ {
+  "id": "1546923",
+  "seriesId": null,
+  "series": "Vijay Hazare Trophy 2026–27",
+  "kind": "domestic",
+  "gender": "men",
+  "format": "One-day",
+  "label": "Fixtures Group C",
+  "date": "2026-12-29",
+  "end": null,
+  "venue": "Ahmedabad",
+  "teams": [
+   "Punjab",
+   "Rajasthan"
+  ],
+  "scores": [],
+  "result": "",
+  "winner": null,
+  "status": "upcoming",
+  "scorecard": "https://www.cricinfo.com/series/vijay-hazare-trophy-2026-27-1546523/punjab-vs-rajasthan-elite-group-c-1546923/full-scorecard",
+  "source": "https://en.wikipedia.org/wiki/2026%E2%80%9327_Vijay_Hazare_Trophy"
+ },
+ {
+  "id": "1546924",
+  "seriesId": null,
+  "series": "Vijay Hazare Trophy 2026–27",
+  "kind": "domestic",
+  "gender": "men",
+  "format": "One-day",
+  "label": "Fixtures Group D",
+  "date": "2026-12-29",
+  "end": null,
+  "venue": "Ranchi",
+  "teams": [
+   "Tripura",
+   "Uttar Pradesh"
+  ],
+  "scores": [],
+  "result": "",
+  "winner": null,
+  "status": "upcoming",
+  "scorecard": "https://www.cricinfo.com/series/vijay-hazare-trophy-2026-27-1546523/tripura-vs-uttar-pradesh-elite-group-d-1546924/full-scorecard",
+  "source": "https://en.wikipedia.org/wiki/2026%E2%80%9327_Vijay_Hazare_Trophy"
+ },
+ {
+  "id": "1546925",
+  "seriesId": null,
+  "series": "Vijay Hazare Trophy 2026–27",
+  "kind": "domestic",
+  "gender": "men",
+  "format": "One-day",
+  "label": "Fixtures Group D",
+  "date": "2026-12-29",
+  "end": null,
+  "venue": "Ranchi",
+  "teams": [
+   "Assam",
+   "Bengal"
+  ],
+  "scores": [],
+  "result": "",
+  "winner": null,
+  "status": "upcoming",
+  "scorecard": "https://www.cricinfo.com/series/vijay-hazare-trophy-2026-27-1546523/assam-vs-bengal-elite-group-d-1546925/full-scorecard",
+  "source": "https://en.wikipedia.org/wiki/2026%E2%80%9327_Vijay_Hazare_Trophy"
+ },
+ {
+  "id": "1546926",
+  "seriesId": null,
+  "series": "Vijay Hazare Trophy 2026–27",
+  "kind": "domestic",
+  "gender": "men",
+  "format": "One-day",
+  "label": "Fixtures Group D",
+  "date": "2026-12-29",
+  "end": null,
+  "venue": "Ranchi",
+  "teams": [
+   "Karnataka",
+   "Odisha"
+  ],
+  "scores": [],
+  "result": "",
+  "winner": null,
+  "status": "upcoming",
+  "scorecard": "https://www.cricinfo.com/series/vijay-hazare-trophy-2026-27-1546523/karnataka-vs-odisha-elite-group-d-1546926/full-scorecard",
+  "source": "https://en.wikipedia.org/wiki/2026%E2%80%9327_Vijay_Hazare_Trophy"
+ },
+ {
+  "id": "1546927",
+  "seriesId": null,
+  "series": "Vijay Hazare Trophy 2026–27",
+  "kind": "domestic",
+  "gender": "men",
+  "format": "One-day",
+  "label": "Fixtures Group D",
+  "date": "2026-12-29",
+  "end": null,
+  "venue": "Ranchi",
+  "teams": [
+   "Puducherry",
+   "Keralam"
+  ],
+  "scores": [],
+  "result": "",
+  "winner": null,
+  "status": "upcoming",
+  "scorecard": "https://www.cricinfo.com/series/vijay-hazare-trophy-2026-27-1546523/puducherry-vs-keralam-elite-group-d-1546927/full-scorecard",
+  "source": "https://en.wikipedia.org/wiki/2026%E2%80%9327_Vijay_Hazare_Trophy"
+ },
+ {
+  "id": "1548869",
+  "seriesId": null,
+  "series": "India in South Africa",
+  "kind": "international",
+  "gender": "women",
+  "format": "T20I",
+  "label": "2nd T20I",
+  "date": "2026-12-29",
+  "end": null,
+  "venue": "JB Marks Oval, Potchefstroom",
+  "teams": [
+   "South Africa",
+   "India"
+  ],
+  "scores": [],
+  "result": "",
+  "winner": null,
+  "status": "upcoming",
+  "scorecard": "https://www.cricinfo.com/ci/engine/match/1548869.html",
+  "source": "https://en.wikipedia.org/wiki/India_women's_cricket_team_in_South_Africa_in_2026%E2%80%9327"
+ },
+ {
+  "id": "1545514",
+  "seriesId": null,
+  "series": "Big Bash League 2026–27",
+  "kind": "league",
+  "gender": "men",
+  "format": "T20",
+  "label": "Match 17",
+  "date": "2026-12-30",
+  "end": null,
+  "venue": "Perth Stadium, Perth",
+  "teams": [
+   "Perth Scorchers",
+   "Sydney Thunder"
+  ],
+  "scores": [],
+  "result": "",
+  "winner": null,
+  "status": "upcoming",
+  "scorecard": "https://www.cricinfo.com/ci/engine/match/1545514.html",
+  "source": "https://en.wikipedia.org/wiki/2026%E2%80%9327_Big_Bash_League_season"
+ },
+ {
+  "id": "1548870",
+  "seriesId": null,
+  "series": "India in South Africa",
+  "kind": "international",
+  "gender": "women",
+  "format": "T20I",
+  "label": "3rd T20I",
+  "date": "2026-12-30",
+  "end": null,
+  "venue": "JB Marks Oval, Potchefstroom",
+  "teams": [
+   "South Africa",
+   "India"
+  ],
+  "scores": [],
+  "result": "",
+  "winner": null,
+  "status": "upcoming",
+  "scorecard": "https://www.cricinfo.com/ci/engine/match/1548870.html",
+  "source": "https://en.wikipedia.org/wiki/India_women's_cricket_team_in_South_Africa_in_2026%E2%80%9327"
+ },
+ {
+  "id": "1558095",
+  "seriesId": null,
+  "series": "Super Smash 2026–27",
+  "kind": "league",
+  "gender": "men",
+  "format": "T20",
+  "label": "Match 4",
+  "date": "2026-12-30",
+  "end": null,
+  "venue": "Hagley Oval, Christchurch",
+  "teams": [
+   "Canterbury",
+   "Auckland"
+  ],
+  "scores": [],
+  "result": "",
+  "winner": null,
+  "status": "upcoming",
+  "scorecard": "https://www.cricinfo.com/ci/engine/match/1558095.html",
+  "source": "https://en.wikipedia.org/wiki/2026%E2%80%9327_Super_Smash_(men's_cricket)"
+ },
+ {
+  "id": "1558096",
+  "seriesId": null,
+  "series": "Super Smash 2026–27",
+  "kind": "league",
+  "gender": "men",
+  "format": "T20",
+  "label": "Match 5",
+  "date": "2026-12-30",
+  "end": null,
+  "venue": "Molyneux Park, Alexandra",
+  "teams": [
+   "Otago",
+   "Wellington"
+  ],
+  "scores": [],
+  "result": "",
+  "winner": null,
+  "status": "upcoming",
+  "scorecard": "https://www.cricinfo.com/ci/engine/match/1558096.html",
+  "source": "https://en.wikipedia.org/wiki/2026%E2%80%9327_Super_Smash_(men's_cricket)"
+ },
+ {
+  "id": "1545515",
+  "seriesId": null,
+  "series": "Big Bash League 2026–27",
+  "kind": "league",
+  "gender": "men",
+  "format": "T20",
+  "label": "Match 18",
+  "date": "2026-12-31",
+  "end": null,
+  "venue": "Adelaide Oval, Adelaide",
+  "teams": [
+   "Adelaide Strikers",
+   "Melbourne Stars"
+  ],
+  "scores": [],
+  "result": "",
+  "winner": null,
+  "status": "upcoming",
+  "scorecard": "https://www.cricinfo.com/ci/engine/match/1545515.html",
+  "source": "https://en.wikipedia.org/wiki/2026%E2%80%9327_Big_Bash_League_season"
+ },
+ {
+  "id": "1545516",
+  "seriesId": null,
+  "series": "Big Bash League 2026–27",
+  "kind": "league",
+  "gender": "men",
+  "format": "T20",
+  "label": "Match 19",
+  "date": "2027-01-01",
+  "end": null,
+  "venue": "Melbourne Cricket Ground, Melbourne",
+  "teams": [
+   "Melbourne Renegades",
+   "Sydney Sixers"
+  ],
+  "scores": [],
+  "result": "",
+  "winner": null,
+  "status": "upcoming",
+  "scorecard": "https://www.cricinfo.com/ci/engine/match/1545516.html",
+  "source": "https://en.wikipedia.org/wiki/2026%E2%80%9327_Big_Bash_League_season"
+ },
+ {
+  "id": "1545517",
+  "seriesId": null,
+  "series": "Big Bash League 2026–27",
+  "kind": "league",
+  "gender": "men",
+  "format": "T20",
+  "label": "Match 20",
+  "date": "2027-01-01",
+  "end": null,
+  "venue": "The Gabba, Brisbane",
+  "teams": [
+   "Brisbane Heat",
+   "Hobart Hurricanes"
+  ],
+  "scores": [],
+  "result": "",
+  "winner": null,
+  "status": "upcoming",
+  "scorecard": "https://www.cricinfo.com/ci/engine/match/1545517.html",
+  "source": "https://en.wikipedia.org/wiki/2026%E2%80%9327_Big_Bash_League_season"
+ },
+ {
+  "id": "1545518",
+  "seriesId": null,
+  "series": "Big Bash League 2026–27",
+  "kind": "league",
+  "gender": "men",
+  "format": "T20",
+  "label": "Match 21",
+  "date": "2027-01-02",
+  "end": null,
+  "venue": "Sydney Showground Stadium, Sydney",
+  "teams": [
+   "Sydney Thunder",
+   "Perth Scorchers"
+  ],
+  "scores": [],
+  "result": "",
+  "winner": null,
+  "status": "upcoming",
+  "scorecard": "https://www.cricinfo.com/ci/engine/match/1545518.html",
+  "source": "https://en.wikipedia.org/wiki/2026%E2%80%9327_Big_Bash_League_season"
+ },
+ {
+  "id": "1558098",
+  "seriesId": null,
+  "series": "Super Smash 2026–27",
+  "kind": "league",
+  "gender": "men",
+  "format": "T20",
+  "label": "Match 7",
+  "date": "2027-01-02",
+  "end": null,
+  "venue": "Pukekura Park, New Plymouth",
+  "teams": [
+   "Central Districts",
+   "Canterbury"
+  ],
+  "scores": [],
+  "result": "",
+  "winner": null,
+  "status": "upcoming",
+  "scorecard": "https://www.cricinfo.com/ci/engine/match/1558098.html",
+  "source": "https://en.wikipedia.org/wiki/2026%E2%80%9327_Super_Smash_(men's_cricket)"
+ },
+ {
+  "id": "1558100",
+  "seriesId": null,
+  "series": "Super Smash 2026–27",
+  "kind": "league",
+  "gender": "men",
+  "format": "T20",
+  "label": "Match 9",
+  "date": "2027-01-02",
+  "end": null,
+  "venue": "Basin Reserve, Wellington",
+  "teams": [
+   "Wellington",
+   "Otago"
+  ],
+  "scores": [],
+  "result": "",
+  "winner": null,
+  "status": "upcoming",
+  "scorecard": "https://www.cricinfo.com/ci/engine/match/1558100.html",
+  "source": "https://en.wikipedia.org/wiki/2026%E2%80%9327_Super_Smash_(men's_cricket)"
+ },
+ {
+  "id": "1525673",
+  "seriesId": null,
+  "series": "England in South Africa",
+  "kind": "international",
+  "gender": "men",
+  "format": "Test",
+  "label": "3rd Test",
+  "date": "2027-01-03",
+  "end": "2027-01-07",
+  "venue": "Newlands Cricket Ground, Cape Town",
+  "teams": [
+   "South Africa",
+   "England"
+  ],
+  "scores": [],
+  "result": "",
+  "winner": null,
+  "status": "upcoming",
+  "scorecard": "https://www.cricinfo.com/series/england-in-south-africa-2026-27-1525641/south-africa-vs-england-3rd-test-1525673/live-cricket-score",
+  "source": "https://en.wikipedia.org/wiki/English_cricket_team_in_South_Africa_in_2026%E2%80%9327"
+ },
+ {
+  "id": "1529241",
+  "seriesId": null,
+  "series": "Zimbabwe in India",
+  "kind": "international",
+  "gender": "men",
+  "format": "ODI",
+  "label": "1st ODI",
+  "date": "2027-01-03",
+  "end": null,
+  "venue": "Eden Gardens, Kolkata",
+  "teams": [
+   "India",
+   "Zimbabwe"
+  ],
+  "scores": [],
+  "result": "",
+  "winner": null,
+  "status": "upcoming",
+  "scorecard": "https://www.cricinfo.com/series/zimbabwe-in-india-2026-27-1529223/india-vs-zimbabwe-1st-odi-1529241/live-cricket-score",
+  "source": "https://en.wikipedia.org/wiki/Zimbabwean_cricket_team_in_India_in_2026%E2%80%9327"
+ },
+ {
+  "id": "1545519",
+  "seriesId": null,
+  "series": "Big Bash League 2026–27",
+  "kind": "league",
+  "gender": "men",
+  "format": "T20",
+  "label": "Match 22",
+  "date": "2027-01-03",
+  "end": null,
+  "venue": "Manuka Oval, Canberra",
+  "teams": [
+   "Sydney Sixers",
+   "Adelaide Strikers"
+  ],
+  "scores": [],
+  "result": "",
+  "winner": null,
+  "status": "upcoming",
+  "scorecard": "https://www.cricinfo.com/ci/engine/match/1545519.html",
+  "source": "https://en.wikipedia.org/wiki/2026%E2%80%9327_Big_Bash_League_season"
+ },
+ {
+  "id": "1528714",
+  "seriesId": null,
+  "series": "New Zealand in Australia",
+  "kind": "international",
+  "gender": "men",
+  "format": "Test",
+  "label": "4th Test",
+  "date": "2027-01-04",
+  "end": "2027-01-08",
+  "venue": "Sydney Cricket Ground, Sydney",
+  "teams": [
+   "Australia",
+   "New Zealand"
+  ],
+  "scores": [],
+  "result": "",
+  "winner": null,
+  "status": "upcoming",
+  "scorecard": "https://www.cricinfo.com/ci/engine/match/1528714.html",
+  "source": "https://en.wikipedia.org/wiki/New_Zealand_cricket_team_in_Australia_in_2026%E2%80%9327"
+ },
+ {
+  "id": "1545520",
+  "seriesId": null,
+  "series": "Big Bash League 2026–27",
+  "kind": "league",
+  "gender": "men",
+  "format": "T20",
+  "label": "Match 23",
+  "date": "2027-01-04",
+  "end": null,
+  "venue": "Melbourne Cricket Ground, Melbourne",
+  "teams": [
+   "Melbourne Stars",
+   "Melbourne Renegades"
+  ],
+  "scores": [],
+  "result": "",
+  "winner": null,
+  "status": "upcoming",
+  "scorecard": "https://www.cricinfo.com/ci/engine/match/1545520.html",
+  "source": "https://en.wikipedia.org/wiki/2026%E2%80%9327_Big_Bash_League_season"
+ },
+ {
+  "id": "1545521",
+  "seriesId": null,
+  "series": "Big Bash League 2026–27",
+  "kind": "league",
+  "gender": "men",
+  "format": "T20",
+  "label": "Match 24",
+  "date": "2027-01-04",
+  "end": null,
+  "venue": "Perth Stadium, Perth",
+  "teams": [
+   "Perth Scorchers",
+   "Brisbane Heat"
+  ],
+  "scores": [],
+  "result": "",
+  "winner": null,
+  "status": "upcoming",
+  "scorecard": "https://www.cricinfo.com/ci/engine/match/1545521.html",
+  "source": "https://en.wikipedia.org/wiki/2026%E2%80%9327_Big_Bash_League_season"
+ },
+ {
+  "id": "1558102",
+  "seriesId": null,
+  "series": "Super Smash 2026–27",
+  "kind": "league",
+  "gender": "men",
+  "format": "T20",
+  "label": "Match 11",
+  "date": "2027-01-04",
+  "end": null,
+  "venue": "Eden Park Outer Oval, Auckland",
+  "teams": [
+   "Auckland",
+   "Central Districts"
+  ],
+  "scores": [],
+  "result": "",
+  "winner": null,
+  "status": "upcoming",
+  "scorecard": "https://www.cricinfo.com/ci/engine/match/1558102.html",
+  "source": "https://en.wikipedia.org/wiki/2026%E2%80%9327_Super_Smash_(men's_cricket)"
+ },
+ {
+  "id": "1558103",
+  "seriesId": null,
+  "series": "Super Smash 2026–27",
+  "kind": "league",
+  "gender": "men",
+  "format": "T20",
+  "label": "Match 12",
+  "date": "2027-01-04",
+  "end": null,
+  "venue": "Hagley Oval, Christchurch",
+  "teams": [
+   "Canterbury",
+   "Otago"
+  ],
+  "scores": [],
+  "result": "",
+  "winner": null,
+  "status": "upcoming",
+  "scorecard": "https://www.cricinfo.com/ci/engine/match/1558103.html",
+  "source": "https://en.wikipedia.org/wiki/2026%E2%80%9327_Super_Smash_(men's_cricket)"
+ }
+]

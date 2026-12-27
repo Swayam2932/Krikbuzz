@@ -8,6 +8,7 @@ import { BUCKETS, type ChatMessage } from "../shared/types";
 import { ask } from "./ai/ask";
 import { createLlm, type Llm } from "./ai/llm";
 import { moderate } from "./ai/moderation";
+import { accountRoutes } from "./account";
 import { archiveRoutes } from "./archive";
 import { Auth } from "./auth";
 import type { Db } from "./db";
@@ -178,7 +179,10 @@ export async function createApp(db: Db, options: { llm?: Llm; intervalMs?: numbe
     res.json({ ok: true });
   });
 
-  api.use(archiveRoutes());
+  api.use("/account", auth.required, accountRoutes(db, auth, llm, (key) => limit(key, 10, 600_000, "Too many attempts. Wait a few minutes and try again.")));
+
+  const archive = archiveRoutes();
+  api.use(archive.router);
 
   api.use((_req, _res) => {
     throw new HttpError(404, "not_found", "There is nothing at this address.");
@@ -211,7 +215,9 @@ export async function createApp(db: Db, options: { llm?: Llm; intervalMs?: numbe
   return {
     server,
     game,
+    recent: archive.recent,
     async close() {
+      archive.recent.stop();
       server.close();
       await game.stop();
       server.closeAllConnections();

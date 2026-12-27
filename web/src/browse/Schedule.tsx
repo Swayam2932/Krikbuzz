@@ -1,17 +1,29 @@
 import type { FixtureSeries, Gender } from "../../../shared/archive";
+import { useState } from "react";
 import { useApi } from "../useApi";
 import { day, days, Head, Load, month } from "./parts";
 
 export function SchedulePage({ gender }: { gender: Gender }) {
   const state = useApi<{ checkedOn: string; series: FixtureSeries[] }>(`/schedule?gender=${gender}`);
+  const [q, setQ] = useState("");
+  const want = q.toLowerCase().split(/\s+/).filter(Boolean);
+  const has = (text: string) => want.every((w) => text.toLowerCase().includes(w));
+  /** A series that fits is shown whole. Otherwise only its matches that fit. */
+  const found = (series: FixtureSeries[]) =>
+    series.flatMap((s) => {
+      if (has(s.name)) return [s];
+      const fixtures = s.fixtures.filter((f) => has(`${s.name} ${f.label} ${f.venue ?? ""}`));
+      return fixtures.length ? [{ ...s, fixtures }] : [];
+    });
   return (
     <>
       <Head title="Schedule" section="schedule" gender={gender} />
+      <input type="search" aria-label="Search the schedule" placeholder="Search by team, series or ground" value={q} onChange={(e) => setQ(e.target.value)} />
       <Load state={state}>
         {(d) => (
           <>
-            {d.series.length === 0 && <p className="empty">No upcoming series are listed yet.</p>}
-            {d.series.map((s) => (
+            {found(d.series).length === 0 && <p className="empty">{q ? "Nothing on the schedule matches your search." : "No upcoming series are listed yet."}</p>}
+            {found(d.series).map((s) => (
               <article className="card" key={`${s.name}${s.start}`}>
                 <div>
                   <h2>{s.name}</h2>

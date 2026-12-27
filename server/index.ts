@@ -5,6 +5,7 @@ import { openDb } from "./db";
 const db = await openDb();
 const app = await createApp(db);
 app.server.listen(config.port, () => console.log(`Krikbuzz Live is on http://localhost:${config.port}`));
+app.recent.start();
 
 let closing = false;
 for (const signal of ["SIGTERM", "SIGINT"] as const) {
