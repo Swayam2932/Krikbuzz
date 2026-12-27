@@ -118,7 +118,7 @@ export const TeamLink = ({ name, gender }: { name: string; gender: Gender }) => 
 export const PlayerLink = ({ id, name }: { id: string | null; name: string }) => (id ? <a href={`#/players/${id}`}>{name}</a> : <>{name}</>);
 
 /** One real match. This week's matches have no scorecard page of ours yet, so they link to the one their source names. */
-export function MatchCard({ match: m, showSeries = true }: { match: ArchiveMatch | RecentMatch; showSeries?: boolean }) {
+export function MatchCard({ match: m, showSeries = true, children }: { match: ArchiveMatch | RecentMatch; showSeries?: boolean; children?: ReactNode }) {
   const recent = "status" in m ? m : null;
   const href = recent && (recent.scorecard || !recent.seriesId) ? recent.scorecard : `#/results/${m.id}`;
   const text = m.result || "Not started";
@@ -161,6 +161,7 @@ export function MatchCard({ match: m, showSeries = true }: { match: ArchiveMatch
         {m.venue}
         {recent?.scorecard && ". Opens the scorecard on ESPNcricinfo"}
       </p>
+      {children}
     </article>
   );
 }

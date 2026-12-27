@@ -193,7 +193,7 @@ function DeleteAccount({ admin }: { admin: boolean }) {
         <p>The match admin's account is set up on the server, so it cannot be deleted here.</p>
       ) : (
         <>
-          <p>This deletes your account, predictions, points and chat messages for good. It cannot be undone.</p>
+          <p>This deletes your account, predictions, points, votes and chat messages for good. It cannot be undone.</p>
           <Form
             action="Delete my account"
             onSubmit={async (values) => {
