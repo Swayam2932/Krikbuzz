@@ -1,4 +1,5 @@
 import type { Format, Gender, InningsLine, RecentMatch, SeriesKind } from "../shared/archive";
+import { startOf } from "./zones";
 
 /** Reads match results out of the source text of Wikipedia's cricket pages. Nothing here touches the network. */
 export interface WikiPage {
@@ -99,6 +100,9 @@ function score(value: string, team: string, wicketsFirst: boolean): InningsLine 
   return { team, runs: flip ? b! : a, wickets: b === null ? 10 : flip ? a : b, overs: m[4] ?? "", ...(m[3] ? { declared: true } : {}) };
 }
 
+/** Stands in for the match number until Wikipedia links to a scorecard. Men and women of one club can play on the same day. */
+export const fixtureId = (m: Pick<RecentMatch, "date" | "teams" | "gender">) => `${m.date}-${m.teams.join("-")}-${m.gender}`;
+
 const DONE = /\b(won|win|wins|drawn|draw|tied|tie|no result|abandoned|cancell?ed)\b/i;
 
 export function matchesOn(page: WikiPage, info: PageInfo, today: string): RecentMatch[] {
@@ -127,7 +131,8 @@ export function matchesOn(page: WikiPage, info: PageInfo, today: string): Recent
     if (!finished && last < today && (last < dayBefore(today) || !scores.length)) return [];
     // Links look like /match/123 or /series/name-111/match-name-123/…, where the last number is the match.
     const report = /https?:\/\/[^\s\]]+/.exec(get("report"))?.[0] ?? null;
-    const id = /\/match\/(\d+)/.exec(report ?? "")?.[1] ?? [...(report ?? "").matchAll(/-(\d{6,})(?=\/|$)/g)].at(-1)?.[1] ?? `${when.start}-${a}-${b}`;
+    const id = /\/match\/(\d+)/.exec(report ?? "")?.[1] ?? [...(report ?? "").matchAll(/-(\d{6,})(?=\/|$)/g)].at(-1)?.[1] ?? fixtureId({ date: when.start, teams: [a, b], gender: info.gender });
+    const venue = words(get("venue").replace(/\{\{.*?\}\}/g, ""));
     const winner = finished ? ([a, b].find((t) => new RegExp(`^${escape(t)}\\b.*\\bwon\\b`, "i").test(result)) ?? null) : null;
     return [
       {
@@ -140,7 +145,7 @@ export function matchesOn(page: WikiPage, info: PageInfo, today: string): Recent
         label: round || heading.replace(/^Fixtures /, "") || "Match",
         date: when.start,
         end: when.end,
-        venue: words(get("venue").replace(/\{\{.*?\}\}/g, "")),
+        venue,
         teams: [a, b],
         scores,
         result: finished ? result : scores.length ? result || "In progress" : "",
@@ -148,6 +153,7 @@ export function matchesOn(page: WikiPage, info: PageInfo, today: string): Recent
         status: finished ? "finished" : scores.length ? "playing" : "upcoming",
         scorecard: report,
         source,
+        starts: startOf(when.start, words(get("time")), info.series, venue),
       },
     ];
   });
