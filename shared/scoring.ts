@@ -205,6 +205,7 @@ export function applyBall(state: MatchState, b: Ball): MatchState {
   }
   // A no-ball gives a free hit, which carries over any extra that is not a legal ball.
   inn.freeHit = b.extraType === "noball" || (inn.freeHit && !b.legal);
+  if (b.facing && b.facing === nonStriker) [striker, nonStriker] = [nonStriker, striker];
   inn.striker = striker;
   inn.nonStriker = nonStriker;
   inn.closed = b.inningsEnd;

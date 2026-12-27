@@ -1,6 +1,8 @@
 import { randomUUID } from "node:crypto";
 import { bucketFor, currentInnings } from "../shared/scoring";
+import { nextReplayBall } from "../shared/replay";
 import { nextBall } from "../shared/simulator";
+import { TEAMS } from "../shared/teams";
 import type { Ball, CatchUp, InningsSummary, ServerMessage } from "../shared/types";
 import { Commentator } from "./ai/commentary";
 import type { Llm } from "./ai/llm";
@@ -12,6 +14,7 @@ import { MatchFeed, type MatchRow } from "./feed";
 import { Hub } from "./hub";
 import { leaderboard, settle } from "./predictions";
 import type { Push } from "./push";
+import { REPLAYS } from "./replays";
 
 const LEASE_SECONDS = 6;
 /** Fans who ask within this time share one answer, so a crowd costs two AI calls a minute. */
@@ -21,6 +24,12 @@ const SEED: Omit<MatchRow, "running">[] = [
   { id: "demo", home: "MUM", away: "CHE", overs: 20, loop: true },
   { id: "del-kol", home: "DEL", away: "KOL", overs: 20, loop: false },
 ];
+
+/** Replays run beside the demo all day, so they go slower than it and keep their balls for less time. */
+const REPLAY_PACE = 1.8;
+const REPLAY_RETENTION_HOURS = 12;
+/** Time to read the result before a replay starts again. Shorter than the silence that makes a browser reconnect. */
+const REPLAY_BREAK_MS = 9000;
 
 /**
  * Runs the matches. Every instance can serve fans, but only the one holding the lease bowls.
@@ -38,6 +47,7 @@ export class Game {
   private bowling = new Map<string, NodeJS.Timeout>();
   private locks = new Map<string, Promise<unknown>>();
   private stopped = false;
+  private replaysAdded = false;
   private caughtUp = new Map<string, { until: number; innings: string; answer: Promise<CatchUp> }>();
 
   constructor(
@@ -82,10 +92,11 @@ export class Game {
     this.timers.push(timer);
   }
 
-  /** Renews or takes the lease, and picks up matches that were added or started elsewhere. */
-  private async refresh() {
+  private async loadMatches() {
     const rows = await this.db.query<MatchRow>("SELECT id, home, away, overs, loop, running FROM matches ORDER BY created_at, id");
     for (const row of rows) {
+      // Another version of the server may have added a match that this one knows nothing about.
+      if (!(TEAMS[row.home] && TEAMS[row.away]) && !REPLAYS.some((r) => r.id === row.id)) continue;
       const feed = this.feeds.get(row.id);
       if (feed) feed.match = row;
       else {
@@ -94,6 +105,21 @@ export class Game {
         this.feeds.set(row.id, created);
       }
     }
+  }
+
+  /** Done by the instance that bowls, because during a deploy the old one may not know these matches. */
+  private async addReplays() {
+    for (const r of REPLAYS)
+      await this.db.query(
+        "INSERT INTO matches (id, home, away, overs, loop, running) VALUES ($1, $2, $3, $4, true, true) ON CONFLICT DO NOTHING",
+        [r.id, r.teams[0].code, r.teams[1].code, r.overs],
+      );
+    await this.loadMatches();
+  }
+
+  /** Renews or takes the lease, and picks up matches that were added or started elsewhere. */
+  private async refresh() {
+    await this.loadMatches();
     const wasLeader = this.leader;
     try {
       const held = await this.db.query(
@@ -107,6 +133,10 @@ export class Game {
     } catch (err) {
       this.leader = this.leader && Date.now() < this.leaseUntil;
       throw err;
+    }
+    if (this.leader && !this.replaysAdded) {
+      // Tried again on the next refresh if it fails. The demo must not wait for it.
+      this.replaysAdded = await this.addReplays().then(() => true, (err: Error) => (console.error("[game] replays:", err.message), false));
     }
     if (this.leader && !wasLeader) {
       console.log("[game] this instance is now bowling");
@@ -148,9 +178,10 @@ export class Game {
     if (this.bowling.has(id)) return;
     const loop = async () => {
       const started = Date.now();
-      let wait = this.intervalMs;
+      let wait = this.intervalMs * (feed.replay ? REPLAY_PACE : 1);
       try {
-        await this.bowl(feed);
+        const ball = await this.bowl(feed);
+        if (feed.replay && ball?.matchEnd) wait = Math.max(wait, REPLAY_BREAK_MS);
       } catch (err) {
         console.error("[game] ball not stored, retrying:", (err as Error).message);
         wait = 500;
@@ -170,7 +201,7 @@ export class Game {
         await this.db.query("UPDATE matches SET running = false WHERE id = $1", [id]);
         return null;
       }
-      const ball = nextBall(feed.state, feed.fixture);
+      const ball = feed.replay ? nextReplayBall(feed.replay, feed.state, feed.played) : nextBall(feed.state, feed.fixture);
       const stored = await this.db.query(
         `INSERT INTO balls (match_id, seq, round, innings, over_no, over_end, data) VALUES ($1, $2, $3, $4, $5, $6, $7::jsonb)
          ON CONFLICT DO NOTHING RETURNING seq`,
@@ -212,7 +243,9 @@ export class Game {
       await this.db.query("INSERT INTO results (match_id, round, result) VALUES ($1, $2, $3) ON CONFLICT DO NOTHING", [id, ball.round, ball.result]);
     }
     if (finished) {
-      const summary = await summarise(this.llm, finished, ball.innings);
+      // Replays end an innings many times a day. The model words a summary only if someone is there to read it.
+      const llm = feed.replay && !this.hub.viewers(id) ? null : this.llm;
+      const summary = await summarise(llm, finished, ball.innings);
       await this.db.query("INSERT INTO summaries (match_id, round, innings, data) VALUES ($1, $2, $3, $4::jsonb) ON CONFLICT DO NOTHING", [
         id,
         ball.round,
@@ -223,10 +256,10 @@ export class Game {
     }
   }
 
-  async summaries(matchId: string, round: number): Promise<InningsSummary[]> {
+  async summaries(matchId: string, round: number, withLastRound = true): Promise<InningsSummary[]> {
     const rows = await this.db.query<{ data: InningsSummary }>(
       "SELECT data FROM summaries WHERE match_id = $1 AND round >= $2 ORDER BY round, innings",
-      [matchId, round - 1],
+      [matchId, withLastRound ? round - 1 : round],
     );
     return rows.map((r) => r.data);
   }
@@ -255,7 +288,7 @@ export class Game {
     for (const feed of this.feeds.values()) {
       await this.db.query(
         "DELETE FROM balls WHERE match_id = $1 AND round < $2 AND created_at < now() - make_interval(hours => $3::int)",
-        [feed.match.id, feed.state.round - 1, config.ballRetentionHours],
+        [feed.match.id, feed.state.round - 1, feed.replay ? Math.min(REPLAY_RETENTION_HOURS, config.ballRetentionHours) : config.ballRetentionHours],
       );
     }
     await this.db.query("DELETE FROM chat_messages WHERE created_at < now() - interval '7 days'");

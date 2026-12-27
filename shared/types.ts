@@ -51,6 +51,8 @@ export interface Ball {
   at: string;
   commentary: string | null;
   commentarySource: CommentarySource | null;
+  /** Who faces the next ball, when the runs alone do not say. Only on replays. */
+  facing?: string;
 }
 
 /** live: written by the model for this ball. bank: model-written line reused for this kind of ball. facts: no AI. */
@@ -62,11 +64,22 @@ export interface Upcoming {
   over: number;
 }
 
+/** Where and when a replayed match was really played. */
+export interface ReplayInfo {
+  title: string;
+  date: string;
+  venue: string;
+  /** Its scorecard, at /api/results/:id. */
+  resultId: string;
+}
+
 export interface MatchInfo {
   id: string;
   title: string;
-  home: { code: string; name: string };
-  away: { code: string; name: string };
+  /** Set when this is a real match from the past, played again. Null for a simulated one. */
+  replay: ReplayInfo | null;
+  home: { code: string; name: string; players: string[] };
+  away: { code: string; name: string; players: string[] };
   overs: number;
   loop: boolean;
   status: "scheduled" | "live" | "complete";

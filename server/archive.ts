@@ -15,7 +15,7 @@ import { dayBefore } from "./wiki";
 
 const unzip = promisify(gunzip);
 /** The same place seen from server/ in development and from dist/ in production. */
-const DATA = path.join(path.dirname(fileURLToPath(import.meta.url)), "..", "cricket-data");
+export const DATA = path.join(path.dirname(fileURLToPath(import.meta.url)), "..", "cricket-data");
 const PAGE = 20;
 const DAY = 86_400_000;
 

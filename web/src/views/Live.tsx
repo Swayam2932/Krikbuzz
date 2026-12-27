@@ -1,5 +1,6 @@
 import { useState } from "react";
 import type { Ball } from "../../../shared/types";
+import { factLine } from "../../../shared/simulator";
 import { CatchUp } from "../CatchUp";
 import { BallMark } from "../Scoreboard";
 import { outcomeWords } from "../format";
@@ -9,6 +10,8 @@ import { WicketAlerts } from "../WicketAlerts";
 const PAGE = 40;
 
 const plain = (b: Ball) => {
+  // A replay does not know the shot. Only a wicket has more to say than the line above it.
+  if (!b.shot) return b.wicket ? factLine(b) : null;
   const text = `${b.shot}, ${b.zone}`;
   return `${text[0]!.toUpperCase()}${text.slice(1)}.`;
 };
@@ -68,7 +71,7 @@ export function Live({ feed }: { feed: Feed }) {
                 <p className="ball-head">
                   {b.bowler} to {b.striker}, <strong>{outcomeWords(b)}</strong>
                 </p>
-                <p className="ball-text">{b.commentary && b.commentarySource !== "facts" ? b.commentary : plain(b)}</p>
+                <BallText ball={b} />
               </div>
             </div>
           </li>
@@ -81,6 +84,11 @@ export function Live({ feed }: { feed: Feed }) {
       ) : null}
     </>
   );
+}
+
+function BallText({ ball }: { ball: Ball }) {
+  const text = ball.commentary && ball.commentarySource !== "facts" ? ball.commentary : plain(ball);
+  return text && <p className="ball-text">{text}</p>;
 }
 
 function OverEnd({ ball, feed }: { ball: Ball; feed: Feed }) {
