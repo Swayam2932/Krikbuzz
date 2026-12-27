@@ -70,6 +70,17 @@ describe("matches and balls", () => {
   });
 });
 
+describe("catch-up", () => {
+  it("sums up the match so far, and says when there is nothing to sum up", async () => {
+    const { status, body } = await s.get("/matches/demo/catch-up");
+    expect(status).toBe(200);
+    expect(body).toMatchObject({ source: "facts", headline: expect.any(String) });
+    expect(body.highlights.length).toBeGreaterThanOrEqual(2);
+    expect((await s.get("/matches/del-kol/catch-up")).body.code).toBe("not_started");
+    expect((await s.get("/matches/nope/catch-up")).status).toBe(404);
+  });
+});
+
 describe("predictions", () => {
   const next = () => s.feed.nextPrediction()!;
 

@@ -159,6 +159,14 @@ export async function createApp(db: Db, options: { llm?: Llm; intervalMs?: numbe
     }));
   });
 
+  api.get("/matches/:id/catch-up", async (req, res) => {
+    const feed = feedOf(req);
+    await limit(`catch-up:${req.ip}`, 30, 60_000, "You just asked. Wait a minute and try again.");
+    const answer = await game.catchUp(feed);
+    if (!answer) throw new HttpError(409, "not_started", "The match has not started yet, so you have not missed anything.");
+    res.set("Cache-Control", "no-store").json(answer);
+  });
+
   /** Starts or stops a match, and can bowl extra balls right away. The demo cannot be stopped. */
   api.post("/matches/:id/simulate", auth.admin, async (req, res) => {
     const feed = feedOf(req);
