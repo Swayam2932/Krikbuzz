@@ -69,6 +69,8 @@ The live match is simulated, with invented teams and players. Series, results, t
 
 This week's results come from Wikipedia while the server runs. `server/recent.ts` reads the season page, the tours on it with a match near today, and the big leagues, every 30 minutes and one request at a time. `server/wiki.ts` turns the match templates into scores and results. They fill the gap between the end of the archive and today on Matches, Results, team results and search. If a read fails, the last good copy stays and the server tries again after 5 minutes. A past match with no result written up is left out, not guessed.
 
+Every search box uses the same rules, in `shared/search.ts`. A word matches the start of a word in the name, a short name ("ind", "rcb", "wi") or the initials, and "vs" is ignored. When nothing fits, spellings one or two letters away are tried. The words of each entry are kept in memory, so one search over all matches and players takes about 10 to 30 ms.
+
 `scripts/archive/teams.ts` works out each team page from the last 12 months: wins by format, batting first and chasing, home and away tours, and runs per over in each stage of the innings. Full members are compared with full members and clubs with their own league. Strengths and weak spots are fixed rules over those figures, with no AI, and each needs at least five matches (a run against one opponent needs four) so that a small sample is not called a pattern.
 
 What the data lacks is said on the pages. Cricsheet withholds Afghanistan's matches, has no abandoned matches in which no ball was bowled, and misses some older ones. So a career total can be below the official one, and a points table can differ from it.

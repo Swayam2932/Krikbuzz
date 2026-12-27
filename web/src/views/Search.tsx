@@ -1,16 +1,10 @@
 import { useEffect, useState, type ReactNode } from "react";
-import type { ArchiveMatch, PlayerRow, RecentMatch, SeriesInfo, TeamInfo } from "../../../shared/archive";
+import type { SiteSearch } from "../../../shared/archive";
 import { Flag } from "../browse/Flag";
 import { days, Load, MatchCard } from "../browse/parts";
 import { useDebounced } from "../browse/useDebounced";
 import { useApi } from "../useApi";
 
-interface Found {
-  teams: TeamInfo[];
-  players: PlayerRow[];
-  series: SeriesInfo[];
-  matches: (ArchiveMatch | RecentMatch)[];
-}
 const decode = (text: string) => {
   try {
     return decodeURIComponent(text);
@@ -36,13 +30,14 @@ export function Search({ initial }: { initial: string }) {
 }
 
 function Results({ q }: { q: string }) {
-  const state = useApi<Found>(`/search?q=${encodeURIComponent(q)}`);
+  const state = useApi<SiteSearch>(`/search?q=${encodeURIComponent(q)}`);
   return (
     <Load state={state}>
       {(d) => {
-        if (![d.teams, d.players, d.series, d.matches].some((l) => l.length)) return <p className="empty">Nothing found for "{q}". Check the spelling, or try a surname only.</p>;
+        if (![d.teams, d.players, d.series, d.upcoming, d.matches].some((l) => l.length)) return <p className="empty">Nothing found for "{q}". Check the spelling, or try fewer words.</p>;
         return (
           <>
+            {d.similar && <p className="muted">Nothing is spelled exactly like "{q}". These are close.</p>}
             <Group title="Teams" show={d.teams.length > 0}>
               {d.teams.map((t) => (
                 <li key={t.id}>
@@ -59,7 +54,7 @@ function Results({ q }: { q: string }) {
                 <li key={p.id}>
                   <a className="grow" href={`#/players/${p.id}`}>
                     <strong>{p.name}</strong>
-                    <span className="how">{p.team}</span>
+                    <span className="how">{p.team}{p.gender === "women" && ", Women"}</span>
                   </a>
                 </li>
               ))}
@@ -74,6 +69,10 @@ function Results({ q }: { q: string }) {
                 </li>
               ))}
             </Group>
+            {d.upcoming.length > 0 && <h2 className="group-title">Playing now and coming up</h2>}
+            {d.upcoming.map((m) => (
+              <MatchCard key={m.id} match={m} />
+            ))}
             {d.matches.length > 0 && <h2 className="group-title">Latest matches</h2>}
             {d.matches.map((m) => (
               <MatchCard key={m.id} match={m} />

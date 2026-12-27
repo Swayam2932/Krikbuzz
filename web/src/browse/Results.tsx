@@ -25,7 +25,7 @@ export function ResultsList({ gender }: { gender: Gender }) {
       <Load state={state}>
         {(d) => (
           <>
-            {d.items.length === 0 && <p className="empty">No results found.</p>}
+            {d.items.length === 0 && <p className="empty">No {gender}'s results found.</p>}
             {d.items.map((m) => (
               <MatchCard key={m.id} match={m} />
             ))}
