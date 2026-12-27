@@ -110,6 +110,9 @@ describe("commentary checks", () => {
     expect(isTrueOf(`${dot.striker} is gone, what a ball!`, dot)).toBe(false);
     expect(isTrueOf(`${dot.striker} sends it for six`, dot)).toBe(false);
   });
+  it("rejects a catch when no wicket fell", () => {
+    expect(isTrueOf(`${dot.striker} misses, the keeper takes the catch`, dot)).toBe(false);
+  });
   it("rejects claims about the rest of the match", () => {
     for (const claim of ["gets off the mark", "finds the gap again", "adds another one"]) expect(isTrueOf(`${dot.striker} ${claim}`, dot)).toBe(false);
   });
@@ -172,7 +175,7 @@ describe("chat moderation", () => {
 });
 
 describe("model client", () => {
-  const provider = (name: string) => ({ name, url: `https://${name}.test`, key: "k", model: "m", extra: {}, free: false, retryAt: 0, failures: 0, quota: null, answered: 0, failed: 0 });
+  const provider = (name: string) => ({ name, url: `https://${name}.test`, key: "k", model: "m", extra: {}, free: false, retryAt: 0, slowUntil: 0, failures: 0, quota: null, answered: 0, failed: 0 });
   const ok = () => new Response(JSON.stringify({ choices: [{ message: { content: '```json\n{"a":1}\n```' } }] }));
   const req = { purpose: "ask", system: "", user: "", maxTokens: 1, timeoutMs: 3000 } as const;
 
@@ -197,6 +200,15 @@ describe("model client", () => {
     expect(await llm.json(req)).toEqual({ a: 1 });
     // Asked while the slow one is still thinking, so the fan does not wait for the timeout.
     expect(calls).toEqual(["https://slow.test", "https://quick.test", "https://quick.test"]);
+  });
+  it("still asks a slow provider when every other one is at its limit", async () => {
+    const calls: string[] = [];
+    const llm = createLlm([{ ...provider("slow"), slowUntil: Date.now() + 9000 }, provider("full")], async (url) => {
+      calls.push(String(url));
+      return String(url).includes("full") ? new Response("quota", { status: 429 }) : ok();
+    });
+    expect(await llm.json(req)).toEqual({ a: 1 });
+    expect(calls).toEqual(["https://full.test", "https://slow.test"]);
   });
   it("keeps most of a free plan for fans", async () => {
     const llmWith = async (left: number, limit: number) => {

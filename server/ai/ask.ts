@@ -300,6 +300,7 @@ export function planByRules(question: string, match: MatchRow): Query[] {
   if (has(/\blast over\b/)) return one("over");
   if (has(/\bwho('s| is| are)?\b.*\bbowling\b/)) return one("bowling_now");
   if (has(/\bwho('s| is| are)?\b.*\b(batting|crease|strike)\b/)) return one("at_crease");
+  if (has(/\b(which|what) (team|side)\b.*\bbatting\b/)) return one("score");
   if (has(/\b(who won|winner|result|match over|finished)\b/)) return one("result");
   if (has(/\b(teams?|playing|batted first)\b/)) return one("teams", { team: null });
   if (has(/\bscore\b/)) return one("score");
