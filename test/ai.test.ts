@@ -1,10 +1,10 @@
 import { describe, expect, it } from "vitest";
 import { ask, lookup, planByRules, REFUSAL } from "../server/ai/ask";
-import { Commentator, isTrueOf } from "../server/ai/commentary";
+import { Commentator, fitsKind, isTrueOf } from "../server/ai/commentary";
 import { numbersAreFrom } from "../server/ai/guard";
 import { createLlm, parseJson } from "../server/ai/llm";
 import { moderate, wordlistBlocks } from "../server/ai/moderation";
-import { inningsFacts, summarise } from "../server/ai/summary";
+import { catchUp, catchUpFacts, inningsFacts, summarise } from "../server/ai/summary";
 import { applyBall, emptyState } from "../shared/scoring";
 import { nextBall } from "../shared/simulator";
 import type { Ball } from "../shared/types";
@@ -20,7 +20,7 @@ function playTo(done: (b: Ball) => boolean) {
     const b = nextBall(state, match);
     balls.push(b);
     applyBall(state, b);
-    if (done(b)) return { state, balls, data: { match, state, lastBall: b, previousResult: null } };
+    if (done(b)) return { state, balls, data: { match, state, lastBall: b, balls, previousResult: null } };
   }
 }
 
@@ -75,10 +75,54 @@ describe("Ask the match", () => {
 
   it("answers every lookup without NaN, undefined or an error, at any point in a match", () => {
     const points = [playTo(() => true), playTo((b) => b.inningsEnd), playTo((b) => b.matchEnd), { data }];
-    const intents = ["score", "run_rate", "chase", "overs_left", "top_scorer", "top_wicket_taker", "best_economy", "best_strike_rate", "most_sixes", "most_fours", "boundaries", "extras", "at_crease", "bowling_now", "partnership", "last_wicket", "wickets", "last_ball", "over", "best_over", "result", "teams"] as const;
+    const intents = ["score", "run_rate", "chase", "overs_left", "top_scorer", "top_wicket_taker", "best_economy", "best_strike_rate", "most_sixes", "most_fours", "boundaries", "extras", "at_crease", "bowling_now", "partnership", "last_wicket", "wickets", "last_ball", "over", "powerplay", "score_after_overs", "fifties", "hundreds", "best_over", "result", "teams"] as const;
     for (const p of points)
       for (const intent of intents)
-        for (const team of [null, "MUM", "CHE"]) expect(lookup({ intent, team }, p.data) ?? "", intent).not.toMatch(/NaN|undefined|null|Infinity/);
+        for (const team of [null, "MUM", "CHE"]) expect(lookup({ intent, team, over: intent === "score_after_overs" ? 10 : null }, p.data) ?? "", intent).not.toMatch(/NaN|undefined|null|Infinity/);
+  });
+
+  describe("questions close to another lookup", () => {
+    const { balls, data } = playTo((b) => b.innings === 2 && b.overEnd && (b.over === 11 || b.inningsEnd));
+    const after = (innings: number, over: number) => balls.filter((b) => b.innings === innings && b.over <= over).at(-1)!.score;
+    const wrong = (query: object) => fakeLlm(() => ({ queries: [query] }));
+
+    it("adds up the whole powerplay, even when the model picks one over", async () => {
+      for (const llm of [noLlm, wrong({ intent: "over", over: 4 })]) {
+        const res = await ask(llm, "How many runs were scored in the powerplay?", data);
+        expect(res.basis).toEqual(["powerplay"]);
+        for (const innings of [1, 2]) {
+          const s = after(innings, 6);
+          expect(res.answer).toMatch(new RegExp(`scored ${s.runs} runs? for ${s.wickets} wickets? in the powerplay`));
+        }
+      }
+    });
+
+    it("gives the score after some overs, not the runs in the last of them", async () => {
+      const s = after(1, 10);
+      const team = data.state.innings[0]!.batting;
+      const first = lookup({ intent: "score_after_overs", over: 10, team }, data)!;
+      expect(first).toContain(s.overs === "10.0" ? `were ${s.runs}/${s.wickets} after 10 overs` : "did not bat for 10 overs");
+      for (const llm of [noLlm, wrong({ intent: "over", over: 5 }), wrong({ intent: "score" })])
+        expect((await ask(llm, "What was the score after 5 overs?", data)).answer).toContain(`were ${after(2, 5).runs}/${after(2, 5).wickets} after 5 overs`);
+      expect((await ask(noLlm, "What was the score after 20 overs?", data)).basis).toEqual(["score_after_overs"]);
+    });
+
+    it("names only batters who reached fifty, with the balls they took", async () => {
+      for (const llm of [noLlm, wrong({ intent: "best_strike_rate" })]) {
+        const res = await ask(llm, "Who scored the fastest fifty?", data);
+        expect(res.basis).toEqual(["fifties"]);
+        const best = data.state.innings.flatMap((i) => i.batters).filter((b) => b.runs >= 50);
+        if (!best.length) expect(res.answer).toContain("Nobody has reached 50");
+        for (const b of best) expect(res.answer).toContain(b.name);
+      }
+      const made = Array.from({ length: 10 }, () => ({ ...balls[0]!, striker: "Dev Rathod", batRuns: 6, extraType: null }));
+      expect(lookup({ intent: "fifties" }, { ...data, balls: made })).toBe("Dev Rathod reached 50 fastest, in 9 balls.");
+    });
+
+    it("refuses a span of overs it cannot add up", async () => {
+      for (const llm of [noLlm, wrong({ intent: "over", over: 5 })]) expect((await ask(llm, "How many runs in the last 5 overs?", data)).answered).toBe(false);
+      expect((await ask(noLlm, "How was the last over?", data)).basis).toEqual(["over"]);
+    });
   });
 
   it.each([
@@ -128,6 +172,20 @@ describe("commentary checks", () => {
 });
 
 describe("line bank", () => {
+  it.each([
+    ["1 run | pull | deep midwicket", "{batter} pulls a single, deep midwicket echoes with one run!"],
+    ["2 runs | drive | deep cover", "{batter} drives to deep cover, {bowler} sighs."],
+    ["2 runs | flick | deep square leg", "{batter} flicks it to deep square leg, the ball dances on the boundary"],
+    ["no run | played and missed | through to the keeper", "{bowler} finds the edge but {batter} survives as it carries to the keeper."],
+    ["four | straight drive | long-off", "{batter} sends a straight drive to long\u2011off, the ball sailing over the ropes"],
+  ])("drops an odd line for %s", (key, line) => expect(fitsKind(key, false, line)).toBe(false));
+  it.each([
+    ["1 run | drive | deep cover", "{batter} punches the {bowler} delivery into deep cover and scampers through for one."],
+    ["four | pull | midwicket", "{batter} swivels and pulls that with power to the midwicket boundary."],
+    ["six | pull | deep square leg", "{bowler} is stunned as {batter} clears the rope at deep square leg with a pull."],
+    ["bye, 4 runs | played and missed | fine leg", "The ball eludes {batter} and the keeper, racing to the fine leg boundary."],
+  ])("keeps a good line for %s", (key, line) => expect(fitsKind(key, false, line)).toBe(true));
+
   it("is filled before anyone needs it, and drops lines that fail the checks", async () => {
     const db = await openDb("memory:");
     const llm = fakeLlm((r) => ({
@@ -158,6 +216,34 @@ describe("innings summary", () => {
     const summary = await summarise(llm, state, 1);
     expect(summary.source).toBe("facts");
     expect(summary.highlights).toHaveLength(3);
+  });
+});
+
+describe("what did I miss", () => {
+  const { state } = playTo((b) => b.innings === 2 && b.over === 3 && b.overEnd);
+  const facts = catchUpFacts(state, 20);
+  const say = (headline: string, change = (text: string) => text) =>
+    fakeLlm(() => ({ headline, highlights: [1, 2, 3].map((fact) => ({ fact, text: change(facts[fact - 1]!) })) }));
+
+  it("has three true facts at every ball of a match", () => {
+    const s = emptyState();
+    while (!s.complete) {
+      applyBall(s, nextBall(s, match));
+      const all = catchUpFacts(s, 20);
+      expect(all.length).toBeGreaterThanOrEqual(3);
+      expect(all.join(" ")).not.toMatch(/NaN|undefined|null|-\d/);
+    }
+  });
+  it("uses the model's words when they match the facts", async () => {
+    expect(await catchUp(say("A tense chase is on"), state, 20)).toMatchObject({ source: "ai", innings: 2, overs: "3.0", headline: "A tense chase is on" });
+  });
+  it("shows the plain facts when the model invents a number, a player or a winner, or is away", async () => {
+    const bad = [say("A tense chase", (t) => `${t} 487 more`), say("A tense chase", (t) => `${t} Kohli and Rathod and Velan star.`), say("Chennai Comets won this one"), noLlm];
+    for (const llm of bad) {
+      const res = await catchUp(llm, state, 20);
+      expect(res.source).toBe("facts");
+      expect(res.highlights).toEqual(facts.slice(1, 4));
+    }
   });
 });
 

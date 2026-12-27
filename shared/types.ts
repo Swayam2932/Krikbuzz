@@ -120,6 +120,15 @@ export interface InningsSummary {
   source: "ai" | "facts";
 }
 
+/** The match so far, for a fan who has just arrived. `innings` and `overs` say up to which ball. */
+export interface CatchUp {
+  innings: 1 | 2;
+  overs: string;
+  headline: string;
+  highlights: string[];
+  source: "ai" | "facts";
+}
+
 export type ServerMessage =
   | Ball
   | { type: "hello"; matchId: string; lastSeq: number; replayFrom: number; truncated: boolean; viewers: number }

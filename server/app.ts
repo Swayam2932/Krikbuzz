@@ -7,7 +7,7 @@ import { z } from "zod";
 import { BUCKETS, type ChatMessage } from "../shared/types";
 import { ask } from "./ai/ask";
 import { createLlm, type Llm } from "./ai/llm";
-import { moderate } from "./ai/moderation";
+import { moderate, wordlistBlocks } from "./ai/moderation";
 import { accountRoutes } from "./account";
 import { archiveRoutes } from "./archive";
 import { Auth } from "./auth";
@@ -78,6 +78,8 @@ export async function createApp(db: Db, options: { llm?: Llm; intervalMs?: numbe
   api.post("/auth/signup", async (req, res) => {
     const body = parse(Signup, req.body);
     await limit(`signup:${req.ip}`, 200, 3_600_000, "Too many new accounts from this network. Try again later.");
+    // The name shows in chat and on the leaderboard. Only the word list runs here, so signing up never waits for a model.
+    if (wordlistBlocks(body.name)) throw new HttpError(422, "blocked", "Please choose a different name.");
     res.status(201).json(await auth.signup(body.email, body.password, body.name));
   });
   api.post("/auth/login", async (req, res) => {
@@ -152,8 +154,17 @@ export async function createApp(db: Db, options: { llm?: Llm; intervalMs?: numbe
       match: feed.match,
       state: feed.state,
       lastBall: feed.balls.at(-1) ?? null,
+      balls: feed.balls,
       previousResult: previous?.result ?? null,
     }));
+  });
+
+  api.get("/matches/:id/catch-up", async (req, res) => {
+    const feed = feedOf(req);
+    await limit(`catch-up:${req.ip}`, 30, 60_000, "You just asked. Wait a minute and try again.");
+    const answer = await game.catchUp(feed);
+    if (!answer) throw new HttpError(409, "not_started", "The match has not started yet, so you have not missed anything.");
+    res.set("Cache-Control", "no-store").json(answer);
   });
 
   /** Starts or stops a match, and can bowl extra balls right away. The demo cannot be stopped. */
