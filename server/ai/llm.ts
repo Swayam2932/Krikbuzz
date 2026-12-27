@@ -12,6 +12,8 @@ interface Provider {
   failures: number;
   /** Requests left today and the daily limit, as the provider last reported them. */
   quota: { left: number; limit: number } | null;
+  answered: number;
+  failed: number;
 }
 
 export interface LlmRequest {
@@ -30,13 +32,13 @@ export interface Llm {
   canSpend(purpose: LlmRequest["purpose"]): boolean;
   /** The least time to leave between background calls to the provider in use. */
   backgroundGapMs(): number;
-  status(): { providers: { name: string; model: string; ready: boolean; quota: Provider["quota"]; lastError: string | null }[]; callsToday: number };
+  status(): { providers: { name: string; model: string; ready: boolean; answered: number; failed: number; quota: Provider["quota"]; lastError: string | null }[]; callsToday: number };
 }
 
 /** Every provider here speaks the same chat completions format. They are tried in this order. */
 function providersFromEnv(env = process.env): Provider[] {
   const make = (name: string, url: string, key: string | undefined, model: string, extra = {}, free = false): Provider[] =>
-    key ? [{ name, url, key, model, extra, free, retryAt: 0, failures: 0, quota: null }] : [];
+    key ? [{ name, url, key, model, extra, free, retryAt: 0, failures: 0, quota: null, answered: 0, failed: 0 }] : [];
   return [
     ...make(
       "gemini",
@@ -87,7 +89,19 @@ export function parseJson(text: string): unknown {
 }
 
 const shortError = (message: string | undefined) =>
-  message ? [message.match(/^HTTP \d+/)?.[0] ?? "no usable reply", message.match(/"status":\s*"([A-Z_]+)"/)?.[1]].filter(Boolean).join(" ") : null;
+  message ? [message.match(/^HTTP \d+/)?.[0] ?? (/timeout|aborted/.test(message) ? "too slow" : "no usable reply"), message.match(/"status":\s*"([A-Z_]+)"/)?.[1]].filter(Boolean).join(" ") : null;
+
+const SLOW_REST_MS = 10_000;
+const HEDGE_MS = 1200;
+
+/** The first usable reply, or null once every request has failed. */
+function firstReply(tasks: Iterable<Promise<unknown>>): Promise<unknown> {
+  return new Promise((done) => {
+    const all = [...tasks];
+    for (const task of all) void task.then((reply) => reply !== null && done(reply));
+    void Promise.all(all).then(() => done(null));
+  });
+}
 
 export function createLlm(providers = providersFromEnv(), fetcher: typeof fetch = fetch): Llm {
   let day = "";
@@ -138,7 +152,7 @@ export function createLlm(providers = providersFromEnv(), fetcher: typeof fetch 
           { role: "user", content: req.user },
         ],
         // Room to think, for models that count their reasoning as output.
-        max_tokens: req.maxTokens + (p.free ? 600 : 0),
+        max_tokens: req.maxTokens + 600,
         temperature: req.purpose === "ask" || req.purpose === "moderation" ? 0 : 0.9,
         response_format: { type: "json_object" },
         ...p.extra,
@@ -169,23 +183,46 @@ export function createLlm(providers = providersFromEnv(), fetcher: typeof fetch 
     async json(req) {
       if (!canSpend(req.purpose)) return null;
       const deadline = Date.now() + req.timeoutMs;
-      for (const [i, p] of providers.entries()) {
-        const others = providers.slice(i + 1).some((next) => usable(next, req.purpose));
-        // A slow provider may use only half of the time left when another one is waiting behind it.
-        const left = (deadline - Date.now()) * (others ? 0.5 : 1);
-        if (!usable(p, req.purpose) || left < 200) continue;
+
+      const attempt = async (p: Provider, ms: number): Promise<unknown> => {
         calls += 1;
         if (background(req.purpose)) commentaryCalls += 1;
         try {
-          return await call(p, req, AbortSignal.timeout(Math.round(left)));
+          const reply = await call(p, req, AbortSignal.timeout(Math.round(ms)));
+          p.answered += 1;
+          return reply;
         } catch (err) {
           const message = (err as Error).message;
-          if ((err as Error).name === "TimeoutError") rest(p);
+          // Slow is not broken, so a timeout never earns more than a short rest.
+          if ((err as Error).name === "TimeoutError") p.retryAt = Date.now() + SLOW_REST_MS;
+          p.failed += 1;
           if (lastError.get(p.name) !== message) console.warn(`[llm] ${p.name} ${req.purpose}: ${message}`);
           lastError.set(p.name, message);
+          return null;
         }
+      };
+
+      const running = new Set<Promise<unknown>>();
+      for (const [i, p] of providers.entries()) {
+        const left = deadline - Date.now();
+        if (!usable(p, req.purpose) || left < 200) continue;
+        const others = providers.slice(i + 1).some((next) => usable(next, req.purpose));
+        if (background(req.purpose)) {
+          // Nobody is waiting, so one provider at a time. A slow one may use half of the time left.
+          const reply = await attempt(p, others ? left / 2 : left);
+          if (reply !== null) return reply;
+          continue;
+        }
+        // A fan is waiting. If this provider has not answered soon, ask the next one as well.
+        const task: Promise<unknown> = attempt(p, left).finally(() => running.delete(task));
+        running.add(task);
+        const patience = others ? new Promise((r) => setTimeout(r, HEDGE_MS, null)) : null;
+        const reply = await (patience ? Promise.race([firstReply(running), patience]) : firstReply(running));
+        if (reply !== null) return reply;
+        // Still thinking: let the next questions go straight to a quicker provider for a while.
+        if (running.has(task)) p.retryAt = Math.max(p.retryAt, Date.now() + SLOW_REST_MS);
       }
-      return null;
+      return firstReply(running);
     },
     status() {
       rollDay();
@@ -195,6 +232,8 @@ export function createLlm(providers = providersFromEnv(), fetcher: typeof fetch 
           name: p.name,
           model: p.model,
           ready: p.retryAt <= Date.now(),
+          answered: p.answered,
+          failed: p.failed,
           quota: p.quota,
           // Only the code and Google's short name for the error. The full text stays in the server log.
           lastError: shortError(lastError.get(p.name)),

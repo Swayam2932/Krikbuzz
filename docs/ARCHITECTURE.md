@@ -48,7 +48,7 @@ A ball goes out first. Its line follows as a separate `commentary` message.
 - **Nobody watching, or the quota is spent:** the app uses a line the model wrote earlier for the same kind of ball, with the names filled in. This is what keeps an endless match affordable.
 - **No AI at all:** the ball shows its plain description.
 
-The model providers are tried in order: Gemini, a second Gemini model, Groq, OpenRouter. On a free plan such as Groq's, the app reads the remaining quota from each reply. It fills the bank of reusable lines first, writes live lines only while more than 75% of a roomy quota is left, and always keeps at least half for questions and chat moderation.
+The model providers are tried in order: Gemini, a second Gemini model, Groq, OpenRouter. When a fan is waiting (Ask and chat checks) and a provider has not answered after 1.2 seconds, the next one is asked as well, and the first usable reply wins. The slow one is then left alone for 10 seconds. On a free plan such as Groq's, the app reads the remaining quota from each reply. It fills the bank of reusable lines first, writes live lines only while more than 75% of a roomy quota is left, and always keeps at least half for questions and chat moderation.
 
 `commentarySource` on each ball says which one it was: `live`, `bank` or `facts`.
 
@@ -77,7 +77,7 @@ Any server can hold fans. One holds a 6-second lease in Postgres, and only that 
 
 ## What breaks first at 100,000 fans?
 
-**Sending.** Each ball is about 600 bytes, so 100,000 fans means 60 MB in one burst, every 2.7 seconds, from a single Node process on one CPU core. The one-second promise fails long before memory or the database does. Postgres hardly notices, because it sees one insert per ball however many fans there are.
+**Sending.** Each ball is about 600 bytes, so 100,000 fans means 60 MB in one burst, every 2.3 seconds, from a single Node process on one CPU core. The one-second promise fails long before memory or the database does. Postgres hardly notices, because it sees one insert per ball however many fans there are.
 
 In order, the fixes are:
 

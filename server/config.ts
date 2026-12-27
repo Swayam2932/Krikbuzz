@@ -16,8 +16,8 @@ export const config = {
   jwtSecret: env.JWT_SECRET || null,
   adminEmail: env.ADMIN_EMAIL || null,
   adminPassword: env.ADMIN_PASSWORD || null,
-  /** Must stay under 3000: the demo promises at least one ball every 3 seconds. */
-  ballIntervalMs: Math.min(num("BALL_INTERVAL_MS", 2700), 2900),
+  /** The demo promises a ball every 3 seconds. The spare time covers a slow moment on a small server. */
+  ballIntervalMs: Math.min(num("BALL_INTERVAL_MS", 2300), 2900),
   /** How long balls stay in the database, and so how long a fan can be away and still miss nothing. */
   ballRetentionHours: num("BALL_RETENTION_HOURS", 72),
   llm: {
